@@ -108,7 +108,7 @@ python tools/check_words.py
 
 
 ## V4 (rəhbər təqdimatı)
-- **CEO paneli** (açılış): zavod OEE (Əlçatanlıq × Performans × Keyfiyyət), xətt kartları, növbə brakı, bərpa potensialı, 3 sahəli portfel.
+- **CEO paneli** (açılış): 4 problem sahəsi — Təchizat (normadan kənar partiyalar, təchizatçı), Avadanlıq (dayanma dəqiqəsi maşın üzrə), Kommunikasiya (şərti qəbul, təkrarlanan hal, gecikmə), İşçi qüvvəsi (açar şəxs asılılığı, növbə üzrə bərpa vaxtı, növbə fərziyyəsinin hökmü); kök səbəb zənciri, xətt OEE. Sahələr `config.menbeler` rollarından avtomatik qurulur — 3 paketdə işləyir.
 - **Data axını**: üfürmə maşını (S7 PLC) → OPC UA / WS Pack → kollektor → `olcmeler.csv` / `hadiseler.csv`; hər sütunun mənbəyi və bu günün dəyəri, xam sətirə keçid.
 - AI Araşdırma ekranında AZN çıxarıldı (itki fiziki vahidlə).
 - Pitch V4: `pitch/index.html` (doğma HTML, N = spiker qeydləri, F = tam ekran), tək fayl `CAUSA_Pitch_V4.html`, nitq `CAUSA_Nitq.md`. Qurma: `node pitch/v4/build_deck.js`.
