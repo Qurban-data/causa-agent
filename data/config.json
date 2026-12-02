@@ -1,0 +1,260 @@
+{
+  "zavod": "AquaLine Qablaşdırma Zavodu (nümunə)",
+  "sahe": "İçki və qablaşdırma",
+  "yer": "nümunə",
+  "xetler": [
+    "Xətt-1",
+    "Xətt-2"
+  ],
+  "xett_tesviri": {
+    "Xətt-1": "1,5 L PET",
+    "Xətt-2": "0,5 L PET"
+  },
+  "novbeler": [
+    "Gecə",
+    "Səhər",
+    "Axşam"
+  ],
+  "esas_gosterici": "istehsal",
+  "plan_gosterici": "plan",
+  "plan_vaxt_gosterici": "plan_deq",
+  "gostericiler": {
+    "istehsal": {
+      "ad": "İstehsal həcmi",
+      "vahid": "şüşə",
+      "yaxsi": "yuxari"
+    },
+    "dayanma_deq": {
+      "ad": "Dayanma müddəti",
+      "vahid": "dəq",
+      "yaxsi": "asagi",
+      "itki_tipi": "dayanma",
+      "faiz_bazasi": "plan_deq"
+    },
+    "brak": {
+      "ad": "Məhsul itkisi (brak)",
+      "qisa": "brak",
+      "vahid": "şüşə",
+      "yaxsi": "asagi",
+      "itki_tipi": "brak",
+      "faiz_bazasi": "istehsal+brak"
+    }
+  },
+  "serait_gostericileri": {
+    "zal_temp_c": {
+      "ad": "Zal temperaturu",
+      "vahid": "°C",
+      "tesir": "brak"
+    }
+  },
+  "menbeler": {
+    "temir": {
+      "ad": "Təmir jurnalı",
+      "rol": "sebeb",
+      "itki_tipi": "dayanma",
+      "vahid": "dəq",
+      "ad_sablon": "{obyekt} dayanması",
+      "tapsiriq": "{obyekt}: {sebeb} – profilaktika",
+      "muddet": "həftəlik"
+    },
+    "xammal": {
+      "ad": "Xammal çatdırılması",
+      "rol": "sebeb",
+      "itki_tipi": "brak",
+      "ad_sablon": "{obyekt} partiyası",
+      "tapsiriq": "{obyekt} partiyasını ayır, ehtiyat partiyaya keç ({ehtiyat} qalığı)",
+      "mesul": "Anbar",
+      "muddet": "2 saat",
+      "miqdar_teyin": "Miqdar, ədəd"
+    },
+    "keyfiyyet": {
+      "ad": "Keyfiyyət yoxlaması",
+      "rol": "simptom",
+      "vahid": "%"
+    },
+    "istifade": {
+      "ad": "Partiya istifadəsi",
+      "rol": "istifade"
+    }
+  },
+  "tapsiriq_sablonlari": {
+    "presedent": {
+      "metn": "{is} ({tarix} həlli)",
+      "muddet": "bu növbə"
+    },
+    "norma": {
+      "metn": "Qəbulda normaya nəzarət: {pozuntular}; normadan kənar partiyanı şərti qəbul etmə, təchizatçıya iddia göndər",
+      "mesul": "Keyfiyyət",
+      "muddet": "3 gün"
+    }
+  },
+  "hell_statusu": "Həll olundu",
+  "novbe_amili_sablon": "{novbe} növbəsi amili",
+  "xercler": {
+    "marja": {
+      "Xətt-1": 0.12,
+      "Xətt-2": 0.07
+    },
+    "brak_xerci": {
+      "Xətt-1": 0.075,
+      "Xətt-2": 0.045
+    },
+    "saatliq_xerc": 380
+  },
+  "biznes_ferziyyeleri": {
+    "agentsiz_gun": 3,
+    "agentle_saat": 1,
+    "hadise_ilde": 6,
+    "abune_xett_ay": 450,
+    "qurulum": 2000
+  },
+  "baza_pencere_gun": 28,
+  "anomaliya_z": 3,
+  "ferziyye_pencere_gun": 3,
+  "serait_persentil": 5,
+  "min_pay": 0.05,
+  "en": {
+    "Xətt-1": "Line 1",
+    "Xətt-2": "Line 2",
+    "Gecə": "Night",
+    "Səhər": "Morning",
+    "Axşam": "Evening",
+    "1,5 L PET": "1.5 L PET",
+    "0,5 L PET": "0.5 L PET",
+    "İstehsal həcmi": "Output volume",
+    "Dayanma müddəti": "Downtime",
+    "Məhsul itkisi (brak)": "Scrap",
+    "brak": "scrap",
+    "şüşə": "bottles",
+    "Zal temperaturu": "Hall temperature",
+    "Təmir jurnalı": "Maintenance log",
+    "Xammal çatdırılması": "Raw material deliveries",
+    "Keyfiyyət yoxlaması": "Quality checks",
+    "Partiya istifadəsi": "Batch usage",
+    " dayanması": " stoppage",
+    " partiyası": " batch",
+    " növbəsi amili": " shift factor",
+    "Etiket maşını": "Labeller",
+    "Üfürmə maşını": "Blow moulder",
+    "vakuum sensoru çirklənib": "vacuum sensor fouled",
+    "Vakuum barabanı sensoru xətası – xətt dayandı": "Vacuum drum sensor fault – line stopped",
+    "partlama testi / divar nazikliyi": "burst test / thin wall",
+    "Preform 0,5 L (19 q)": "Preform 0.5 L (19 g)",
+    "Qapaq 28 mm": "Cap 28 mm",
+    "Şərti qəbul: IV normadan aşağı, anbar ehtiyatı az; isidilməyən çadır-anbarda saxlanılıb": "Conditional acceptance: IV below norm, low stock; kept in an unheated tent store",
+    "qəbul edildi": "accepted",
+    "Özlülük (IV)": "Viscosity (IV)",
+    "Kondisiya": "Conditioning",
+    "Gecikmə": "Delay",
+    "dL/q": "dL/g",
+    "partiyasını ayır, ehtiyat partiyaya keç (": "batch: quarantine, switch to reserve batch (",
+    " qalığı)": " remainder)",
+    "Soba profili gecə üçün +4% güc": "Oven profile +4% power for night shift",
+    " həlli)": " fix)",
+    "Qəbulda normaya nəzarət: ": "Incoming inspection: ",
+    "; normadan kənar partiyanı şərti qəbul etmə, təchizatçıya iddia göndər": "; no conditional acceptance of out-of-norm batches, file a supplier claim",
+    " – profilaktika": " – preventive maintenance",
+    "Anbar": "Warehouse",
+    "Keyfiyyət": "Quality",
+    "Texnoloq N. Hüseynova": "Technologist N. Huseynova",
+    "Elektrik S. Məmmədov": "Electrician S. Mammadov",
+    "həll olundu (gün 47, 07:30)": "resolved (day 47, 07:30)",
+    "həll olundu": "resolved",
+    "soba profili gecə üçün +4% güc; P05-046 ayrıldı, P05-042 ehtiyat partiyasına keçildi; təchizatçıya iddia göndərildi": "oven profile +4% power for night; P05-046 quarantined, switched to reserve P05-042; supplier claim filed",
+    "Partlama və sızma brakı kəskin artdı": "Burst and leak scrap rose sharply",
+    "preform partiyası P05-046 IV 0,728 (norma ≥0,74); gecə zalı soyuq, soba profili kifayət etmədi": "preform batch P05-046 IV 0.728 (norm ≥0.74); cold night hall, oven profile insufficient",
+    "PrimeForm MMC": "PrimeForm LLC",
+    "CapTech MMC": "CapTech LLC",
+    "AquaLine Qablaşdırma Zavodu (nümunə)": "AquaLine Bottling Plant (sample)",
+    "İçki və qablaşdırma": "Beverage & packaging",
+    "PolyForm MMC": "PolyForm LLC",
+    "PakLine MMC": "PakLine LLC",
+    "LabelPro MMC": "LabelPro LLC"
+  },
+  "data_haqqinda_en": [
+    [
+      "Blow moulder speed",
+      "0.5 L: 24,000 bottles/h · 1.5 L: 12,000 bottles/h",
+      "fabrico.io",
+      "https://www.fabrico.io/blog/stretch-blow-moulding-oee/"
+    ],
+    [
+      "Normal OEE",
+      "≈ 67% (PET benchmark ~50%)",
+      "LineView",
+      "https://www.lineview.com/resources/news/lineview-press-report-manufacturers-stalled-by-data-challenges"
+    ],
+    [
+      "Preform IV spec",
+      "0.76 ± 0.02 dL/g, norm ≥ 0.74",
+      "Indorama",
+      "https://www.indoramaventures.com/storage/downloads/product/pet/bottle-sheet/N2R-Sales-Description-Specification.pdf"
+    ],
+    [
+      "Preform conditioning",
+      "≥ 24 h in a warm hall",
+      "Plastics Technology",
+      "https://ptonline.com/news/pet-stretch-blow-molding-tip-use-preforms-while-theyre-fresh"
+    ],
+    [
+      "Margin",
+      "1.5 L: 0.12 AZN · 0.5 L: 0.07 AZN",
+      "Estimated from local wholesale/retail prices",
+      ""
+    ],
+    [
+      "Market",
+      "H1 2025: 2.63 bn AZN food production, +12%",
+      "State Statistics, Report.az",
+      "https://report.az/senaye/azerbaycanda-seker-ve-qend-istehsali-38-e-yaxin-artib/"
+    ]
+  ],
+  "data_haqqinda": [
+    [
+      "Üfürmə maşınının sürəti",
+      "0,5 L: 24 000 şüşə/saat · 1,5 L: 12 000 şüşə/saat",
+      "fabrico.io",
+      "https://www.fabrico.io/blog/stretch-blow-moulding-oee/"
+    ],
+    [
+      "Normal OEE",
+      "≈ 67% (PET benchmark ~50%)",
+      "LineView",
+      "https://www.lineview.com/resources/news/lineview-press-report-manufacturers-stalled-by-data-challenges"
+    ],
+    [
+      "Preform IV norması",
+      "0,76 ± 0,02 dL/q, norma ≥ 0,74",
+      "Indorama",
+      "https://www.indoramaventures.com/storage/downloads/product/pet/bottle-sheet/N2R-Sales-Description-Specification.pdf"
+    ],
+    [
+      "Preform kondisiyası",
+      "≥ 24 saat isti zalda",
+      "Plastics Technology",
+      "https://ptonline.com/news/pet-stretch-blow-molding-tip-use-preforms-while-theyre-fresh"
+    ],
+    [
+      "Marja",
+      "1,5 L: 0,12 AZN · 0,5 L: 0,07 AZN",
+      "Yerli topdan/pərakəndə qiymətlərindən təxmini",
+      ""
+    ],
+    [
+      "Bazar",
+      "2025-in 6 ayında 2,63 mlrd AZN qida məhsulu, +12%",
+      "DSK, Report.az",
+      "https://report.az/senaye/azerbaycanda-seker-ve-qend-istehsali-38-e-yaxin-artib/"
+    ]
+  ],
+  "fokus_avadanliq": {
+    "obyekt": "Üfürmə maşını",
+    "xett": "Xətt-2",
+    "tip": "sbm",
+    "tesvir": "0,5 L PET",
+    "ad": {
+      "az": "PET üfürmə maşını (SBM) · Xətt-2",
+      "en": "PET stretch blow moulder (SBM) · Line 2"
+    }
+  }
+}

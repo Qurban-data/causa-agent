@@ -1,0 +1,245 @@
+{
+  "zavod": "KlinkerTech Sement Zavodu (nümunə)",
+  "sahe": "Tikinti materialları · Sement",
+  "yer": "nümunə",
+  "xetler": [
+    "Soba-1",
+    "Soba-2"
+  ],
+  "xett_tesviri": {
+    "Soba-1": "fırlanan soba, quru üsul",
+    "Soba-2": "fırlanan soba, quru üsul"
+  },
+  "novbeler": [
+    "I növbə",
+    "II növbə",
+    "III növbə"
+  ],
+  "esas_gosterici": "klinker",
+  "plan_gosterici": "klinker_plan",
+  "plan_vaxt_gosterici": "is_vaxti_deq",
+  "gostericiler": {
+    "klinker": {
+      "ad": "Klinker istehsalı",
+      "vahid": "kq",
+      "yaxsi": "yuxari"
+    },
+    "durma_deq": {
+      "ad": "Soba və xətt durması",
+      "vahid": "dəq",
+      "yaxsi": "asagi",
+      "itki_tipi": "dayanma",
+      "faiz_bazasi": "is_vaxti_deq"
+    },
+    "qeyri_standart": {
+      "ad": "Qeyri-standart klinker",
+      "qisa": "qeyri-standart",
+      "vahid": "kq",
+      "yaxsi": "asagi",
+      "itki_tipi": "brak",
+      "faiz_bazasi": "klinker+qeyri_standart"
+    }
+  },
+  "serait_gostericileri": {
+    "ortam_temp_c": {
+      "ad": "Ortam temperaturu",
+      "vahid": "°C",
+      "tesir": "brak"
+    }
+  },
+  "menbeler": {
+    "texniki_xidmet": {
+      "ad": "Texniki xidmət jurnalı",
+      "rol": "sebeb",
+      "itki_tipi": "dayanma",
+      "vahid": "dəq",
+      "ad_sablon": "{obyekt} durması",
+      "tapsiriq": "{obyekt}: {sebeb} – profilaktika",
+      "muddet": "həftəlik"
+    },
+    "xammal_qebulu": {
+      "ad": "Xammal qəbulu",
+      "rol": "sebeb",
+      "itki_tipi": "brak",
+      "ad_sablon": "{obyekt} xammal partiyası",
+      "tapsiriq": "{obyekt} partiyasını ayır, ehtiyat partiyaya keç ({ehtiyat} qalığı)",
+      "mesul": "Xammal anbarı",
+      "muddet": "2 saat",
+      "miqdar_teyin": "Miqdar, kq"
+    },
+    "laboratoriya": {
+      "ad": "Laboratoriya nəzarəti",
+      "rol": "simptom",
+      "vahid": "%"
+    },
+    "serf": {
+      "ad": "Partiya sərfi",
+      "rol": "istifade"
+    }
+  },
+  "tapsiriq_sablonlari": {
+    "presedent": {
+      "metn": "{is} ({tarix} həlli)",
+      "muddet": "bu növbə"
+    },
+    "norma": {
+      "metn": "Qəbulda normaya nəzarət: {pozuntular}; normadan kənar partiyanı şərti qəbul etmə, təchizatçıya iddia göndər",
+      "mesul": "Laboratoriya",
+      "muddet": "3 gün"
+    }
+  },
+  "hell_statusu": "Həll olundu",
+  "novbe_amili_sablon": "{novbe} amili",
+  "xercler": {
+    "marja": {
+      "Soba-1": 0.12,
+      "Soba-2": 0.07
+    },
+    "brak_xerci": {
+      "Soba-1": 0.075,
+      "Soba-2": 0.045
+    },
+    "saatliq_xerc": 380
+  },
+  "biznes_ferziyyeleri": {
+    "agentsiz_gun": 3,
+    "agentle_saat": 1,
+    "hadise_ilde": 6,
+    "abune_xett_ay": 450,
+    "qurulum": 2000
+  },
+  "baza_pencere_gun": 28,
+  "anomaliya_z": 3,
+  "ferziyye_pencere_gun": 3,
+  "serait_persentil": 5,
+  "min_pay": 0.05,
+  "en": {
+    "KlinkerTech Sement Zavodu (nümunə)": "KlinkerTech Cement Plant (sample)",
+    "Tikinti materialları · Sement": "Building materials · Cement",
+    "Soba-1": "Kiln 1",
+    "Soba-2": "Kiln 2",
+    "I növbə": "Shift I",
+    "II növbə": "Shift II",
+    "III növbə": "Shift III",
+    "fırlanan soba, quru üsul": "rotary kiln, dry process",
+    "Klinker istehsalı": "Clinker output",
+    "Soba və xətt durması": "Kiln & line downtime",
+    "Qeyri-standart klinker": "Off-spec clinker",
+    "qeyri-standart": "off-spec",
+    "kq": "kg",
+    "Ortam temperaturu": "Ambient temperature",
+    "Texniki xidmət jurnalı": "Maintenance log",
+    "Xammal qəbulu": "Raw material intake",
+    "Laboratoriya nəzarəti": "Laboratory control",
+    "Partiya sərfi": "Batch consumption",
+    "Sərf olunan partiya": "Batch consumed",
+    " durması": " stoppage",
+    " xammal partiyası": " raw-material batch",
+    " amili": " factor",
+    "Klinker soyuducu konveyeri": "Clinker cooler conveyor",
+    "Fırlanan soba": "Rotary kiln",
+    "Xammal dəyirmanı": "Raw mill",
+    "Sement dəyirmanı": "Cement mill",
+    "Əhəngdaşı lent konveyeri": "Limestone belt conveyor",
+    "Konveyer ötürücü temperatur sensoru xətası — xətt dayandı": "Conveyor drive temperature sensor fault — line stopped",
+    "sensor tozlanıb": "sensor clogged with dust",
+    "Sensor tozlanıb": "Sensor clogged with dust",
+    "Klinker incəliyi (Blaine) normadan kənar": "Clinker fineness (Blaine) out of spec",
+    "klinker incəliyi (Blaine) normadan kənar": "clinker fineness (Blaine) out of spec",
+    "SO3 nisbəti sapması": "SO3 ratio deviation",
+    "Nəmlik artımı": "Moisture increase",
+    "Bərkimə müddəti sapması": "Setting time deviation",
+    "Sıxılma möhkəmliyi sapması": "Compressive strength deviation",
+    "Kalsium karbonat (CaCO3) faizi": "Calcium carbonate (CaCO3) content",
+    "Qurutma müddəti": "Drying time",
+    "Gəliş temperaturu": "Arrival temperature",
+    "Gecikmə": "Delay",
+    "Miqdar": "Quantity",
+    "Əhəngdaşı (xırda fraksiya)": "Limestone (fine fraction)",
+    "Əhəngdaşı (iri fraksiya)": "Limestone (coarse fraction)",
+    "Gips": "Gypsum",
+    "Bərk yanacaq (pet-koks)": "Solid fuel (pet coke)",
+    "DaşKarxana MMC": "DashKarkhana LLC",
+    "KalsitPro MMC": "KalsitPro LLC",
+    "MineralRes MMC": "MineralRes LLC",
+    "GipsTrade MMC": "GipsTrade LLC",
+    "YanacaqTrade MMC": "FuelTrade LLC",
+    "Şərti qəbul: CaCO3 normadan aşağı, anbar ehtiyatı az; açıq meydançada nəm halda saxlanılıb": "Conditional acceptance: CaCO3 below norm, low stock; stored wet in an open yard",
+    "Qəbul edildi (CaCO3 sonradan ölçüldü)": "Accepted (CaCO3 measured later)",
+    "Qəbul edildi": "Accepted",
+    "qəbul edildi": "accepted",
+    "partiyasını ayır, ehtiyat partiyaya keç (": "batch: quarantine, switch to reserve batch (",
+    " qalığı)": " remainder)",
+    "Fırlanan soba yanma zonası temperaturu +15°C tənzimləndi": "Rotary kiln burning-zone temperature adjusted +15°C",
+    "fırlanan soba yanma zonası temperaturu +15°C tənzimləndi": "rotary kiln burning-zone temperature adjusted +15°C",
+    "fırlanan soba yanma zonası temperaturu +15°C tənzimləndi; EH-046 ayrıldı, EH-042 ehtiyat partiyasına keçildi; təchizatçıya iddia göndərildi": "rotary kiln burning-zone temperature adjusted +15°C; EH-046 quarantined, switched to reserve EH-042; supplier claim filed",
+    " həlli)": " fix)",
+    "Qəbulda normaya nəzarət: ": "Incoming inspection: ",
+    "; normadan kənar partiyanı şərti qəbul etmə, təchizatçıya iddia göndər": "; no conditional acceptance of out-of-norm batches, file a supplier claim",
+    " – profilaktika": " – preventive maintenance",
+    "Xammal anbarı": "Raw material store",
+    "Laboratoriya": "Laboratory",
+    "Texnoloq N. Hüseynova": "Technologist N. Huseynova",
+    "Elektrik S. Məmmədov": "Electrician S. Mammadov",
+    "Mexanik T. Quliyev": "Mechanic T. Guliyev",
+    "Mexanik R. Əliyev": "Mechanic R. Aliyev",
+    "həll olundu (gün 47, 07:30)": "resolved (day 47, 07:30)",
+    "həll olundu": "resolved",
+    "Klinker incəliyi (Blaine) normadan kənar, qeyri-standart kəskin artdı": "Clinker fineness (Blaine) out of spec, off-spec rose sharply",
+    "Əhəngdaşı partiyası EH-046 CaCO3 74,8% (norma ≥76%); I növbədə soyuq hava, yanma rejimi kifayət etmədi": "limestone batch EH-046 CaCO3 74.8% (norm ≥76%); cold weather in shift I, burning regime insufficient",
+    "əhəngdaşı partiyası EH-046 CaCO3 74,8% (norma ≥76%); I növbədə soyuq hava, yanma rejimi kifayət etmədi": "limestone batch EH-046 CaCO3 74.8% (norm ≥76%); cold weather in shift I, burning regime insufficient",
+    "Sensor dəyişdirildi, xətt yenidən işə düşdü": "Sensor replaced, line restarted"
+  },
+  "data_haqqinda": [
+    [
+      "Paket",
+      "Sintetik nümunə: real müəssisənin datası deyil. Ədədi profil AquaLine nümunəsindən götürülüb, bütün terminlər sement sahəsinə keçirilib — mühərrik kodu dəyişmədən başqa sahənin lüğəti ilə işləyir",
+      "tools/make_klinkertech.py",
+      ""
+    ],
+    [
+      "Əhəngdaşı keyfiyyəti",
+      "CaCO3 ≥ 76% (klinker xammalı üçün tipik qəbul həddi)",
+      "Açıq sənaye təcrübəsi",
+      ""
+    ],
+    [
+      "Sement keyfiyyəti",
+      "SO3 ≤ 3,5%; incəlik (Blaine) 3 000–4 000 sm²/q; bərkimə başlanğıcı ≥ 45 dəq",
+      "EN 197-1 (açıq standart)",
+      ""
+    ],
+    [
+      "Xərclər",
+      "Marja və qeyri-standart xərci nümunə üçün şərti parametrlərdir; Parametrlər panelindən dəyişdirilir",
+      "config.json",
+      ""
+    ]
+  ],
+  "data_haqqinda_en": [
+    [
+      "Package",
+      "Synthetic sample, not a real company's data. Numeric profile taken from the AquaLine sample, every term moved to the cement domain — the engine runs a different industry vocabulary without code changes",
+      "tools/make_klinkertech.py",
+      ""
+    ],
+    [
+      "Limestone quality",
+      "CaCO3 ≥ 76% (typical acceptance limit for clinker raw meal)",
+      "Open industry practice",
+      ""
+    ],
+    [
+      "Cement quality",
+      "SO3 ≤ 3.5%; fineness (Blaine) 3,000–4,000 cm²/g; initial setting ≥ 45 min",
+      "EN 197-1 (open standard)",
+      ""
+    ],
+    [
+      "Costs",
+      "Margin and off-spec cost are illustrative parameters; editable in the Parameters panel",
+      "config.json",
+      ""
+    ]
+  ]
+}

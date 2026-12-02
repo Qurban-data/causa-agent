@@ -1,0 +1,246 @@
+{
+  "zavod": "Carbex Kimya Kompleksi (sintetik nümunə)",
+  "sahe": "Kimya · Karbamid istehsalı",
+  "yer": "sintetik nümunə",
+  "xetler": [
+    "Sintez-1",
+    "Qranulyasiya-2"
+  ],
+  "xett_tesviri": {
+    "Sintez-1": "karbamid sintezi",
+    "Qranulyasiya-2": "qranulyasiya qülləsi"
+  },
+  "novbeler": [
+    "Gecə",
+    "Səhər",
+    "Axşam"
+  ],
+  "esas_gosterici": "karbamid_ton",
+  "plan_gosterici": "plan_ton",
+  "plan_vaxt_gosterici": "plan_deq",
+  "gostericiler": {
+    "karbamid_ton": {
+      "ad": "Karbamid istehsalı",
+      "vahid": "ton",
+      "yaxsi": "yuxari"
+    },
+    "dayanma_deq": {
+      "ad": "Kompressor və xətt dayanması",
+      "vahid": "dəq",
+      "yaxsi": "asagi",
+      "itki_tipi": "dayanma",
+      "faiz_bazasi": "plan_deq"
+    },
+    "qeyri_standart_ton": {
+      "ad": "Qeyri-standart qranul (brak)",
+      "qisa": "qeyri-standart",
+      "vahid": "ton",
+      "yaxsi": "asagi",
+      "itki_tipi": "brak",
+      "faiz_bazasi": "karbamid_ton+qeyri_standart_ton"
+    }
+  },
+  "serait_gostericileri": {
+    "hava_rutubeti": {
+      "ad": "Xarici hava rütubəti",
+      "vahid": "%",
+      "tesir": "brak"
+    }
+  },
+  "menbeler": {
+    "temir": {
+      "ad": "Təmir jurnalı",
+      "rol": "sebeb",
+      "itki_tipi": "dayanma",
+      "vahid": "dəq",
+      "ad_sablon": "{obyekt} dayanması",
+      "tapsiriq": "{obyekt}: {sebeb} – təmir və profilaktika",
+      "muddet": "24 saat"
+    },
+    "xammal": {
+      "ad": "Xammal qəbulu",
+      "rol": "sebeb",
+      "itki_tipi": "brak",
+      "ad_sablon": "{obyekt} partiyası",
+      "tapsiriq": "{obyekt} partiyasını ayır, ehtiyat partiyaya keç ({ehtiyat} qalığı)",
+      "mesul": "Xammal anbarı",
+      "muddet": "2 saat",
+      "miqdar_teyin": "Miqdar, ton"
+    },
+    "qablasdirma": {
+      "ad": "Qablaşdırma materialı qəbulu",
+      "rol": "sebeb",
+      "itki_tipi": "brak",
+      "ad_sablon": "Kisələmə xətti partiyası {obyekt}",
+      "tapsiriq": "{obyekt}: qəbul gecikməsini təchizatçı ilə yoxla",
+      "mesul": "Təchizat şöbəsi",
+      "muddet": "3 gün"
+    },
+    "keyfiyyet": {
+      "ad": "Laboratoriya (elek testi)",
+      "rol": "simptom",
+      "vahid": "%"
+    },
+    "istifade": {
+      "ad": "Partiya istifadəsi",
+      "rol": "istifade"
+    }
+  },
+  "tapsiriq_sablonlari": {
+    "presedent": {
+      "metn": "{is} ({tarix} həlli)",
+      "muddet": "bu növbə"
+    },
+    "norma": {
+      "metn": "Qəbulda normaya nəzarət: {pozuntular}; normadan kənar partiyanı şərti qəbul etmə, təchizatçıya iddia göndər",
+      "mesul": "Keyfiyyət laboratoriyası",
+      "muddet": "3 gün"
+    }
+  },
+  "hell_statusu": "Həll olundu",
+  "novbe_amili_sablon": "{novbe} növbəsi amili",
+  "xercler": {
+    "marja": {
+      "Sintez-1": 195,
+      "Qranulyasiya-2": 185
+    },
+    "brak_xerci": {
+      "Sintez-1": 90,
+      "Qranulyasiya-2": 95
+    },
+    "saatliq_xerc": 2200
+  },
+  "biznes_ferziyyeleri": {
+    "agentsiz_gun": 2.5,
+    "agentle_saat": 1,
+    "hadise_ilde": 6,
+    "abune_xett_ay": 1500,
+    "qurulum": 5000
+  },
+  "baza_pencere_gun": 28,
+  "anomaliya_z": 3,
+  "ferziyye_pencere_gun": 3,
+  "serait_persentil": 5,
+  "min_pay": 0.05,
+  "en": {
+    "Carbex Kimya Kompleksi (sintetik nümunə)": "Carbex Chemical Complex (synthetic sample)",
+    "Kimya · Karbamid istehsalı": "Chemicals · Urea manufacturing",
+    "Sintez-1": "Synthesis-1",
+    "Qranulyasiya-2": "Granulation-2",
+    "Gecə": "Night",
+    "Səhər": "Morning",
+    "Axşam": "Evening",
+    "karbamid sintezi": "urea synthesis",
+    "qranulyasiya qülləsi": "granulation tower",
+    "Karbamid istehsalı": "Urea output",
+    "Kompressor və xətt dayanması": "Compressor & line downtime",
+    "Qeyri-standart qranul (brak)": "Off-spec granules (scrap)",
+    "qeyri-standart": "off-spec",
+    "ton": "t",
+    "Xarici hava rütubəti": "Outdoor air humidity",
+    "Təmir jurnalı": "Maintenance log",
+    "Xammal qəbulu": "Raw material intake",
+    "Qablaşdırma materialı qəbulu": "Packaging material intake",
+    "Laboratoriya (elek testi)": "Laboratory (sieve test)",
+    "Partiya istifadəsi": "Batch usage",
+    "İstifadə olunan partiya": "Batch in use",
+    " dayanması": " stoppage",
+    " partiyası": " batch",
+    "Kisələmə xətti partiyası ": "Bagging-line batch ",
+    " növbəsi amili": " shift factor",
+    "CO2 kompressoru K-201": "CO2 compressor K-201",
+    "co2 kompressoru K-201": "CO2 compressor K-201",
+    "Yüksək təzyiq pilləsində klapan çirklənməsi və vibrasiya siqnalı — xətt dayandı": "High-pressure stage valve fouling and vibration alarm — line stopped",
+    "yüksək təzyiq pilləsində klapan çirklənməsi və vibrasiya siqnalı — xətt dayandı": "high-pressure stage valve fouling and vibration alarm — line stopped",
+    " – təmir və profilaktika": " – repair and preventive maintenance",
+    "Biuret miqdarı": "Biuret content",
+    "Qranul nəmliyi": "Granule moisture",
+    "Gecikmə": "Delay",
+    "Miqdar": "Quantity",
+    "Qranul yapışması və 2 mm-dən kiçik tozlanma (elek testi)": "Granule caking and fines below 2 mm (sieve test)",
+    "qranul yapışması və 2 mm-dən kiçik tozlanma (elek testi)": "granule caking and fines below 2 mm (sieve test)",
+    "Maye ammonyak və karbamid əriməsi": "Liquid ammonia and urea melt",
+    "Polipropilen kisə 50 kq": "Polypropylene bag 50 kg",
+    "AmmoChem MMC": "AmmoChem LLC",
+    "NitroLine MMC": "NitroLine LLC",
+    "PolySack MMC": "PolySack LLC",
+    "Şərti qəbul: biuret və nəmlik normadan yuxarı, anbar ehtiyatı az; laboratoriya təsdiqi gözlənilmədən istifadəyə verilib": "Conditional acceptance: biuret and moisture above norm, low stock; released before laboratory approval",
+    "şərti qəbul: biuret və nəmlik normadan yuxarı, anbar ehtiyatı az; laboratoriya təsdiqi gözlənilmədən istifadəyə verilib": "conditional acceptance: biuret and moisture above norm, low stock; released before laboratory approval",
+    "Qəbul edildi (biuret sonradan ölçüldü)": "Accepted (biuret measured later)",
+    "Qəbul edildi": "Accepted",
+    "partiyasını ayır, ehtiyat partiyaya keç (": "batch: quarantine, switch to reserve batch (",
+    " qalığı)": " remainder)",
+    "Vakuum buxarlandırıcı temperaturu -3°C endirildi, dövriyyə sürəti +5% artırıldı": "Vacuum evaporator temperature lowered by 3°C, recirculation rate raised by 5%",
+    "vakuum buxarlandırıcı temperaturu -3°C endirildi, dövriyyə sürəti +5% artırıldı": "vacuum evaporator temperature lowered by 3°C, recirculation rate raised by 5%",
+    "vakuum buxarlandırıcı temperaturu -3°C endirildi, dövriyyə sürəti +5% artırıldı; NH3-388 ayrıldı, NH3-386 ehtiyat partiyasına keçildi; təchizatçıya iddia göndərildi": "vacuum evaporator temperature lowered by 3°C, recirculation rate raised by 5%; NH3-388 quarantined, switched to reserve NH3-386; supplier claim filed",
+    "Qeyri-standart qranul kəskin artdı": "Off-spec granules rose sharply",
+    "partiya NH3-388 Biuret 1,18% (norma ≤0,90%); qranul yapışması və tozlanma": "batch NH3-388 biuret 1.18% (norm ≤0.90%); granule caking and fines",
+    " həlli)": " fix)",
+    "Qəbulda normaya nəzarət: ": "Incoming inspection: ",
+    "; normadan kənar partiyanı şərti qəbul etmə, təchizatçıya iddia göndər": "; no conditional acceptance of out-of-norm batches, file a supplier claim",
+    "Xammal anbarı": "Raw material store",
+    "Keyfiyyət laboratoriyası": "Quality laboratory",
+    "Təchizat şöbəsi": "Procurement",
+    "Texnoloq E. Kərimov": "Technologist E. Karimov",
+    "Mexanik R. Əliyev": "Mechanic R. Aliyev",
+    "Mexanik T. Quliyev": "Mechanic T. Guliyev",
+    "Elektrik S. Məmmədov": "Electrician S. Mammadov",
+    "KİP mühəndisi L. Həsənova": "I&C engineer L. Hasanova",
+    "Açıq": "Open",
+    "açıq": "open",
+    "həll olundu": "resolved",
+    "24 saat": "24 h"
+  },
+  "data_haqqinda": [
+    [
+      "Paket",
+      "Sintetik simulyasiya: real müəssisənin məxfi datası deyil. tools/make_carbex.py sabit seed ilə 90 günlük karbamid istehsalını modelləşdirir",
+      "tools/make_carbex.py",
+      ""
+    ],
+    [
+      "Karbamid spesifikasiyası",
+      "Biuret ≤ 0,9%, nəmlik ≤ 0,5%, qranul ölçüsü 2–4 mm (≥ 90%)",
+      "Açıq beynəlxalq karbamid standartları (gübrə dərəcəli karbamid)",
+      ""
+    ],
+    [
+      "İstehsal profili",
+      "≈ 1 800 t/gün (plan ≈ 1 850 t), 2 xətt × 3 növbə, xana başına ≈ 55 dəq dayanma, ≈ 1,2% qeyri-standart",
+      "Simulyasiya parametrləri",
+      ""
+    ],
+    [
+      "Xərclər",
+      "Marja 195 / 185 AZN/t, qeyri-standart xərci 90 / 95 AZN/t, dayanma 2 200 AZN/saat — şərti parametrlər, Parametrlər panelindən dəyişdirilir",
+      "config.json",
+      ""
+    ]
+  ],
+  "data_haqqinda_en": [
+    [
+      "Package",
+      "Synthetic simulation — not confidential data of a real company. tools/make_carbex.py models 90 days of urea production with a fixed seed",
+      "tools/make_carbex.py",
+      ""
+    ],
+    [
+      "Urea specification",
+      "Biuret ≤ 0.9%, moisture ≤ 0.5%, granule size 2–4 mm (≥ 90%)",
+      "Open international urea standards (fertilizer grade)",
+      ""
+    ],
+    [
+      "Production profile",
+      "≈ 1,800 t/day (plan ≈ 1,850 t), 2 lines × 3 shifts, ≈ 55 min downtime per cell, ≈ 1.2% off-spec",
+      "Simulation parameters",
+      ""
+    ],
+    [
+      "Costs",
+      "Margin 195 / 185 AZN/t, off-spec cost 90 / 95 AZN/t, downtime 2,200 AZN/h — illustrative, editable in the Parameters panel",
+      "config.json",
+      ""
+    ]
+  ]
+}
