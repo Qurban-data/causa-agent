@@ -194,6 +194,9 @@ h2{color:#141414}h2 b{font-weight:900}.s-title h1.xl{color:#141414}.s-end h1.lgx
 .thx{position:absolute;left:110px;top:300px}.thx h1{font-size:120px;font-weight:900;letter-spacing:-.03em}.thx p{font-size:34px;color:#4B5563;margin-top:18px}.thx b{color:#EA580C}
 .me2{position:absolute;left:110px;bottom:110px;display:grid;grid-template-columns:120px auto;gap:2px 22px;align-items:center}.me2 img{grid-row:1/3;width:120px;height:120px;border-radius:50%;object-fit:cover}.me2 b{font-size:32px;align-self:end}.me2 span{font-size:24px;color:#6B7280;align-self:start}
 .qrX{position:absolute;right:140px;top:200px;width:560px;background:#fff;border-radius:32px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.1)}.qrX svg{width:100%;display:block}
+.s-title{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
+.s-title .brand{justify-content:center}.s-title h1.xl{margin:30px auto 26px;max-width:1300px;font-size:76px}.s-title .chips3{justify-content:center}
+.s-title .dashCard{position:static!important;width:980px!important;margin-top:36px}
 .endL{max-width:1000px}.qrs2{margin-top:44px}.qrs2 .qr.big{width:300px;text-align:left}.qrs2 .qr svg{border-radius:18px}
 .card2{position:absolute;right:160px;top:160px;width:460px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}.card2 img{display:block;width:100%}
 .ct2{background:#fff;color:#141414;font-size:24px;font-weight:700;padding:18px 26px;line-height:1.45}
