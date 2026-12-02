@@ -1,0 +1,10 @@
+{"slides": [
+ {"t": "0:00–0:20", "s": "Salam. Mən Gurban Rajabov, data analitikəm. Bu, CAUSA-dır: zavodda itkinin əsl səbəbini üç günə yox, üç dəqiqəyə tapan sistem. Hər rəqəm zavodun öz qeydlərindən gəlir."},
+ {"t": "0:20–0:45", "s": "Səhər saat səkkiz. Nümunə zavodda istehsal {dusme} düşüb — bu, gündə {itkiU} {unit} deməkdir, hər saat təxminən {saat} {unit}. Səbəb adətən {gun} gün Excel-də axtarılır. Bu gecikmə zavoda {gecikme} {unit} itkiyə başa gəlir."},
+ {"t": "0:45–1:05", "s": "CAUSA sensor tələb etmir. Mövcud Excel və CSV faylları kifayətdir. Sensoru olmayan iyirmi illik dəzgaha isə QR kart yapışdırırıq: usta on beş saniyədə üç rəqəm yazır. Data yoxdursa, sistem uydurmur — həmin maşını «Manual» nişanı ilə göstərir."},
+ {"t": "1:05–1:25", "s": "Rəhbər Dashboard-u üç sualı cavablayır: nə qədər itirdik — istehsal {dusme}; harada gizlənir — bir növbədə {dt} dəqiqə dayanma; nə qədərini qaytara bilərik — dərhal {berpa}. Pul rəqəmi yalnız istəsəniz açılır."},
+ {"t": "1:25–1:50", "s": "Bu, zavodun 3D rəqəmsal əkizidir. Maşına toxunursunuz — temperaturu, dayanmanı və «Niyə düşdü?» sualının cavabını görürsünüz. Simulyasiya düyməsi ilə tapşırıqlar icra olunanda zavodun necə sağaldığını canlı izləyirsiniz: gündə {berpaU} {unit} geri qayıdır."},
+ {"t": "1:50–2:15", "s": "Səbəblər sübutludur: itkinin {pay1}-i {sebeb1}, {pay2}-i {sebeb2}. Gecə növbəsi və temperatur kimi bəhanələri sistem keçmiş datayla yoxlayıb rədd edir. {izahsiz} izah olunmur — bunu açıq deyirik. Hər rəqəmin arxasında bir klikdə xam CSV sətri var."},
+ {"t": "2:15–2:45", "s": "Eyni sistem kod dəyişmədən qablaşdırma, kimya və sement zavodunda işləyir. Pilot otuz gündür: birinci həftə Excel ilə qoşuluruq. Maliyyə tərəfi: ildə {xerc} manat xərcə qarşı {illik} manat qənaət, ROI {roi} dəfə, geri ödəmə {payback} gün."},
+ {"t": "2:45–3:00", "s": "Səhər soruşun — CAUSA dəqiqələr içində dəqiq cavab verir. Pilot üçün bir zavod axtarıram. QR kodla LinkedIn-də mənimlə əlaqə saxlayın. Təşəkkür edirəm."}
+]}

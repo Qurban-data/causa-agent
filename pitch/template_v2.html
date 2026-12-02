@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Gurban Rajabov · Data Analyst · Founder of CAUSA">
+<title>CAUSA — Sənaye Kök Səbəb Agenti · Pitch</title>
+<style>
+{{FONTS}}
+:root{
+  --bg:#F7F7F5; --card:#FFFFFF; --soft:#F6F6F3; --line:#EAEAE5; --ink:#141414; --mute:#6C6C6C; --ink2:#3F3F3F;
+  --accent:#EA580C; --accentText:#C2410C; --chart:#F97316; --accentBg:#FFF4ED; --accentLine:#FED7AA;
+  --red:#DC2626; --redbg:#FEF2F2; --green:#15803D; --greenbg:#F0FDF4; --greenline:#BBF7D0; --track:#F1F1EC; --hatch:#DCDCD5;
+  --btn:#141414; --btnText:#fff; --shadow:0 2px 6px rgba(0,0,0,.04),0 18px 48px rgba(0,0,0,.08);
+  --e:cubic-bezier(.22,1,.36,1); --font:"Geist","Inter","Segoe UI",system-ui,sans-serif;
+}
+body.dark{
+  --bg:#0F1115; --card:#181C23; --soft:#1F2430; --line:#262B36; --ink:#F3F4F6; --mute:#9CA3AF; --ink2:#D1D5DB;
+  --accent:#F97316; --accentText:#FB923C; --accentBg:#2B1A10; --accentLine:#5A3317;
+  --red:#EF4444; --redbg:#2A1618; --green:#22C55E; --greenbg:#10251A; --greenline:#1E4D2F; --track:#262B36; --hatch:#3B4252;
+  --btn:#F3F4F6; --btnText:#0F1115; --shadow:0 2px 6px rgba(0,0,0,.3),0 18px 48px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:min(1vw,1.7778vh)}
+html,body{width:100vw;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;transition:background .4s var(--e),color .4s var(--e)}
+.num,[data-count]{font-variant-numeric:tabular-nums}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;padding:4.6rem 5.6rem 7.4rem;display:grid;opacity:0;visibility:hidden;transition:opacity .5s var(--e),visibility 0s .5s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .5s var(--e)}
+[data-a]{opacity:0;transform:translateY(1.2rem);transition:opacity .7s var(--e),transform .7s var(--e)}
+.slide.on [data-a].in{opacity:1;transform:none}
+.kicker{font-size:1.05rem;font-weight:600;letter-spacing:.14rem;text-transform:uppercase;color:var(--accentText)}
+h2.ttl{font-size:3.2rem;font-weight:700;letter-spacing:-.12rem;line-height:1.06;margin-top:.7rem;max-width:74rem}
+h2.ttl em{font-style:normal;color:var(--accentText)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.4rem;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.cta{display:inline-flex;align-items:center;gap:.7rem;background:var(--btn);color:var(--btnText);border-radius:999px;padding:.9rem 1.6rem;font-size:1.15rem;font-weight:600;text-decoration:none;transition:transform .2s var(--e)}
+.cta:hover{transform:translateY(-1px)}
+.demo{position:absolute;top:4.2rem;right:5.6rem;z-index:3}
+.shot{position:relative;border-radius:1.2rem;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--card)}
+.shot img{display:block;width:100%;height:auto}
+.shot .tag{position:absolute;left:1rem;top:1rem;background:var(--btn);color:var(--btnText);border-radius:999px;padding:.35rem .9rem;font-size:1rem;font-weight:700}
+.shot .tag.g{background:var(--green);color:#fff}
+/* fakt kartları: 1 böyük rəqəm + 1 qısa sətir */
+.facts{display:flex;flex-direction:column;gap:1.1rem}
+.fact{padding:1.3rem 1.5rem;display:flex;flex-direction:column;gap:.3rem}
+.fact b{font-size:3.1rem;font-weight:700;letter-spacing:-.1rem;line-height:1}
+.fact span{font-size:1.2rem;color:var(--mute);font-weight:500}
+.fact.r b{color:var(--red)}.fact.g{background:var(--greenbg);border-color:var(--greenline)}.fact.g b{color:var(--green)}
+.fact.o b{color:var(--accentText)}
+/* chrome */
+.chrome{position:fixed;left:0;right:0;bottom:0;height:6rem;display:flex;align-items:center;justify-content:space-between;padding:0 5.6rem;z-index:5;pointer-events:none}
+.partners{display:flex;align-items:center;gap:1.1rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.55rem 1.3rem;pointer-events:auto}
+.partners img{height:2.2rem;display:block}.partners img.c4{height:2.9rem}.partners i{width:1px;height:1.8rem;background:#EAEAE5}
+.author{font-size:1rem;color:var(--mute);font-weight:500}
+.ctr{display:flex;align-items:center;gap:1rem;pointer-events:auto}
+.ctr b{font-size:1.05rem;font-weight:600;letter-spacing:.06rem}
+.ctr button{width:2.6rem;height:2.6rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.2rem;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center}
+.ctr button svg{width:1.3rem;height:1.3rem}.ctr #theme .moon{display:none}body.dark .ctr #theme .sun{display:none}body.dark .ctr #theme .moon{display:block}
+#prog{position:fixed;left:0;top:0;height:.32rem;background:var(--accent);width:0;transition:width .6s var(--e);z-index:6}
+#notes{position:fixed;left:5.6rem;right:5.6rem;bottom:6.6rem;background:#141414;color:#F3F3F0;border-radius:1.2rem;padding:1.2rem 1.6rem;font-size:1.25rem;line-height:1.55;z-index:7;opacity:0;visibility:hidden;transform:translateY(.6rem);transition:opacity .25s,visibility 0s .25s,transform .25s}
+#notes.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--e),transform .35s var(--e)}#notes b{color:#FDBA74;margin-right:.8rem}
+body.dark .logo rect{fill:#F3F4F6}body.dark .logo path{stroke:#0F1115}
+/* 1 · Title */
+.s1{grid-template-columns:1fr 1fr;align-items:center;gap:3.6rem}
+.s1 .brand{display:flex;align-items:center;gap:1.4rem}
+.s1 .brand .logo{width:5.4rem;height:5.4rem}
+.s1 .brand h1{font-size:5.6rem;font-weight:700;letter-spacing:-.18rem;line-height:1}
+.s1 h2.ttl{font-size:3.4rem;margin-top:2.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.6rem}
+.chip{display:flex;flex-direction:column;gap:.15rem;padding:1rem 1.3rem;border-radius:1.1rem;background:var(--card);border:1px solid var(--line)}
+.chip b{font-size:2.3rem;font-weight:700;letter-spacing:-.08rem;line-height:1}.chip span{font-size:1.05rem;color:var(--mute);font-weight:500}
+.chip.r b{color:var(--red)}.chip.g b{color:var(--green)}
+.s1 .hero{transform:perspective(120rem) rotateY(-9deg) rotateX(3deg);transform-origin:left center}
+/* 2 · Problem */
+.s2{grid-template-columns:1fr 1.05fr;gap:3.6rem;align-content:center}
+.big{font-size:7.4rem;font-weight:700;letter-spacing:-.3rem;line-height:.95;color:var(--red);margin-top:2.4rem}
+.big small{font-size:2rem;letter-spacing:-.04rem;color:var(--ink);margin-left:.6rem}
+.bigsub{font-size:1.35rem;color:var(--mute);margin-top:.8rem}
+.tl3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
+.tl3 div{padding:1rem 1.2rem;border-radius:1rem;background:var(--card);border:1px solid var(--line)}
+.tl3 b{display:block;font-size:1.25rem;color:var(--accentText)}.tl3 span{font-size:1.15rem;color:var(--ink2);line-height:1.35;display:block;margin-top:.25rem}
+.tl3 div.hot{border-color:var(--red)}.tl3 div.hot b{color:var(--red)}
+.chartcard{padding:1.8rem 2rem;align-self:center}
+.chartcard .hd{display:flex;justify-content:space-between;align-items:baseline;font-size:1.15rem;color:var(--mute);font-weight:500}
+.chartcard .v{font-size:4.6rem;font-weight:700;color:var(--red);letter-spacing:-.15rem;line-height:1;margin-top:.4rem}
+.chartcard svg{width:100%;height:auto;margin-top:1.2rem;overflow:visible}
+.chartcard .delay{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;padding:1rem 1.2rem;border-radius:1rem;background:var(--redbg)}
+.chartcard .delay span{font-size:1.15rem;color:var(--ink2);font-weight:500}.chartcard .delay b{font-size:2rem;font-weight:700;color:var(--red)}
+.draw{stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 1.6s var(--e) .35s}
+.slide.on .draw.go{stroke-dashoffset:0}
+.fade-late{opacity:0;transition:opacity .6s var(--e) 1.6s}.slide.on .fade-late.go{opacity:1}
+.pulse{animation:pl 1.8s var(--e) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{0%{transform:scale(1);opacity:.45}100%{transform:scale(3);opacity:0}}
+/* 3 · Sensorsuz */
+.s3{grid-template-rows:auto 1fr;gap:2.2rem}
+.s3 .row{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center;min-height:0}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.stp{padding:1.4rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;position:relative}
+.stp .ic{width:4rem;height:4rem;border-radius:1.1rem;background:var(--accentBg);color:var(--accentText);display:flex;align-items:center;justify-content:center}
+.stp .ic svg{width:2.2rem;height:2.2rem}
+.stp .n{position:absolute;right:1.3rem;top:1.2rem;font-size:1.05rem;font-weight:700;color:var(--mute)}
+.stp b{font-size:1.6rem;font-weight:700;letter-spacing:-.04rem}.stp span{font-size:1.15rem;color:var(--mute)}
+.stp.legacy{border:2px solid var(--accent)}
+.stp.legacy .badge{align-self:flex-start;border:1.5px dashed var(--mute);border-radius:999px;padding:.2rem .7rem;font-size:.95rem;font-weight:700;color:var(--ink2)}
+.s3 .shot{transform:rotate(1.2deg)}
+/* 4 · Dashboard */
+.s4,.s5,.s6{grid-template-rows:auto 1fr;gap:2rem}
+.s4 .row{display:grid;grid-template-columns:1fr 22rem;gap:2.4rem;align-items:start;min-height:0}
+/* 5 · Twin */
+.s5 .row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.s5 .fx{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.6rem}
+.s5 .fx .fact b{font-size:2.5rem}
+/* 6 · Sübut */
+.s6 .row{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.s6 .shot{height:19rem}.s6 .shot img{height:100%;object-fit:cover;object-position:top left}
+.bars{display:flex;flex-direction:column;gap:1.5rem;padding:2rem 2.2rem}
+.bar .lb{display:flex;justify-content:space-between;align-items:baseline;font-size:1.35rem;font-weight:600}
+.bar .lb b{font-size:2.4rem;font-weight:700;letter-spacing:-.06rem}
+.bar .tr{height:1.3rem;border-radius:999px;background:var(--track);margin-top:.6rem;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:999px;width:0;transition:width 1.1s var(--e)}
+.bar.c1 i{background:var(--accent)}.bar.c2 i{background:var(--ink)}
+.bar.un .tr{background:repeating-linear-gradient(45deg,var(--track) 0 .45rem,var(--hatch) .45rem .7rem)}.bar.un i{background:transparent}
+.bar.un .lb{color:var(--mute)}
+.rejrow{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.rejrow span{position:relative;font-size:1.15rem;font-weight:600;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem}
+.rejrow span:after{content:"";position:absolute;left:.9rem;right:.9rem;top:52%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--e)}
+.rejrow span.x:after{transform:scaleX(1)}
+.rejh{font-size:1.05rem;font-weight:700;letter-spacing:.1rem;text-transform:uppercase;color:var(--mute);margin-top:1.8rem}
+.evi{display:flex;align-items:center;gap:1rem;margin-top:1.6rem;padding:1rem 1.2rem;border-radius:1rem;background:var(--accentBg);border:1px solid var(--accentLine);font-size:1.2rem;font-weight:600}
+.evi i{font-style:normal;background:var(--accent);color:#fff;border-radius:.6rem;padding:.3rem .7rem;font-size:1rem}
+/* 7 · Sənaye + pilot */
+.s7{grid-template-rows:auto auto 1fr;gap:1.8rem}
+.inds{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.ind{overflow:hidden;display:flex;flex-direction:column}
+.ind img{display:block;width:100%;height:10.5rem;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+.ind .in{padding:1rem 1.3rem 1.2rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.ind .nm{font-size:1.45rem;font-weight:700}.ind .sh{font-size:1rem;color:var(--mute);margin-top:.15rem}
+.ind .lv{text-align:right}.ind .lv b{display:block;font-size:2.2rem;font-weight:700;color:var(--red);letter-spacing:-.06rem;line-height:1}.ind .lv span{font-size:1rem;color:var(--mute)}
+.biz{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:stretch}
+.pilot{padding:1.4rem 1.6rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:start}
+.pilot h4,.roi h4{grid-column:1/-1;font-size:1.05rem;font-weight:700;letter-spacing:.1rem;text-transform:uppercase;color:var(--accentText)}
+.ps{display:flex;flex-direction:column;gap:.4rem;opacity:.35;transition:opacity .5s var(--e)}
+.ps i{width:2.8rem;height:2.8rem;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:1.1rem;color:var(--mute);transition:all .5s var(--e)}
+.ps.lit{opacity:1}.ps.lit i{background:var(--accent);border-color:var(--accent);color:#fff}
+.ps b{font-size:1.25rem;font-weight:700}.ps span{font-size:1.05rem;color:var(--mute);line-height:1.3}
+.roi{padding:1.4rem 1.6rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;align-content:start}
+.roi .rb{grid-column:1/-1;display:flex;flex-direction:column;gap:.6rem}
+.roi .rr{display:grid;grid-template-columns:9rem 1fr 9.5rem;align-items:center;gap:1rem;font-size:1.1rem;color:var(--mute);font-weight:500}
+.roi .rr .tr{height:1.1rem;border-radius:999px;background:var(--track);overflow:hidden}.roi .rr .tr i{display:block;height:100%;width:0;border-radius:999px;transition:width 1.3s var(--e)}
+.roi .rr b{font-size:1.45rem;color:var(--ink);text-align:right;white-space:nowrap}
+.roi .cost i{background:var(--ink)}.roi .save i{background:var(--green)}.roi .save b{color:var(--green)}
+.roi .k{background:var(--soft);border-radius:1rem;padding:.8rem 1rem}.roi .k>span{display:block;font-size:.95rem;color:var(--mute)}.roi .k b{font-size:2.1rem;font-weight:700;white-space:nowrap}
+/* 8 · final */
+.s8{grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center}
+.s8 .nm8{font-size:1.6rem;font-weight:700;color:var(--accentText)}
+.s8 .close{font-size:4rem;font-weight:700;letter-spacing:-.14rem;line-height:1.08;margin-top:.8rem}
+.contact{margin-top:2.4rem;display:flex;flex-direction:column;gap:.75rem;font-size:1.45rem}
+.contact a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.contact a:hover{border-color:var(--accent)}
+.contact span{color:var(--mute);font-size:1.1rem;display:inline-block;width:7rem}
+.bigpartners{display:inline-flex;align-items:center;gap:1.6rem;margin-top:2.4rem;background:#fff;border-radius:1.2rem;padding:.8rem 1.4rem;border:1px solid var(--line)}
+.bigpartners img{height:4rem}.bigpartners img.c4{height:5.2rem}.bigpartners i{width:1px;height:3rem;background:#EAEAE5}
+.pcard{padding:2.2rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem}
+.avatar{width:11rem;height:11rem;border-radius:50%;object-fit:cover;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:3.4rem;font-weight:700;color:var(--ink2)}
+.pcard .who{font-size:1.7rem;font-weight:700;letter-spacing:-.04rem}
+.qrwrap{background:#fff;border-radius:1rem;padding:.6rem;margin-top:.4rem}
+.qr{width:12.5rem;height:12.5rem;display:block}
+.pcard a.ql{font-size:1.1rem;color:var(--ink);text-decoration:none;font-weight:600}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}[data-a]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="deck">
+
+<!-- 1 -->
+<section class="slide s1" data-n="1">
+  <div>
+    <div class="brand" data-a>{{LOGO}}<h1>CAUSA</h1></div>
+    <h2 class="ttl" data-a>Zavodda itkinin əsl səbəbini <em>3 günə yox, 3 dəqiqəyə</em> tapan sistem</h2>
+    <div class="chips" data-a>
+      <div class="chip r"><b data-count="aqua.dusme" data-fmt="pct">0</b><span>istehsal düşdü</span></div>
+      <div class="chip g"><b data-count="aqua.berpa" data-fmt="pct">0</b><span>dərhal bərpa</span></div>
+      <div class="chip"><b>3</b><span>sənaye · 1 sistem</span></div>
+    </div>
+  </div>
+  <div class="shot hero" data-a><img data-img="dash" alt="CAUSA Rəhbər Dashboard-u"></div>
+</section>
+
+<!-- 2 -->
+<section class="slide s2" data-n="2">
+  <div>
+    <div class="kicker" data-a>Problem</div>
+    <h2 class="ttl" data-a>Hər gecikən saat zavoda minlərlə məhsul itkisi yaradır</h2>
+    <div class="big num" data-a>≈ <span data-count="aqua.saat" data-fmt="int">0</span><small id="u2a"></small></div>
+    <div class="bigsub" data-a id="sub2"></div>
+    <div class="tl3" data-a>
+      <div class="hot"><b>08:00</b><span>Göstərici düşür</span></div>
+      <div><b>10:30</b><span>İclas: fərziyyələr</span></div>
+      <div><b>Gün 2–3</b><span>Səbəb Excel-də</span></div>
+    </div>
+  </div>
+  <div class="card chartcard" data-a>
+    <div class="hd"><span id="chTitle">İstehsal · son 14 gün</span><span>AquaLine</span></div>
+    <div class="v" data-count="aqua.dusme" data-fmt="pct">0</div>
+    <svg id="ch2" viewBox="0 0 640 260" aria-hidden="true"></svg>
+    <div class="delay"><span id="dl2"></span><b class="num"><span data-count="aqua.gecikme" data-fmt="int">0</span> <small id="u2b" style="font-size:1.2rem"></small></b></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide s3" data-n="3">
+  <div><div class="kicker" data-a>Necə qoşulur</div><h2 class="ttl" data-a>Sensorsuz işləyir — hətta 20 illik köhnə avadanlıqlarda belə</h2></div>
+  <div class="row">
+    <div class="steps">
+      <div class="card stp" data-a><div class="n">01</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><b>Mövcud Excel / CSV</b><span>Sensor tələb etmir</span></div>
+      <div class="card stp legacy" data-a><div class="n">02</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><b>Köhnə dəzgaha QR kart</b><span>Usta 15 saniyədə 3 rəqəm yazır</span><span class="badge">Manual / Proxy</span></div>
+      <div class="card stp" data-a><div class="n">03</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><b>4 agent yoxlayır</b><span>Tapır · araşdırır · şübhə edir · hesablayır</span></div>
+      <div class="card stp" data-a><div class="n">04</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><b>Səhər 08:00 hesabatı</b><span>Səbəb + tapşırıq + məsul</span></div>
+    </div>
+    <div class="shot" data-a><img data-img="legacy" alt="Köhnə avadanlıq adapteri"></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide s4" data-n="4">
+  <a class="cta demo" href="CAUSA_tek_fayl.html" data-a>Canlı Demoya Keç →</a>
+  <div><div class="kicker" data-a>Rəhbər üçün</div><h2 class="ttl" data-a>Rəhbər Dashboard-u: 3 saniyədə itki və bərpa planı</h2></div>
+  <div class="row">
+    <div class="shot" data-a><img data-img="dash" alt="Rəhbər Dashboard-u"></div>
+    <div class="facts">
+      <div class="card fact r" data-a><b data-count="aqua.dusme" data-fmt="pct">0</b><span id="f4a"></span></div>
+      <div class="card fact o" data-a><b id="f4b"></b><span>gizli dayanma</span></div>
+      <div class="card fact g" data-a><b data-count="aqua.berpa" data-fmt="pct">0</b><span>dərhal bərpa olunur</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide s5" data-n="5">
+  <a class="cta demo" href="CAUSA_tek_fayl.html" data-a>Canlı Demoya Keç →</a>
+  <div><div class="kicker" data-a>Yeni · 3D</div><h2 class="ttl" data-a>3D Rəqəmsal Əkiz: Toxun, temperaturu gör, həlli simulyasiya et</h2></div>
+  <div>
+    <div class="row">
+      <div class="shot" data-a><img data-img="twin_now" alt="3D Digital Twin — cari vəziyyət"><span class="tag">Cari vəziyyət</span></div>
+      <div class="shot" data-a><img data-img="twin_sim" alt="3D Digital Twin — simulyasiya"><span class="tag g">Simulyasiya</span></div>
+    </div>
+    <div class="fx">
+      <div class="card fact" data-a><b id="f5a"></b><span id="f5as"></span></div>
+      <div class="card fact o" data-a><b>1 klik</b><span>«Niyə düşdü?» — cavab dərhal</span></div>
+      <div class="card fact g" data-a><b id="f5c"></b><span id="f5cs"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide s6" data-n="6">
+  <div><div class="kicker" data-a>Sübut</div><h2 class="ttl" data-a>Sübutlu Kök Səbəb: Boş bəhanələri rədd edir, bilmədiyini uydurmur</h2></div>
+  <div class="row">
+    <div>
+      <div class="card bars" data-a id="bars6"></div>
+    </div>
+    <div>
+      <div class="shot" data-a><img data-img="result" alt="Nəticə ekranı"></div>
+      <div class="rejh" data-a>Rədd edilən bəhanələr</div>
+      <div class="rejrow" data-a id="rej6"></div>
+      <div class="evi" data-a><i>1 klik</i>Hər rəqəm → xam CSV sətri</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide s7" data-n="7">
+  <div><div class="kicker" data-a>3 sənaye · pilot</div><h2 class="ttl" data-a>Eyni sistem: Qablaşdırma, Kimya və Sement zavodlarında</h2></div>
+  <div class="inds" id="inds"></div>
+  <div class="biz">
+    <div class="card pilot" data-a>
+      <h4>30 günlük pilot</h4>
+      <div class="ps"><i>1</i><b>Həftə 1</b><span>Excel/CSV qoşulur</span></div>
+      <div class="ps"><i>2</i><b>Həftə 2–4</b><span>Hər səhər hesabat</span></div>
+      <div class="ps"><i>3</i><b>Ay 2–3</b><span>ERP / MES</span></div>
+      <div class="ps"><i>4</i><b>2027</b><span>10+ zavod</span></div>
+    </div>
+    <div class="card roi" data-a>
+      <h4>Maliyyə · AquaLine pilotu</h4>
+      <div class="rb">
+        <div class="rr cost"><span>İllik xərc</span><div class="tr"><i id="barCost"></i></div><b><span data-count="aqua.cost" data-fmt="int">0</span> AZN</b></div>
+        <div class="rr save"><span>İllik qənaət</span><div class="tr"><i id="barSave"></i></div><b><span data-count="aqua.illik" data-fmt="int">0</span> AZN</b></div>
+      </div>
+      <div class="k"><span>ROI</span><b><span data-count="aqua.roi" data-fmt="dec1">0</span>x</b></div>
+      <div class="k"><span>Geri ödəmə</span><b><span data-count="aqua.payback" data-fmt="int">0</span> gün</b></div>
+      <div class="k"><span>Bir hadisədə</span><b><span data-count="aqua.hadise" data-fmt="int">0</span> <small style="font-size:1.1rem">AZN</small></b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide s8" data-n="8">
+  <div>
+    <div class="nm8" data-a>Gurban Rajabov · CAUSA</div>
+    <div class="close" data-a>Səhər soruş — dəqiqələr içində dəqiq cavab al</div>
+    <div class="contact" data-a>
+      <div><span>E-poçt</span><a href="mailto:qrecebov768@gmail.com">qrecebov768@gmail.com</a></div>
+      <div><span>Telefon</span><a href="tel:+994705287845">+994 70 528 78 45</a></div>
+      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/qurban-recebov/" target="_blank" rel="noopener">linkedin.com/in/qurban-recebov · Gurban Rajabov</a></div>
+    </div>
+    <div class="bigpartners" data-a><img class="c4" src="{{LOGO_4SIM}}" alt="4SİM"><i></i><img src="{{LOGO_SUPVC}}" alt="SUP.VC"></div>
+  </div>
+  <div class="card pcard" data-a>
+    {{PHOTO}}
+    <div class="who">Gurban Rajabov · Data Analitik</div>
+    <a class="qrwrap" href="https://www.linkedin.com/in/qurban-recebov/" target="_blank" rel="noopener" aria-label="LinkedIn QR">{{QR}}</a>
+    <a class="ql" href="https://www.linkedin.com/in/qurban-recebov/" target="_blank" rel="noopener">linkedin.com/in/qurban-recebov · Gurban Rajabov</a>
+  </div>
+</section>
+</div>
+<div class="chrome">
+  <div class="partners"><img class="c4" src="{{LOGO_4SIM}}" alt="4SİM"><i></i><img src="{{LOGO_SUPVC}}" alt="SUP.VC"></div>
+  <div class="author">Gurban Rajabov · Data Analitik · CAUSA müəllifi</div>
+  <div class="ctr">
+    <button id="theme" aria-label="Light / Dark (D)" title="Light / Dark (D)"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+    <button id="prev" aria-label="Əvvəlki">←</button><b id="count">01 / 08</b><button id="next" aria-label="Növbəti">→</button>
+  </div>
+</div>
+<div id="notes" aria-live="polite"></div>
+<script>{{DATA}}</script>
+<script>{{ENGINE}}</script>
+<script>
+"use strict";
+/* ---------- rəqəmlər: hamısı Engine.run() nəticəsindən ---------- */
+const F = Engine.fmt, P = {};
+for (const p of window.DATA.paketler) { const R = Engine.run(p), C = R.config, rc = R.recompute(C.xercler, C.biznes_ferziyyeleri); P[p.id] = { R, C, rc }; }
+const A = P.esas, s = A.rc.startap, E = A.C.esas_gosterici, UNIT = id => P[id].C.gostericiler[P[id].C.esas_gosterici].vahid;
+const share = R => R.ok.reduce((a, h) => a + h.pay, 0);
+const GECIKME = A.C.biznes_ferziyyeleri.agentsiz_gun;
+const V = {
+  "aqua.dusme": -A.R.X.dusme, "aqua.berpa": share(A.R), "aqua.saat": A.R.X.itki / 24, "aqua.gecikme": A.R.X.itki * GECIKME,
+  "aqua.cost": s.illik_xerc + A.C.biznes_ferziyyeleri.qurulum, "aqua.illik": s.illik_qenaet, "aqua.roi": s.roi_x, "aqua.payback": Math.round(s.geri_odenme_gun), "aqua.hadise": s.hadise_qenaet,
+};
+const FMT = { int: v => F.int(v), pct: v => F.pct(v), dec1: v => F.dec(v, 1) };
+const IMGS = {{IMGS}};
+const SCRIPT = {{SCRIPT}};
+const gz = A.R.log.find(l => l.kind === "gizli"), gzc = gz && A.R.X.T.find(x => x.key === gz.cell);
+const fill = str => str.replace(/\{(\w+)\}/g, (_, k) => ({ dusme: F.pct(A.R.X.dusme), itkiU: F.int(A.R.X.itki), unit: UNIT("esas"), saat: F.int(V["aqua.saat"]), gecikme: F.int(V["aqua.gecikme"]), gun: GECIKME,
+  berpa: F.pct(V["aqua.berpa"]), pay1: F.pct(A.R.ok[0].pay), pay2: F.pct(A.R.ok[1].pay), sebeb1: A.R.ok[0].ad, sebeb2: A.R.ok[1].ad.toLocaleLowerCase("az"), izahsiz: F.pct(A.R.izahsiz),
+  dt: gzc ? F.int(gzc.dt) : "", carbexU: F.int(P.carbex.R.X.itki), xerc: F.int(V["aqua.cost"]), illik: F.int(s.illik_qenaet), roi: F.dec(s.roi_x, 1), payback: F.int(s.geri_odenme_gun),
+  berpaU: F.int(V["aqua.berpa"] * A.R.X.itki) }[k] ?? k));
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = q => document.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const SVGNS = "http://www.w3.org/2000/svg";
+const el = (t, a = {}, p) => { const e = document.createElementNS(SVGNS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+
+/* ---------- tema ---------- */
+const DARK = () => document.body.classList.contains("dark");
+function setImgs() { $$("img[data-img]").forEach(i => { const v = IMGS[i.dataset.img]; i.src = typeof v === "string" ? v : v[DARK() ? "d" : "l"]; }); }
+function setTheme(d) { document.body.classList.toggle("dark", d); try { localStorage.setItem("causa_slides_theme", d ? "dark" : "light"); } catch (e) {} setImgs(); drawChart(); }
+$("#theme").onclick = () => setTheme(!DARK());
+
+/* ---------- mətnlər (fiziki vahidlər) ---------- */
+$("#u2a").textContent = `${UNIT("esas")} / saat`; $("#u2b").textContent = UNIT("esas");
+$("#sub2").textContent = `AquaLine nümunəsi · gündə ${F.int(A.R.X.itki)} ${UNIT("esas")}`;
+$("#dl2").textContent = `${GECIKME} gün gecikmə =`;
+$("#f4a").textContent = `istehsal · ${F.int(A.R.X.itki)} ${UNIT("esas")}`;
+$("#f4b").textContent = gzc ? `${F.int(gzc.dt)} dəq` : "—";
+{ const sk = Object.keys(A.C.serait_gostericileri || {})[0], hy = A.R.hyps.find(h => h.tip === "serait");
+  $("#f5a").textContent = hy && !hy.ok ? "Xeyr" : "Bəli"; $("#f5as").textContent = sk ? `temperatur səbəb ${hy && !hy.ok ? "deyil" : "ola bilər"} — yoxlandı` : "temperatur ölçülmür"; }
+$("#f5c").textContent = `+${F.int(V["aqua.berpa"] * A.R.X.itki)}`; $("#f5cs").textContent = `${UNIT("esas")} / gün bərpa`;
+$("#rej6").innerHTML = A.R.hyps.filter(h => !h.ok).map(h => `<span>${h.ad}</span>`).join("");
+{ const rows = A.R.ok.map((h, i) => ({ c: i ? "c2" : "c1", ad: h.ad, v: h.pay })).concat([{ c: "un", ad: "İzah olunmur — uydurulmur", v: A.R.izahsiz }]);
+  $("#bars6").innerHTML = rows.map((r, i) => `<div class="bar ${r.c}"><div class="lb"><span>${r.ad}</span><b data-count="pay${i}" data-fmt="pct">0</b></div><div class="tr"><i data-w="${r.v}"></i></div></div>`).join("");
+  rows.forEach((r, i) => V["pay" + i] = r.v); }
+{ const N = { esas: ["AquaLine", "Qablaşdırma"], carbex: ["Carbex", "Kimya · karbamid"], klinkertech: ["KlinkerTech", "Sement"] };
+  $("#inds").innerHTML = Object.keys(N).map(id => `<div class="card ind" data-a><img data-img="ind_${id}" alt="${N[id][0]}"><div class="in"><div><div class="nm">${N[id][0]}</div><div class="sh">${N[id][1]}</div></div>
+    <div class="lv"><b>${F.pct(-P[id].R.X.dusme)}</b><span>${F.int(P[id].R.X.itki)} ${UNIT(id)} / gün</span></div></div></div>`).join(""); }
+
+/* ---------- slayd 2: qrafik ---------- */
+function drawChart() {
+  const svg = $("#ch2"); svg.innerHTML = ""; const rows = A.R.kpi[E].slice(-14), W = 640, H = 260, pad = 14, dk = DARK();
+  const vals = rows.flatMap(r => [r.v, r.gozlenen].filter(v => v != null)), lo = Math.min(...vals) * .97, hi = Math.max(...vals) * 1.02;
+  const X = i => pad + i * (W - 2 * pad) / (rows.length - 1), Y = v => H - 26 - (v - lo) / (hi - lo) * (H - 50);
+  for (let i = 0; i < 4; i++) el("line", { x1: pad, x2: W - pad, y1: 20 + i * 66, y2: 20 + i * 66, stroke: dk ? "#262B36" : "#F1F1EC" }, svg);
+  const exp = rows.map((r, i) => r.gozlenen ? `${X(i)},${Y(r.gozlenen)}` : null).filter(Boolean).join(" ");
+  el("polyline", { points: exp, fill: "none", stroke: dk ? "#6B7280" : "#B8B8B2", "stroke-width": 2, "stroke-dasharray": "6 6", class: "fade-late go" }, svg);
+  const pts = rows.map((r, i) => [X(i), Y(r.v)]);
+  el("path", { d: `M${pts[0][0]},${H - 26} ` + pts.map(p => `L${p[0]},${p[1]}`).join(" ") + ` L${pts.at(-1)[0]},${H - 26} Z`, fill: "rgba(249,115,22,0.09)", class: "fade-late go" }, svg);
+  const line = el("polyline", { points: pts.map(p => p.join(",")).join(" "), fill: "none", stroke: "#F97316", "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round", class: "draw go" }, svg);
+  line.style.setProperty("--L", 2000);
+  const lp = pts.at(-1), red = dk ? "#EF4444" : "#DC2626";
+  el("circle", { cx: lp[0], cy: lp[1], r: 9, fill: "none", stroke: red, "stroke-width": 2.5, class: "pulse fade-late go" }, svg);
+  el("circle", { cx: lp[0], cy: lp[1], r: 8, fill: red, stroke: dk ? "#181C23" : "#fff", "stroke-width": 3, class: "fade-late go" }, svg);
+  [0, 7, rows.length - 1].forEach(i => { const t = el("text", { x: X(i), y: H - 4, "font-size": 15, fill: dk ? "#9CA3AF" : "#6C6C6C", "text-anchor": i ? (i === rows.length - 1 ? "end" : "middle") : "start", "font-family": "Geist, Inter, sans-serif" }, svg); t.textContent = F.dateS(rows[i].tarix); });
+}
+
+/* ---------- naviqasiya ---------- */
+const slides = $$(".slide"), N = slides.length; let cur = 0, timers = [];
+function countUp(e) {
+  const to = V[e.dataset.count], f = FMT[e.dataset.fmt] || FMT.int; if (to == null) return;
+  if (RM) { e.textContent = f(to); return; }
+  const t0 = performance.now(), dur = 900;
+  const st = now => { const k = Math.min(1, (now - t0) / dur), q = 1 - Math.pow(1 - k, 3); e.textContent = f(to * q); if (k < 1) requestAnimationFrame(st); else e.textContent = f(to); };
+  requestAnimationFrame(st);
+}
+function enter(i) {
+  timers.forEach(clearTimeout); timers = [];
+  const sl = slides[i];
+  $$("[data-a]", sl).forEach(e => e.classList.remove("in"));
+  $$(".draw,.fade-late", sl).forEach(e => e.classList.remove("go"));
+  $$(".bar i, #barCost, #barSave", sl).forEach(e => e.style.width = "0");
+  $$(".rejrow span", sl).forEach(e => e.classList.remove("x")); $$(".ps", sl).forEach(e => e.classList.remove("lit"));
+  $$("[data-a]", sl).forEach((e, k) => timers.push(setTimeout(() => e.classList.add("in"), RM ? 0 : 120 + k * 100)));
+  $$("[data-count]", sl).forEach(e => { e.textContent = (FMT[e.dataset.fmt] || FMT.int)(0); timers.push(setTimeout(() => countUp(e), RM ? 0 : 350)); });
+  timers.push(setTimeout(() => $$(".draw,.fade-late", sl).forEach(e => e.classList.add("go")), RM ? 0 : 250));
+  timers.push(setTimeout(() => $$(".bar i", sl).forEach(e => e.style.width = (100 * +e.dataset.w) + "%"), RM ? 0 : 600));
+  $$(".rejrow span", sl).forEach((e, k) => timers.push(setTimeout(() => e.classList.add("x"), RM ? 0 : 1300 + k * 400)));
+  if (i === 6) { const mx = Math.max(V["aqua.cost"], V["aqua.illik"]);
+    timers.push(setTimeout(() => { $("#barCost").style.width = (100 * V["aqua.cost"] / mx) + "%"; $("#barSave").style.width = (100 * V["aqua.illik"] / mx) + "%"; }, RM ? 0 : 650));
+    $$(".ps", sl).forEach((e, k) => timers.push(setTimeout(() => e.classList.add("lit"), RM ? 0 : 1100 + k * 450))); }
+}
+function go(i) {
+  i = Math.max(0, Math.min(N - 1, i)); slides.forEach((x, k) => x.classList.toggle("on", k === i)); cur = i;
+  $("#count").textContent = String(i + 1).padStart(2, "0") + " / " + String(N).padStart(2, "0");
+  $("#prog").style.width = (100 * (i + 1) / N) + "%";
+  $("#notes").innerHTML = `<b>${SCRIPT[i].t}</b>${fill(SCRIPT[i].s)}`;
+  try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+  enter(i);
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "PageDown" || e.code === "Space") { e.preventDefault(); go(cur + 1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); }
+  else if (e.key === "Home") go(0); else if (e.key === "End") go(N - 1);
+  else if (/^[fF]$/.test(e.key)) { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+  else if (/^[pP]$/.test(e.key)) $("#notes").classList.toggle("on");
+  else if (/^[dD]$/.test(e.key)) setTheme(!DARK());
+});
+$("#prev").onclick = () => go(cur - 1); $("#next").onclick = () => go(cur + 1);
+let th = null; try { th = localStorage.getItem("causa_slides_theme"); } catch (e) {}
+if (/[?&]theme=dark/.test(location.search)) th = "dark";
+setTheme(th === "dark");
+const start = Math.max(0, Math.min(N - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => go(start));
+</script>
+</body>
+</html>
