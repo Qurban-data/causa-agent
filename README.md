@@ -106,6 +106,13 @@ python tools/check_words.py
 - **3D Twin paneli**: iş parametrləri (zal/ortam temperaturu yalnız datada olan yerdə, norma = son 28 günün diapazonu), sual chip-ləri, Xam CSV sübutu. Datada olmayan temperatur uydurulmur — "Manual / Proxy".
 
 
+
+## V4 (rəhbər təqdimatı)
+- **CEO paneli** (açılış): zavod OEE (Əlçatanlıq × Performans × Keyfiyyət), xətt kartları, növbə brakı, bərpa potensialı, 3 sahəli portfel.
+- **Data axını**: üfürmə maşını (S7 PLC) → OPC UA / WS Pack → kollektor → `olcmeler.csv` / `hadiseler.csv`; hər sütunun mənbəyi və bu günün dəyəri, xam sətirə keçid.
+- AI Araşdırma ekranında AZN çıxarıldı (itki fiziki vahidlə).
+- Pitch V4: `pitch/index.html` (doğma HTML, N = spiker qeydləri, F = tam ekran), tək fayl `CAUSA_Pitch_V4.html`, nitq `CAUSA_Nitq.md`. Qurma: `node pitch/v4/build_deck.js`.
+
 ## V3 (hakaton final)
 - **Canlı sayt:** https://causa-agent.vercel.app · **Pitch (HTML):** https://causa-agent.vercel.app/pitch/
 - **Fokus avadanlıq ekranı** (açılış): Xətt-2 PET üfürmə maşını (SBM) — preform girişi, İQ soba, üfürmə çarxı, brak çıxışı; rəqəmlər `Engine.run()`-dan. `config.json → fokus_avadanliq` ilə seçilir.
