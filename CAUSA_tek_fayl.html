@@ -980,6 +980,35 @@ body.dark .fs.hi{background:rgba(234,88,12,.15)}body.dark .fs.dk{background:#F2F
 .csh span{font-size:12.5px;color:var(--mute)}.csh b{font-size:22px}.csh em{font-style:normal;font-size:12px;color:var(--mute)}.csh .hot{background:var(--red);}.csh .hot span,.csh .hot b,.csh .hot em{color:#fff}
 .cl.bad .csh div:not(.hot){background:#fff}body.dark .cl.bad .csh div:not(.hot){background:var(--soft)}
 .ft .ref{white-space:nowrap}#s7{grid-template-columns:1.15fr 1fr}
+/* ---- 4 sahə ---- */
+#s6{grid-template-columns:minmax(0,1fr) 400px}
+.ceoLens{padding:18px 22px;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.lg4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;flex:1;min-height:0}
+.lens{border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;background:var(--card)}
+.lens.crit{border-color:var(--redline);background:var(--redbg)}.lens.warn{border-color:#FED7AA;background:#FFF7ED}
+body.dark .lens.warn{background:rgba(234,88,12,.1);border-color:rgba(234,88,12,.35)}
+.lh{display:flex;align-items:center;gap:10px}.lh i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--ink);color:var(--card);display:grid;place-items:center;font-size:13px;font-weight:700}.lh b{font-size:18px;flex:1}
+.ls{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px}.ls.crit{background:var(--red);color:#fff}.ls.warn{background:#EA580C;color:#fff}.ls.ok{background:var(--greenbg);color:var(--green)}
+.lv{display:flex;align-items:baseline;gap:10px}.lv b{font-size:40px;line-height:1}.lens.crit .lv b{color:var(--red)}.lens.warn .lv b{color:#EA580C}.lv span{font-size:13.5px;color:var(--mute)}
+.lsig{font-size:14px}.lev{font-size:13px;color:var(--mute);margin-top:auto;line-height:1.4}.lev .ref,.ll .ref{white-space:nowrap}
+.okk{color:var(--green);font-weight:600}
+.lb{display:grid;gap:5px}.lb div{display:grid;grid-template-columns:130px 1fr 64px;align-items:center;gap:8px;font-size:13px}.lb i{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.lb i b{display:block;height:100%;background:var(--mute);border-radius:4px}.lb .hot i b{background:#EA580C}.lb .hot span,.lb .hot em{font-weight:700;color:var(--ink)}.lb em{font-style:normal;text-align:right}
+.lb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ll{list-style:none;display:grid;gap:7px;font-size:13.5px;padding:0;margin:0}.ll li{padding-left:14px;position:relative;line-height:1.35}.ll li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:#EA580C}
+.ceoSide{grid-template-rows:auto 1fr}.ceoChain,.ceoMini{padding:18px 22px;min-height:0;overflow:hidden}
+.chn{display:grid;gap:0}.cs{display:grid;grid-template-columns:34px 1fr;gap:10px;position:relative;padding-bottom:14px}
+.cs:not(:last-child)::after{content:"";position:absolute;left:16px;top:32px;bottom:2px;width:2px;background:var(--line)}
+.cs i{font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;background:var(--mute)}
+.cs.r i{background:var(--red)}.cs.o i{background:#EA580C}.cs.k i{background:var(--ink);color:var(--card)}.cs b{display:block;font-size:15px}.cs span{font-size:13.5px;color:var(--mute)}
+.unx{font-size:13.5px;color:var(--mute);margin:4px 0 12px}.unx b{color:var(--ink)}
+.mls{display:grid;gap:8px}.ml{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ml b{font-size:15px}.ml span{font-size:26px;font-weight:700}.ml em{font-style:normal;font-size:12px;color:var(--mute)}.ml.bad{border-color:var(--redline);background:var(--redbg);cursor:pointer}.ml.bad span{color:var(--red)}
+@media (max-width:1300px){.lg4{grid-template-columns:1fr;grid-template-rows:auto}}
+.ltask{display:grid;gap:6px;margin-top:6px}.ltask div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}.ltask b{display:block;font-size:13.5px}.ltask span{font-size:12px;color:var(--mute)}
+.ltask.none{font-size:13px;color:var(--mute);background:transparent}
+.ceoLens{overflow:auto}.lens{overflow:visible}
+@media (max-height:980px){.lev{display:none}.ltask span{display:none}.lv b{font-size:34px}.lens{padding:12px 14px;gap:6px}}
 </style>
 </head>
 <body>
@@ -3430,43 +3459,110 @@ ${pin(1, 150, 112, "bad")}${pin(2, 420, 206, pk && pk.anom ? "warn" : "")}${pin(
   };
 
   const big = (v, plain) => v >= 10000 ? (plain ? I(v / 1000) + t(" min", "k") : `${I(v / 1000)}<small>${t(" min", "k")}</small>`) : I(v);
+  function parseH(txt) {                 // hadiseler.csv (dırnaqlı sahələr nəzərə alınır)
+    const L = String(txt).trim().split(/\r?\n/), h = L[0].split(","), out = [];
+    const sp = line => { const r = []; let cur = "", q = false; for (const ch of line) { if (ch === '"') q = !q; else if (ch === "," && !q) { r.push(cur); cur = ""; } else cur += ch; } r.push(cur); return r; };
+    for (let i = 1; i < L.length; i++) { const c = sp(L[i]), o = { row: i + 1 }; h.forEach((k, j) => o[k] = c[j]); o.v = o.deyer === "" ? null : +o.deyer; out.push(o); }
+    return out;
+  }
+  function lenses() {
+    const H = parseH(PK.hadiseler), M = C.menbeler || {};
+    const src = (rol, tip) => Object.keys(M).filter(k => M[k].rol === rol && (!tip || M[k].itki_tipi === tip));
+    const eqS = src("sebeb", "dayanma"), suS = src("sebeb", "brak");
+    const okBy = arr => R.ok.filter(h => arr.includes(h.menbe));
+    // Təchizat: partiyalar, normadan kənar, təchizatçı
+    const sup = H.filter(r => suS.includes(r.menbe)), batches = {}, outN = {};
+    for (const r of sup) { const b = (batches[r.obyekt] = batches[r.obyekt] || { id: r.obyekt, ven: "", bad: 0 }); if (/·/.test(r.teyin) && r.v == null) b.ven = r.teyin.split("·").pop().trim();
+      const lo = r.norma_min !== "" ? +r.norma_min : null, hi = r.norma_max !== "" ? +r.norma_max : null;
+      if (r.v != null && ((lo != null && r.v < lo) || (hi != null && r.v > hi))) { b.bad++; outN[r.obyekt] = r; } }
+    const bl = Object.values(batches), badB = bl.filter(b => b.bad), ven = {};
+    for (const b of bl) { if (!b.ven) continue; const v = (ven[b.ven] = ven[b.ven] || { n: 0, bad: 0 }); v.n++; if (b.bad) v.bad++; }
+    const todayB = R.ok.map(h => batches[h.obyekt]).find(Boolean), venTop = todayB && ven[todayB.ven] ? [todayB.ven, ven[todayB.ven]] : Object.entries(ven).filter(([, v]) => v.bad).sort((a, b) => b[1].bad - a[1].bad)[0];
+    // Avadanlıq: dayanma dəqiqəsi maşın üzrə (planlı 0-lar çıxılır)
+    const rep = H.filter(r => eqS.includes(r.menbe) && r.v > 0), mach = {};
+    for (const r of rep) mach[r.obyekt] = (mach[r.obyekt] || 0) + r.v;
+    const machTop = Object.entries(mach).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    // Kommunikasiya: şərti qəbul / sonradan ölçmə, təkrarlanan hal, gecikmə
+    const cond = H.filter(r => /şərti|sonradan|conditional/i.test(r.status || ""));
+    const late = Object.values(outN).filter(r => /gecikm|delay/i.test(r.teyin));
+    // İşçi qüvvəsi: növbə üzrə orta bərpa vaxtı, açar şəxs asılılığı, növbə fərziyyəsinin hökmü
+    const byN = {}; for (const r of rep) (byN[r.novbe] = byN[r.novbe] || []).push(r.v);
+    const avgN = C.novbeler.map(n => ({ n, v: byN[n] ? byN[n].reduce((a, b) => a + b, 0) / byN[n].length : 0, c: (byN[n] || []).length }));
+    const per = {}; for (const r of H.filter(r => eqS.includes(r.menbe))) if (r.mesul) per[r.mesul] = (per[r.mesul] || 0) + 1;
+    const perTop = Object.entries(per).sort((a, b) => b[1] - a[1])[0], perTot = Object.values(per).reduce((a, b) => a + b, 0);
+    const shiftH = R.hyps.find(h => h.tip === "novbe");
+    const badRows = Object.values(outN).map(r => ({ id: r.obyekt, ven: (batches[r.obyekt] || {}).ven || "", t: r.tarix, k: r.teyin, row: r.row }));
+    return { H, eqS, suS, sup: { ok: okBy(suS), n: bl.length, bad: badB, venTop, badRows }, eq: { ok: okBy(eqS), machTop, n: rep.length },
+      com: { cond, late, pres: R.presedent }, wf: { avgN, perTop, perTot, shiftH, per } };
+  }
+  const nf = v => Number.isInteger(+v) ? I(v) : D(v, String(v).split(".")[1].length);
   function renderCEO() {
-    const rows = parse(PK.olcmeler), today = R.today, days = R.days.slice(-14);
+    const rows = parse(PK.olcmeler), today = R.today;
     const L = oee(rows, C, today), all = oee(rows, C);
     const tot = L.reduce((a, o) => ({ e: a.e + o.e, b: a.b + o.b, pl: a.pl + o.pl }), { e: 0, b: 0, pl: 0 });
-    const wO = L.reduce((a, o) => a + o.O * o.pl, 0) / tot.pl, plantO = wO, brak = tot.b / (tot.e + tot.b);
+    const plantO = L.reduce((a, o) => a + o.O * o.pl, 0) / tot.pl, brak = tot.b / (tot.e + tot.b);
     const hist = d => { const s = all.filter(o => o.t === d); const p = s.reduce((a, o) => a + o.pl, 0); return p ? s.reduce((a, o) => a + o.O * o.pl, 0) / p : 0; };
-    const base = Engine.median(R.days.slice(-29, -1).map(hist));
-    const ok = R.ok, berpa = ok.reduce((s, h) => s + h.pay, 0), F = C.fokus_avadanliq;
-    const crit = L.slice().sort((a, b) => a.O - b.O)[0];
-    const lines = L.map(o => { const tr = days.map(d => (all.find(a => a.x === o.x && a.t === d) || {}).O || 0), bad = o === crit && o.O < base - .05;
-      const bar = (lbl, v) => `<div class="cb"><span>${lbl}</span><i><b style="width:${Math.min(100, v * 100)}%"></b></i><em class="num">${P(v)}</em></div>`;
-      return `<div class="cl ${bad ? "bad" : ""}" ${bad && F ? 'data-go="5"' : ""}><div class="clh"><b>${esc(g(o.x))}</b><span>${esc(g((C.xett_tesviri || {})[o.x] || ""))}</span>${bad ? `<span class="pill p-red">${t("Kritik", "Critical")}</span>` : `<span class="pill p-green">${t("Normal", "Normal")}</span>`}</div>
-        <div class="clo num ${bad ? "red" : ""}">${P(o.O)}<small>OEE</small></div>${spark(tr, 220, 40, bad ? "#DC2626" : "#15803D")}
-        <div class="cbs">${bar(t("Əlçatanlıq", "Availability"), o.A)}${bar(t("Performans", "Performance"), Math.min(o.P, 1))}${bar(t("Keyfiyyət", "Quality"), o.Q)}</div>
-        <div class="csh">${C.novbeler.map(n => { const c = R.X.T.find(z => z.xett === o.x && z.novbe === n); if (!c) return ""; const r = c.br / (c.fakt + c.br), hot = R.anomCells.some(a => a.key === c.key); return `<div class="${hot ? "hot" : ""}"><span>${esc(g(n))}</span><b class="num">${P(r)}</b><em>${t("brak", "scrap")}</em></div>`; }).join("")}</div>
-        ${bad && F ? `<button class="cta clgo">${esc(t(F.ad.az, F.ad.en))} →</button>` : ""}</div>`; }).join("");
-    // portfel: eyni mühərrik, digər zavodlar
-    const port = PAKETLER.map(p => { const r = p.id === PK.id ? R : Engine.run(p), c = r.config, top = r.ok[0];
-      return `<div class="pf ${p.id === PK.id ? "on" : ""}" data-pk="${p.id}"><div class="pfs">${esc(g(c.sahe))}</div><div class="pfn">${esc(g(c.zavod)).replace(/\s*\(.*\)$/, "")}</div>
-        <div class="pfk"><b class="num red">${fPct(-r.X.dusme)}</b><span>${t("istehsal", "output")}</span></div><div class="pft">${top ? esc(g(top.ad)) + " · " + fPct(top.pay) : "–"}</div></div>`; }).join("");
+    const base = Engine.median(R.days.slice(-29, -1).map(hist)), U = esc(g(unit(C.esas_gosterici)));
+    const ok = R.ok, berpa = ok.reduce((s, h) => s + h.pay, 0), Z = lenses();
+    const presW = R.presedent ? String(R.presedent.hadise.gorulen_is || "").split(";")[0].slice(0, 18) : "\u0000";
+    const cat = k => { const x = String(k.t); if (Z.sup.ok.some(h => x.includes(h.obyekt)) || /qəbul|norma|accept/i.test(x)) return 1; if (Z.eq.ok.some(h => x.includes(h.obyekt))) return 2; if (x.includes(presW) || /\(\d+ \S+ həlli\)/.test(x)) return 3; return 4; };
+    const tk = n => { const L2 = R.tasks.filter(k => cat(k) === n); return L2.length ? `<div class="ltask">${L2.map(k => `<div><b>→ ${esc(g(String(k.t).split(/[;:(]/)[0].trim()))}</b><span>${esc(g(k.w))} · ${esc(g(k.d))}</span></div>`).join("")}</div>` : `<div class="ltask none">${t("Bu gün tapşırıq yoxdur — izləmə", "No task today — monitor")}</div>`; };
+    const ref = (f, n, txt) => n ? `<a href="#" class="ref" data-f="${f}" data-n="${n}">${txt || t("sübut", "evidence")}</a>` : "";
+    const pctOf = arr => arr.reduce((s, h) => s + h.pay, 0);
+    const st = (cls, az, en) => `<span class="ls ${cls}">${t(az, en)}</span>`;
+    const bars = (items, fmt) => { const mx = Math.max(...items.map(i => i[1]), 1); return `<div class="lb">${items.map(([k, v, hot]) => `<div class="${hot ? "hot" : ""}"><span>${esc(g(k))}</span><i><b style="width:${v / mx * 100}%"></b></i><em class="num">${fmt(v)}</em></div>`).join("")}</div>`; };
+    // 1 Təchizat
+    const s1 = Z.sup.ok, s1p = pctOf(s1), b0 = Z.sup.bad.find(b => s1.some(h => h.obyekt === b.id)) || Z.sup.bad[0];
+    const c1 = `<div class="lens ${s1p ? "crit" : ""}"><div class="lh"><i>1</i><b>${t("Təchizat", "Supply")}</b>${s1p ? st("crit", "Kritik", "Critical") : st("ok", "Normal", "Normal")}</div>
+      <div class="lv"><b class="num">${s1p ? fPct(s1p) : "0%"}</b><span>${t("bugünkü itkinin payı", "of today's loss")}</span></div>
+      <div class="lsig"><b>${Z.sup.bad.length} / ${Z.sup.n}</b> ${t("partiya normadan kənar · 90 gün", "batches out of spec · 90 days")}${Z.sup.venTop ? ` · <b>${esc(Z.sup.venTop[0])}</b>: ${Z.sup.venTop[1].bad}/${Z.sup.venTop[1].n}` : ""}</div>
+      <ul class="ll">${Z.sup.badRows.map(r => `<li><b>${esc(r.id)}</b> ${esc(g(r.k).split(",")[0])} · ${fD(r.t)}${r.ven ? " · " + esc(r.ven) : ""} ${ref("hadiseler.csv", r.row)}</li>`).join("")}</ul>
+      ${tk(1)}<div class="lev">${s1[0] ? `${esc(g(s1[0].ad))}: ${s1[0].bad.map(r => `${esc(g(r.teyin).split(",")[0])} ${nf(r.deyer)} (${t("norma", "norm")} ${r.norma_min !== null ? "≥ " + nf(r.norma_min) : "≤ " + nf(r.norma_max)})`).join(" · ")} ${ref("hadiseler.csv", s1[0].bad.map(r => r._setir).join(","))}` : ""}</div></div>`;
+    // 2 Avadanlıq
+    const e1 = Z.eq.ok, e1p = pctOf(e1);
+    const c2 = `<div class="lens ${e1p >= .2 ? "warn" : ""}"><div class="lh"><i>2</i><b>${t("Avadanlıq", "Equipment")}</b>${e1p >= .2 ? st("warn", "Diqqət", "Watch") : st("ok", "Normal", "Normal")}</div>
+      <div class="lv"><b class="num">${e1p ? fPct(e1p) : "0%"}</b><span>${t("bugünkü itkinin payı", "of today's loss")}</span></div>
+      ${bars(Z.eq.machTop.map(([k, v]) => [k, v, e1.some(h => h.obyekt === k)]), v => I(v) + " " + t("dəq", "min"))}
+      ${tk(2)}<div class="lev">${e1[0] ? `${t("Bu gün", "Today")}: ${esc(g(e1[0].ad))} · ${esc(g(e1[0].sebeb || ""))} ${ref("hadiseler.csv", e1[0].hadise && e1[0].hadise._setir)}` : t("90 gün dayanma dəqiqəsi maşın üzrə", "90-day downtime minutes by machine")}</div></div>`;
+    // 3 Kommunikasiya
+    const cm = Z.com, cmN = cm.cond.length + (cm.pres ? 1 : 0) + cm.late.length;
+    const c3 = `<div class="lens ${cmN ? "warn" : ""}"><div class="lh"><i>3</i><b>${t("Kommunikasiya", "Communication")}</b>${cmN ? st("warn", "Boşluq var", "Gap found") : st("ok", "Normal", "Normal")}</div>
+      <div class="lv"><b class="num">${cmN}</b><span>${t("məlumat boşluğu", "information gaps")}</span></div>
+      <ul class="ll">${cm.cond.map(r => `<li><b>${esc(r.obyekt)}</b> ${/sonradan/i.test(r.status) ? t("göstərici qəbuldan sonra ölçüldü — qərar gec verildi", "measured after acceptance — late decision") : t("şərti qəbul edildi — xəttə/texnoloqa ötürülmədi", "conditionally accepted — not passed to line/technologist")} ${ref("hadiseler.csv", r.row)}</li>`).join("")}
+        ${cm.pres ? `<li><b>${fD(cm.pres.tarix)}</b> ${t("eyni hal həll olunmuşdu — dərs standarta çevrilmədi", "same case was solved — lesson not standardised")} ${ref("hadiseler.csv", cm.pres.hadise._setir)}</li>` : ""}
+        ${cm.late.map(r => `<li><b>${esc(r.obyekt)}</b> ${t("gecikmə", "delay")} ${D(r.v, 0)} ${t("saat", "h")} ${ref("hadiseler.csv", r.row)}</li>`).join("")}</ul>${tk(3)}</div>`;
+    // 4 İşçi qüvvəsi
+    const wf = Z.wf, mx = wf.avgN.reduce((a, b) => (b.v > a.v ? b : a)), mn = wf.avgN.filter(x => x.c).reduce((a, b) => (b.v < a.v ? b : a));
+    const ratio = mn.v ? mx.v / mn.v : 0, share = wf.perTop ? wf.perTop[1] / wf.perTot : 0, rejS = wf.shiftH && !wf.shiftH.ok;
+    const c4 = `<div class="lens ${ratio >= 1.8 || share >= .5 ? "warn" : ""}"><div class="lh"><i>4</i><b>${t("İşçi qüvvəsi", "Workforce")}</b>${ratio >= 1.8 || share >= .5 ? st("warn", "Struktur risk", "Structural risk") : st("ok", "Normal", "Normal")}</div>
+      <div class="lv"><b class="num">${fPct(share, 0)}</b><span>${t("təmirlər bir mexanikdə", "of repairs on one mechanic")}${wf.perTop ? ` · ${esc(wf.perTop[0])}` : ""}</span></div>
+      ${bars(Object.entries(wf.per).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v], i) => [k, v, i === 0]), v => I(v) + " " + t("iş", "jobs"))}
+      <div class="lsig">${t("Orta bərpa", "Avg. repair")}: ${wf.avgN.filter(x => x.c).map(x => `${esc(g(x.n))} <b>${D(x.v, 0)}</b> ${t("dəq", "min")}`).join(" · ")}</div>
+      ${tk(4)}<div class="lev">${rejS ? `<span class="okk">${t("Bu günkü itkidə işçi günahı təsdiqlənmədi", "Workforce not confirmed as today's cause")}</span> (${esc(g(wf.shiftH.reject))})` : ""}</div></div>`;
+    // kök səbəb zənciri
+    const chain = [[t("Təchizat", "Supply"), s1[0] ? `${esc(s1[0].obyekt)}: ${t("normadan kənar", "out of spec")}` : "–", "r"],
+      [t("Kommunikasiya", "Communication"), cm.cond[0] ? t("şərti qəbul xəttə çatmadı", "conditional acceptance not passed on") : t("boşluq yoxdur", "no gap"), "o"],
+      [t("Proses", "Process"), cm.pres ? `${t("keçmiş həll tətbiq olunmadı", "past fix not applied")}: ${esc(g(String(cm.pres.hadise.gorulen_is || "").split(";")[0]))}` : "–", "o"],
+      [t("Nəticə", "Result"), `${t("brak", "scrap")} ${fPct(Math.max(...R.X.T.map(c => c.br / (c.fakt + c.br))))} · ${t("bərpa", "recovery")} +${I(berpa * R.X.itki)} ${U}/${t("gün", "day")}`, "k"]];
+    const lines = L.map(o => `<div class="ml ${o.O < base - .05 ? "bad" : ""}" ${o.O < base - .05 && C.fokus_avadanliq ? 'data-go="5"' : ""}><b>${esc(g(o.x))}</b><span class="num">${P(o.O)}</span><em>OEE</em></div>`).join("");
     ceo.innerHTML = `
 <div class="ceoTop">
-  <div class="card ck"><div class="ckl">${t("Zavod OEE · bu gün", "Plant OEE · today")}</div><div class="ckv num red">${P(plantO)}</div><div class="cks">${t("adi gün", "typical day")} ${P(base)} · ${t("28 gün median", "28-day median")}</div></div>
-  <div class="card ck"><div class="ckl">${t("İstehsal / plan", "Output / plan")}</div><div class="ckv num">${big(tot.e)}</div><div class="cks">${t("plan", "plan")} ${big(tot.pl, 1)} ${esc(g(unit(C.esas_gosterici)))}</div></div>
-  <div class="card ck"><div class="ckl">${t("Brak", "Scrap")}</div><div class="ckv num red">${P(brak)}</div><div class="cks">${I(tot.b)} ${esc(g(unit(C.esas_gosterici)))}</div></div>
-  <div class="card ck good"><div class="ckl">${t("Bərpa potensialı", "Recoverable")}</div><div class="ckv num">+${I(berpa * R.X.itki)}</div><div class="cks">${esc(g(unit(C.esas_gosterici)))}/${t("gün", "day")} · ${ok.length} ${t("tapşırıq", "tasks")}</div></div>
+  <div class="card ck"><div class="ckl">${t("Zavod OEE · bu gün", "Plant OEE · today")}</div><div class="ckv num red">${P(plantO)}</div><div class="cks">${t("adi gün", "typical day")} ${P(base)}</div></div>
+  <div class="card ck"><div class="ckl">${t("İtki · bu gün", "Loss · today")}</div><div class="ckv num">${I(R.X.itki)}</div><div class="cks">${U} · ${fPct(-R.X.dusme)} ${t("istehsal", "output")}</div></div>
+  <div class="card ck"><div class="ckl">${t("Brak", "Scrap")}</div><div class="ckv num red">${P(brak)}</div><div class="cks">${I(tot.b)} ${U}</div></div>
+  <div class="card ck good"><div class="ckl">${t("Bərpa potensialı", "Recoverable")}</div><div class="ckv num">+${I(berpa * R.X.itki)}</div><div class="cks">${U}/${t("gün", "day")} · ${R.tasks.length} ${t("tapşırıq", "tasks")}</div></div>
 </div>
-<div class="card ceoLines"><div class="ch"><span class="h2">${t("Xətlər · OEE", "Lines · OEE")}</span><span class="pill p-gray" title="${t("ideal sürət = plan ÷ plan vaxtı", "ideal rate = plan ÷ planned time")}">OEE = ${t("Ə × P × K", "A × P × Q")}</span><span class="pill p-gray">${fD(today)}</span></div><div class="cls">${lines}</div></div>
+<div class="card ceoLens"><div class="ch"><span class="h2">${t("Problem haradadır? · 4 sahə", "Where is the problem? · 4 areas")}</span><span class="pill p-gray">${fD(today)} · ${t("90 gün data", "90 days of data")}</span></div>
+  <div class="lg4">${c1}${c2}${c3}${c4}</div></div>
 <div class="ceoSide">
-  <div class="card ceoWhy"><div class="ch"><span class="h2">${t("Bir cümlədə", "In one line")}</span></div>
-    ${ok[0] ? `<div class="cw"><b class="num">${fPct(ok[0].pay)}</b><span>${esc(g(ok[0].ad))}</span></div>` : ""}${ok[1] ? `<div class="cw s"><b class="num">${fPct(ok[1].pay)}</b><span>${esc(g(ok[1].ad))}</span></div>` : ""}
-    <div class="cwt">${R.tasks[0] ? `${t("Bu gün", "Today")}: <b>${esc(g(String(R.tasks[0].t).split(/[;(]/)[0]))}</b> · ${esc(g(R.tasks[0].w))}` : ""}</div>
+  <div class="card ceoChain"><div class="ch"><span class="h2">${t("Kök səbəb zənciri", "Root-cause chain")}</span></div>
+    <div class="chn">${chain.map((c, k) => `<div class="cs ${c[2]}"><i>${k + 1}</i><div><b>${c[0]}</b><span>${c[1]}</span></div></div>`).join("")}</div>
+    <div class="unx">${t("İzah olunmur", "Unexplained")}: <b>${fPct(R.izahsiz)}</b></div>
     <button class="btn" data-go="1">${t("Sübuta bax", "See evidence")} →</button></div>
-  <div class="card ceoPort"><div class="ch"><span class="h2">${t("Portfel · eyni mühərrik", "Portfolio · same engine")}</span></div><div class="pfs3">${port}</div><div class="pfn2">${t("Yeni zavod = yeni CSV + config. Kod dəyişmir.", "New plant = new CSV + config. No code change.")}</div></div>
+  <div class="card ceoMini"><div class="ch"><span class="h2">${t("Xətlər", "Lines")}</span></div><div class="mls">${lines}</div>
+    <div class="cwt">${R.tasks[0] ? `${t("Bu gün", "Today")}: <b>${esc(g(String(R.tasks[0].t).split(/[;(]/)[0]))}</b> · ${esc(g(R.tasks[0].w))}` : ""}</div></div>
 </div>`;
     ceo.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(+b.dataset.go, { restart: +b.dataset.go === 1 }));
-    ceo.querySelectorAll(".pf[data-pk]").forEach(b => b.onclick = () => { const s = $("#pkSel"); if (s && b.dataset.pk !== PK.id) { s.value = b.dataset.pk; s.dispatchEvent(new Event("change")); } });
   }
 
   /* ---------- Data axını: maşın → PLC → OPC UA → CSV ---------- */
