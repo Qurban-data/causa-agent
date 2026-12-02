@@ -77,6 +77,12 @@ h1.lgx{max-width:1060px;font-size:84px;line-height:1.04;font-weight:800;letter-s
 .agl i{grid-row:1/3;font-style:normal;width:48px;height:48px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.agl b{font-size:28px}.agl span{font-size:20px;color:#6C6C6C}
 .agl .hi{border-color:#EA580C;background:#FFF1E8}.agl .hi i{background:#EA580C}.agl .pr{display:block;background:#141414;border-color:#141414}.agl .pr b{color:#F97316;display:block}.agl .pr span{color:#fff;font-size:26px;font-weight:700}
 .shot3{border-radius:22px;overflow:hidden;border:1px solid #E6E6E1;box-shadow:0 20px 60px rgba(0,0,0,.1);align-self:start}.shot3 img{width:100%;display:block}
+
+.bz{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:24px}.pc{background:#F4F4F1;border-radius:26px;padding:30px 32px;display:grid;gap:14px;align-content:start}
+.pc em{font-style:normal;font-size:18px;font-weight:800;letter-spacing:.1em;color:#6C6C6C}.pr1 b{font-size:84px;font-weight:800;line-height:1;color:#EA580C}.pr1 span{display:block;font-size:24px;font-weight:700}
+.pr2 b{font-size:40px;font-weight:800}.pr2 span{font-size:21px;color:#6C6C6C;margin-left:10px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row2 div{background:#fff;border-radius:18px;padding:18px 20px}
+.row2 b{display:block;font-size:40px;font-weight:800}.row2 span{font-size:19px;color:#6C6C6C}.row2 .g{background:#EEFBF2}.row2 .g b{color:#15803D}
+.pc.dk{background:#141414;color:#fff}.pc.dk em{color:#9A9A9A}.pc.dk .pr1 b{color:#F97316}.pc.dk p{font-size:22px;color:#D4D4D4;line-height:1.4}
 .endL{max-width:1000px}.qrs2{margin-top:44px}.qrs2 .qr.big{width:300px;text-align:left}.qrs2 .qr svg{border-radius:18px}
 .card2{position:absolute;right:120px;top:110px;width:600px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}.card2 img{display:block;width:100%}
 .ct2{background:#fff;color:#141414;font-size:24px;font-weight:700;padding:18px 26px;line-height:1.45}
@@ -97,35 +103,39 @@ h1.lgx{max-width:1060px;font-size:84px;line-height:1.04;font-weight:800;letter-s
 </div>
 <div class="q3"><span>Nə baş verdi?</span><span>Niyə?</span><span>Nə etməli?</span></div></section>
 <section class="slide s-plant2" data-n="3">
-<div class="kick">NÜMUNƏ ZAVOD</div><h2>AquaLine — su qablaşdırma zavodu</h2>
+<div class="kick">HƏLL · NECƏ</div><h2>Zavodun öz qeydləri → 4 AI agent → 3 cavab</h2>
 <div class="p2"><div class="pimg"><img src="img/plant.svg" alt="AquaLine"></div>
-<div class="pf"><div><b>2</b><span>xətt · 1,5 L və 0,5 L PET</span></div><div><b>16 325</b><span>şüşə/saat · Xətt-2</span></div><div><b>90 gün</b><span>3 növbəli tarixçə</span></div><div><b>4 389</b><span>sətir · 2 CSV fayl</span></div></div></div>
-<div class="dflow"><span>Maşınlar · PLC</span><em>→</em><span>OPC UA / MES / Excel</span><em>→</em><span class="hi">olcmeler.csv · hadiseler.csv</span><em>→</em><span class="dk">CAUSA · 4 AI agent</span></div>
-<div class="note">Data sintetikdir, real su zavodunun profilinə uyğun qurulub. Sensor lazım deyil.</div></section>
-<section class="slide s-shot2" data-n="4">
-<div class="kick">1 · NƏ BAŞ VERDİ</div><h2>Problem yalnız Xətt-2-dədir</h2>
-<div class="shot2"><img src="img/s1.jpg" alt="Nə baş verdi"></div></section>
-<section class="slide s-why" data-n="5">
-<div class="kick">2 · NİYƏ</div><h2>Əsas səbəb və digər problemlər</h2>
+<div class="pf"><div><b>2 CSV</b><span>ölçmələr + hadisələr</span></div><div><b>0</b><span>yeni sensor</span></div><div><b>4 389</b><span>sətir · 90 gün</span></div><div><b>&lt; 1 dəq</b><span>3 gün əvəzinə</span></div></div></div>
+<div class="dflow"><span>Maşınlar · PLC</span><em>→</em><span>OPC UA / MES / Excel</span><em>→</em><span class="hi">olcmeler.csv · hadiseler.csv</span><em>→</em><span class="dk">CAUSA · 4 AI agent</span><em>→</em><span>Nə · Niyə · Nə etməli</span></div>
+<div class="note">Nümunə: AquaLine su qablaşdırma zavodu · 2 xətt · 16 325 şüşə/saat · sintetik data, real zavod profili</div></section>
+<section class="slide s-why" data-n="4">
+<div class="kick">NƏ TAPDI</div><h2>İtkinin <span class="r">59,8%</span>-i bir xammal partiyasıdır</h2>
 <div class="why3">
- <div class="w main"><em>ƏSAS SƏBƏB</em><b>59,8%</b><span>P05-088 partiyası</span><p>IV 0,721 (norma ≥ 0,74) · kondisiya 4 saat (≥ 24) · şərti qəbul edilib</p></div>
- <div class="w"><em>DİGƏR PROBLEM</em><b class="o">24,5%</b><span>Etiket maşını dayanması</span><p>Vakuum sensoru çirklənib</p></div>
- <div class="w"><em>İZAH OLUNMUR</em><b class="m">15,6%</b><span>data çatmır</span><p>açıq göstəririk, təxmin etmirik</p></div>
+ <div class="w main"><em>ƏSAS SƏBƏB</em><b>59,8%</b><span>P05-088 partiyası</span><p>IV 0,721 (norma ≥ 0,74) · 4 saat isindirilib (≥ 24) · şərti qəbul edilib → üfürmə maşınında partlayır</p></div>
+ <div class="w"><em>DİGƏR</em><b class="o">24,5%</b><span>Etiket maşını dayanması</span><p>Vakuum sensoru çirklənib</p></div>
+ <div class="w"><em>İZAH OLUNMUR</em><b class="m">15,6%</b><span>açıq göstərilir</span><p>təxmin etmirik</p></div>
 </div>
-<div class="rj"><b>Yoxlanıldı, təsdiqlənmədi:</b> <s>Q-089 partiyası</s> <s>Zal temperaturu (gecə)</s> <s>Gecə növbəsi amili</s></div>
-<div class="rk"><div><b>Kommunikasiya</b><span>şərti qəbul xəttə çatmadı · 20 okt dərsi təkrarlandı</span></div><div><b>Təchizat</b><span>90 gündə 3 partiya normadan kənar</span></div><div><b>İşçi qüvvəsi</b><span>təmirlərin 57%-i bir mexanikdə</span></div></div></section>
-<section class="slide s-ai" data-n="6">
-<div class="kick">AI NƏ EDİR</div><h2>4 agent + analitik köməkçi</h2>
+<div class="rj"><b>Rədd edildi:</b> <s>Q-089 partiyası</s> <s>Zal temperaturu (gecə)</s> <s>Gecə növbəsi amili</s></div>
+<div class="rk"><div><b>Kommunikasiya</b><span>şərti qəbul xəttə çatmadı</span></div><div><b>Təchizat</b><span>90 gündə 3 partiya normadan kənar</span></div><div><b>İşçi qüvvəsi</b><span>təmirlərin 57%-i bir mexanikdə</span></div></div></section>
+<section class="slide s-ai" data-n="5">
+<div class="kick">AGENTLƏR HƏQİQƏTƏN ETDİMİ? — BƏLİ</div><h2>4 agent, 4 389 sətir, 1 saniyədən az</h2>
 <div class="ai2"><div class="agl">
- <div><i>01</i><b>Aşkarlayıcı</b><span>normadan sapmanı tapır</span></div>
- <div><i>02</i><b>Müstəntiq</b><span>fərziyyə + sübut sətri</span></div>
- <div class="hi"><i>03</i><b>Skeptik</b><span>zəif fərziyyəni rədd edir</span></div>
- <div><i>04</i><b>Əməliyyat</b><span>pay %, tapşırıq, məsul</span></div>
- <div class="pr"><b>AI proqnoz</b><span>düzəltməsək: ~54 278 AZN</span></div></div>
- <div class="shot3"><img src="img/s3.jpg" alt="Analiz və AI köməkçi"></div></div></section>
-<section class="slide s-shot2" data-n="7">
-<div class="kick">3 · NƏ ETMƏLİ</div><h2>Tapşırıq, xərc və qazanc</h2>
+ <div><i>01</i><b>Aşkarlayıcı</b><span>3 anomal xana tapdı (Xətt-2)</span></div>
+ <div><i>02</i><b>Müstəntiq</b><span>5 fərziyyə + sübut sətri</span></div>
+ <div class="hi"><i>03</i><b>Skeptik</b><span>2 təsdiq · 3 rədd</span></div>
+ <div><i>04</i><b>Əməliyyat</b><span>4 tapşırıq · məsul · müddət</span></div>
+ <div class="pr"><b>AI proqnoz</b><span>düzəltməsək ~54 278 AZN</span></div></div>
+ <div class="shot3"><img src="img/s3.jpg" alt="AI analitik köməkçi"></div></div></section>
+<section class="slide s-shot2" data-n="6">
+<div class="kick">NƏYİ HƏLL ETDİM</div><h2>Tapşırıq → bərpa → qənaət</h2>
 <div class="shot2"><img src="img/s4.jpg" alt="Nə etməli"></div></section>
+<section class="slide s-biz" data-n="7">
+<div class="kick">NECƏ SATIRAM · QİYMƏT PROQNOZU</div><h2>Müştəri 24 günə qazanır, biz abunə ilə</h2>
+<div class="bz">
+ <div class="pc"><em>QİYMƏT</em><div class="pr1"><b>450</b><span>AZN / xətt / ay</span></div><div class="pr2"><b>2 000</b><span>AZN qoşulma · bir dəfə</span></div><div class="pr2"><b>30 gün</b><span>pilot · 1 xətt</span></div></div>
+ <div class="pc"><em>MÜŞTƏRİ (2 xətt)</em><div class="row2"><div><b>10 800</b><span>AZN/il xərc</span></div><div class="g"><b>192 277</b><span>AZN/il qənaət</span></div></div><div class="row2"><div class="g"><b>15×</b><span>ROI</span></div><div class="g"><b>24 gün</b><span>geri ödəmə</span></div></div></div>
+ <div class="pc dk"><em>2027 PROQNOZU</em><div class="pr1"><b>182 000</b><span>AZN illik gəlir</span></div><p>10 zavod × 3 xətt · Sənaye parkları: qida, içki, kimya, tikinti materialları</p><p>Xərcimiz aşağıdır: server yoxdur, mövcud data · bir mühərrik → istənilən sahə</p></div>
+</div></section>
 <section class="slide s-criteria" data-n="8">
 <div class="kick">QİYMƏTLƏNDİRMƏ · 4 × 25%</div><h2>Meyarlara cavab</h2>
 <div class="crit">
@@ -141,7 +151,7 @@ h1.lgx{max-width:1060px;font-size:84px;line-height:1.04;font-weight:800;letter-s
 <div class="card2"><img src="img/qurban.png" alt="Qurban Rəcəbov"><div class="ct2">qrecebov768@gmail.com<br>+994 70 528 78 45</div></div></section></div></div><div id="notes"></div>
 <div id="ui"><button id="pv">←</button><span id="ct"></span><button id="nx">→</button><button id="nb">N · qeydlər</button><button id="fs">F · tam ekran</button><a href="../" target="_blank">Canlı demo →</a></div>
 <script>
-const sl=[...document.querySelectorAll('.slide')],N=sl.length,NOTES=[{"t":"0:00","n":"Salam, mən Qurban Rəcəbovam, data analitikəm. Bu, CAUSA-dır — zavodda istehsal düşəndə səbəbi günlərlə yox, dəqiqələrlə tapan AI analitik."},{"t":"0:15","n":"Hər zavodda eyni problem var: göstərici pisləşir, amma səbəbi gec bilinir. Bu səhər nümunə zavodda istehsal 17,7% düşüb. Səbəb adətən 3 gün müxtəlif Excel-lərdə axtarılır, bu müddətdə zavod gündə təxminən 10 833 manat itirir. CAUSA üç suala cavab verir."},{"t":"0:35","n":"Nümunə zavod — AquaLine, su qablaşdırma zavodu: iki xətt, Xətt-2 saatda 16 325 şüşə buraxır. Maşınlar data verir — PLC sayğacları, OPC UA və ya sadə Excel. Bunlardan iki CSV yaranır, CAUSA da onları oxuyur. Yeni sensor lazım deyil."},{"t":"0:55","n":"Birinci sual — nə baş verdi. İstehsal 17,7% düşüb, brak 12,4%. İstilik xəritəsi göstərir: problem yalnız Xətt-2-dədir, gecə növbəsində brak 30,5%-dir."},{"t":"1:10","n":"İkinci sual — niyə. Əsas səbəb: itkinin 59,8%-i P05-088 preform partiyasıdır. Özlülüyü normadan aşağıdır, cəmi 4 saat isindirilib və şərti qəbul edilib — belə preform üfürmə maşınında partlayır. 24,5% etiket maşınının dayanmasıdır. 15,6% izah olunmur, bunu gizlətmirik. Gecə növbəsi və temperatur kimi bəhanələri sistem datayla rədd edib. Altda gələcək riskləri də görürük: məlumat xəttə çatmayıb və təmirlər bir mexanikin üzərindədir."},{"t":"1:40","n":"AI tərəfi: dörd agent ardıcıl işləyir — sapmanı tapır, fərziyyə qurur, Skeptik zəif fərziyyəni atır, sonuncu agent hər səbəbin payını və tapşırığı yazır. Analitik köməkçiyə sual verirəm: \"düzəltməsək nə itirərik?\" — cavab: problemli partiya daha 8 gün işlənəcək, təxminən 54 278 AZN zərər. Rəqəmləri dil modeli uydurmur, hamısı CSV-dən hesablanır."},{"t":"2:10","n":"Üçüncü sual — nə etməli. Dörd tapşırıq məsul və müddətlə gəlir: partiyanı ayır, sobanı gecə üçün gücləndir, qəbulda normaya nəzarət et, etiket maşınına profilaktika. Gündə 87 362 şüşə geri qayıdır. CAUSA ildə 10 800 manata başa gəlir, qənaət 192 277 manatdır — özünü 24 günə ödəyir."},{"t":"2:35","n":"Dörd meyar: yenilik — Skeptik agent və açıq izah olunmayan pay; tətbiq — mövcud sistemlərlə, sensorsuz, üç sahədə; texniki — hər rəqəm sübut sətrinə bağlıdır; praktik dəyər — günlər yerinə dəqiqələr və on beş dəfə geri dönüş."},{"t":"2:55","n":"Səhər soruşun — CAUSA dəqiqələr içində cavab verir. Pilot üçün bir zavod axtarıram. QR kodla canlı demonu açın. Təşəkkür edirəm."}];let i=+(location.hash.slice(1)||1)-1;
+const sl=[...document.querySelectorAll('.slide')],N=sl.length,NOTES=[{"t":"0:00","n":"Salam, mən Qurban Rəcəbovam, data analitikəm. Bu, CAUSA-dır — zavodda istehsal düşəndə səbəbi günlərlə yox, dəqiqələrlə tapan AI analitik."},{"t":"0:15","n":"Hər zavodda eyni problem var: göstərici pisləşir, amma səbəbi gec bilinir. Bu səhər nümunə zavodda istehsal 17,7% düşüb. Səbəb adətən 3 gün müxtəlif Excel-lərdə axtarılır, bu müddətdə zavod gündə təxminən 10 833 manat itirir. CAUSA üç suala cavab verir."},{"t":"0:30","n":"Necə həll etdim: zavodda onsuz da olan qeydləri götürürəm — maşın sayğacları, təmir jurnalı, anbar və laboratoriya. İki CSV fayl. Yeni sensor lazım deyil. Dörd AI agent bu 4 389 sətri bir dəqiqədən az müddətdə oxuyub üç suala cavab verir."},{"t":"0:55","n":"Nə tapdı: istehsal 17,7% düşüb. İtkinin 59,8%-i bir preform partiyasıdır — keyfiyyəti normadan aşağıdır, soyuq anbardan gəlib, şərti qəbul edilib və üfürmə maşınında partlayır. 24,5% etiket maşınıdır. 15,6% izah olunmur — bunu açıq deyirik. Gecə növbəsi və temperatur bəhanələri datayla rədd edildi. Arxada kommunikasiya boşluğu da var: şərti qəbul qərarı xəttə çatmayıb."},{"t":"1:20","n":"Agentlər bunu həqiqətən edir — bu canlı sistemdir. Aşkarlayıcı Xətt-2-də üç anomal növbə tapdı. Müstəntiq 5 fərziyyə qurdu. Skeptik 3-ünü datayla rədd etdi, 2-sini təsdiqlədi. Əməliyyat agenti 4 tapşırıq yazdı. AI köməkçi proqnoz verir: düzəltməsək, bu partiyadan təxminən 54 278 AZN zərər. Hər rəqəm CSV sətrinə bağlıdır — dil modeli uydurmur."},{"t":"1:45","n":"Nəyi həll etdim: dörd tapşırıq məsul şəxs və müddətlə — partiyanı ayır, sobanı gecə üçün gücləndir, qəbulda normaya nəzarət, etiket maşınına profilaktika. Gündə 87 362 şüşə geri qayıdır. Bugünkü zərər 10 833 AZN."},{"t":"2:10","n":"Necə satıram: xətt başına ayda 450 manat abunə və 2 000 manat qoşulma; otuz günlük pilotla başlayırıq. İki xətli zavod ildə 10 800 manat ödəyir, 192 277 manat qənaət edir — özünü 24 günə ödəyir. 2027 hədəfi: on zavod, otuz xətt — illik təxminən 182 000 manat gəlir. Eyni mühərrik qida, kimya və sement zavodunda kod dəyişmədən işləyir."},{"t":"2:35","n":"Qiymətləndirmə meyarları üzrə: Dörd meyar: yenilik — Skeptik agent və açıq izah olunmayan pay; tətbiq — mövcud sistemlərlə, sensorsuz, üç sahədə; texniki — hər rəqəm sübut sətrinə bağlıdır; praktik dəyər — günlər yerinə dəqiqələr və on beş dəfə geri dönüş."},{"t":"2:55","n":"Səhər soruşun — CAUSA dəqiqələr içində cavab verir. Pilot üçün bir zavod axtarıram. QR kodla canlı demonu açın. Təşəkkür edirəm."}];let i=+(location.hash.slice(1)||1)-1;
 const fit=()=>{const s=Math.min(innerWidth/1920,(innerHeight-46)/1080);document.getElementById('stage').style.transform='translate(-50%,-50%) scale('+s+')';};addEventListener('resize',fit);fit();
 function go(k){i=Math.max(0,Math.min(N-1,k));sl.forEach((e,j)=>e.classList.toggle('on',j===i));ct.textContent=(i+1)+' / '+N;prog.style.width=((i+1)/N*100)+'%';history.replaceState(null,'','#'+(i+1));notes.innerHTML='<b>'+NOTES[i].t+'</b>'+NOTES[i].n;}
 pv.onclick=()=>go(i-1);nx.onclick=()=>go(i+1);fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();nb.onclick=()=>document.body.classList.toggle('n');

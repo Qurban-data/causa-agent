@@ -48,44 +48,49 @@ sl("s-problem", `
 `Hər zavodda eyni problem var: göstərici pisləşir, amma səbəbi gec bilinir. Bu səhər nümunə zavodda istehsal ${F.pct(R.X.dusme)} düşüb. Səbəb adətən ${N.gun} gün müxtəlif Excel-lərdə axtarılır, bu müddətdə zavod gündə təxminən ${F.int(Math.round(M.cem))} manat itirir. CAUSA üç suala cavab verir.`, "0:15");
 
 sl("s-plant2", `
-<div class="kick">NÜMUNƏ ZAVOD</div><h2>AquaLine — su qablaşdırma zavodu</h2>
+<div class="kick">HƏLL · NECƏ</div><h2>Zavodun öz qeydləri → 4 AI agent → 3 cavab</h2>
 <div class="p2"><div class="pimg"><img src="@plant.svg" alt="AquaLine"></div>
-<div class="pf"><div><b>2</b><span>xətt · 1,5 L və 0,5 L PET</span></div><div><b>${N.bph}</b><span>şüşə/saat · Xətt-2</span></div><div><b>${N.days} gün</b><span>3 növbəli tarixçə</span></div><div><b>${N.rows}</b><span>sətir · 2 CSV fayl</span></div></div></div>
-<div class="dflow"><span>Maşınlar · PLC</span><em>→</em><span>OPC UA / MES / Excel</span><em>→</em><span class="hi">olcmeler.csv · hadiseler.csv</span><em>→</em><span class="dk">CAUSA · 4 AI agent</span></div>
-<div class="note">Data sintetikdir, real su zavodunun profilinə uyğun qurulub. Sensor lazım deyil.</div>`,
-`Nümunə zavod — AquaLine, su qablaşdırma zavodu: iki xətt, Xətt-2 saatda ${N.bph} şüşə buraxır. Maşınlar data verir — PLC sayğacları, OPC UA və ya sadə Excel. Bunlardan iki CSV yaranır, CAUSA da onları oxuyur. Yeni sensor lazım deyil.`, "0:35");
-
-sl("s-shot2", `
-<div class="kick">1 · NƏ BAŞ VERDİ</div><h2>Problem yalnız Xətt-2-dədir</h2>
-<div class="shot2"><img src="@s1.jpg" alt="Nə baş verdi"></div>`,
-`Birinci sual — nə baş verdi. İstehsal ${F.pct(R.X.dusme)} düşüb, brak ${F.pct(R.kpi.brak[R.kpi.brak.length - 1].rate)}. İstilik xəritəsi göstərir: problem yalnız Xətt-2-dədir, gecə növbəsində brak ${N.peak}-dir.`, "0:55");
+<div class="pf"><div><b>2 CSV</b><span>ölçmələr + hadisələr</span></div><div><b>0</b><span>yeni sensor</span></div><div><b>${N.rows}</b><span>sətir · ${N.days} gün</span></div><div><b>&lt; 1 dəq</b><span>3 gün əvəzinə</span></div></div></div>
+<div class="dflow"><span>Maşınlar · PLC</span><em>→</em><span>OPC UA / MES / Excel</span><em>→</em><span class="hi">olcmeler.csv · hadiseler.csv</span><em>→</em><span class="dk">CAUSA · 4 AI agent</span><em>→</em><span>Nə · Niyə · Nə etməli</span></div>
+<div class="note">Nümunə: AquaLine su qablaşdırma zavodu · 2 xətt · ${N.bph} şüşə/saat · sintetik data, real zavod profili</div>`,
+`Necə həll etdim: zavodda onsuz da olan qeydləri götürürəm — maşın sayğacları, təmir jurnalı, anbar və laboratoriya. İki CSV fayl. Yeni sensor lazım deyil. Dörd AI agent bu ${N.rows} sətri bir dəqiqədən az müddətdə oxuyub üç suala cavab verir.`, "0:30");
 
 sl("s-why", `
-<div class="kick">2 · NİYƏ</div><h2>Əsas səbəb və digər problemlər</h2>
+<div class="kick">NƏ TAPDI</div><h2>İtkinin <span class="r">${N.p1}</span>-i bir xammal partiyasıdır</h2>
 <div class="why3">
- <div class="w main"><em>ƏSAS SƏBƏB</em><b>${N.p1}</b><span>${main.ad}</span><p>IV ${D(iv.deyer, 3)} (norma ≥ ${D(iv.norma_min, 2)}) · kondisiya ${kond.deyer} saat (≥ ${kond.norma_min}) · şərti qəbul edilib</p></div>
- <div class="w"><em>DİGƏR PROBLEM</em><b class="o">${N.p2}</b><span>${side.ad}</span><p>${side.sebeb || ""}</p></div>
- <div class="w"><em>İZAH OLUNMUR</em><b class="m">${N.pu}</b><span>data çatmır</span><p>açıq göstəririk, təxmin etmirik</p></div>
+ <div class="w main"><em>ƏSAS SƏBƏB</em><b>${N.p1}</b><span>${main.ad}</span><p>IV ${D(iv.deyer, 3)} (norma ≥ ${D(iv.norma_min, 2)}) · ${kond.deyer} saat isindirilib (≥ ${kond.norma_min}) · şərti qəbul edilib → üfürmə maşınında partlayır</p></div>
+ <div class="w"><em>DİGƏR</em><b class="o">${N.p2}</b><span>${side.ad}</span><p>${side.sebeb || ""}</p></div>
+ <div class="w"><em>İZAH OLUNMUR</em><b class="m">${N.pu}</b><span>açıq göstərilir</span><p>təxmin etmirik</p></div>
 </div>
-<div class="rj"><b>Yoxlanıldı, təsdiqlənmədi:</b> ${rej.map(h => `<s>${h.ad}</s>`).join(" ")}</div>
-<div class="rk"><div><b>Kommunikasiya</b><span>şərti qəbul xəttə çatmadı · 20 okt dərsi təkrarlandı</span></div><div><b>Təchizat</b><span>90 gündə 3 partiya normadan kənar</span></div><div><b>İşçi qüvvəsi</b><span>təmirlərin 57%-i bir mexanikdə</span></div></div>`,
-`İkinci sual — niyə. Əsas səbəb: itkinin ${N.p1}-i P05-088 preform partiyasıdır. Özlülüyü normadan aşağıdır, cəmi ${kond.deyer} saat isindirilib və şərti qəbul edilib — belə preform üfürmə maşınında partlayır. ${N.p2} etiket maşınının dayanmasıdır. ${N.pu} izah olunmur, bunu gizlətmirik. Gecə növbəsi və temperatur kimi bəhanələri sistem datayla rədd edib. Altda gələcək riskləri də görürük: məlumat xəttə çatmayıb və təmirlər bir mexanikin üzərindədir.`, "1:10");
+<div class="rj"><b>Rədd edildi:</b> ${rej.map(h => `<s>${h.ad}</s>`).join(" ")}</div>
+<div class="rk"><div><b>Kommunikasiya</b><span>şərti qəbul xəttə çatmadı</span></div><div><b>Təchizat</b><span>90 gündə 3 partiya normadan kənar</span></div><div><b>İşçi qüvvəsi</b><span>təmirlərin 57%-i bir mexanikdə</span></div></div>`,
+`Nə tapdı: istehsal ${F.pct(R.X.dusme)} düşüb. İtkinin ${N.p1}-i bir preform partiyasıdır — keyfiyyəti normadan aşağıdır, soyuq anbardan gəlib, şərti qəbul edilib və üfürmə maşınında partlayır. ${N.p2} etiket maşınıdır. ${N.pu} izah olunmur — bunu açıq deyirik. Gecə növbəsi və temperatur bəhanələri datayla rədd edildi. Arxada kommunikasiya boşluğu da var: şərti qəbul qərarı xəttə çatmayıb.`, "0:55");
 
 sl("s-ai", `
-<div class="kick">AI NƏ EDİR</div><h2>4 agent + analitik köməkçi</h2>
+<div class="kick">AGENTLƏR HƏQİQƏTƏN ETDİMİ? — BƏLİ</div><h2>4 agent, ${N.rows} sətir, 1 saniyədən az</h2>
 <div class="ai2"><div class="agl">
- <div><i>01</i><b>Aşkarlayıcı</b><span>normadan sapmanı tapır</span></div>
- <div><i>02</i><b>Müstəntiq</b><span>fərziyyə + sübut sətri</span></div>
- <div class="hi"><i>03</i><b>Skeptik</b><span>zəif fərziyyəni rədd edir</span></div>
- <div><i>04</i><b>Əməliyyat</b><span>pay %, tapşırıq, məsul</span></div>
- <div class="pr"><b>AI proqnoz</b><span>düzəltməsək: ~${AZN(fcA)}</span></div></div>
- <div class="shot3"><img src="@s3.jpg" alt="Analiz və AI köməkçi"></div></div>`,
-`AI tərəfi: dörd agent ardıcıl işləyir — sapmanı tapır, fərziyyə qurur, Skeptik zəif fərziyyəni atır, sonuncu agent hər səbəbin payını və tapşırığı yazır. Analitik köməkçiyə sual verirəm: "düzəltməsək nə itirərik?" — cavab: problemli partiya daha ${D(R.proqnoz.gun, 0)} gün işlənəcək, təxminən ${AZN(fcA)} zərər. Rəqəmləri dil modeli uydurmur, hamısı CSV-dən hesablanır.`, "1:40");
+ <div><i>01</i><b>Aşkarlayıcı</b><span>3 anomal xana tapdı (Xətt-2)</span></div>
+ <div><i>02</i><b>Müstəntiq</b><span>${R.hyps.length} fərziyyə + sübut sətri</span></div>
+ <div class="hi"><i>03</i><b>Skeptik</b><span>${R.ok.length} təsdiq · ${rej.length} rədd</span></div>
+ <div><i>04</i><b>Əməliyyat</b><span>${R.tasks.length} tapşırıq · məsul · müddət</span></div>
+ <div class="pr"><b>AI proqnoz</b><span>düzəltməsək ~${AZN(fcA)}</span></div></div>
+ <div class="shot3"><img src="@s3.jpg" alt="AI analitik köməkçi"></div></div>`,
+`Agentlər bunu həqiqətən edir — bu canlı sistemdir. Aşkarlayıcı Xətt-2-də üç anomal növbə tapdı. Müstəntiq ${R.hyps.length} fərziyyə qurdu. Skeptik ${rej.length}-ünü datayla rədd etdi, ${R.ok.length}-sini təsdiqlədi. Əməliyyat agenti ${R.tasks.length} tapşırıq yazdı. AI köməkçi proqnoz verir: düzəltməsək, bu partiyadan təxminən ${AZN(fcA)} zərər. Hər rəqəm CSV sətrinə bağlıdır — dil modeli uydurmur.`, "1:20");
 
 sl("s-shot2", `
-<div class="kick">3 · NƏ ETMƏLİ</div><h2>Tapşırıq, xərc və qazanc</h2>
+<div class="kick">NƏYİ HƏLL ETDİM</div><h2>Tapşırıq → bərpa → qənaət</h2>
 <div class="shot2"><img src="@s4.jpg" alt="Nə etməli"></div>`,
-`Üçüncü sual — nə etməli. Dörd tapşırıq məsul və müddətlə gəlir: partiyanı ayır, sobanı gecə üçün gücləndir, qəbulda normaya nəzarət et, etiket maşınına profilaktika. Gündə ${N.berpaU} şüşə geri qayıdır. CAUSA ildə ${F.int(ST.illik_xerc)} manata başa gəlir, qənaət ${F.int(Math.round(ST.illik_qenaet))} manatdır — özünü ${F.int(Math.round(ST.geri_odenme_gun))} günə ödəyir.`, "2:10");
+`Nəyi həll etdim: dörd tapşırıq məsul şəxs və müddətlə — partiyanı ayır, sobanı gecə üçün gücləndir, qəbulda normaya nəzarət, etiket maşınına profilaktika. Gündə ${N.berpaU} şüşə geri qayıdır. Bugünkü zərər ${AZN(M.cem)}.`, "1:45");
+
+const ARR = 30 * FZ.abune_xett_ay * 12 + 10 * FZ.qurulum;
+sl("s-biz", `
+<div class="kick">NECƏ SATIRAM · QİYMƏT PROQNOZU</div><h2>Müştəri ${F.int(Math.round(ST.geri_odenme_gun))} günə qazanır, biz abunə ilə</h2>
+<div class="bz">
+ <div class="pc"><em>QİYMƏT</em><div class="pr1"><b>${F.int(FZ.abune_xett_ay)}</b><span>AZN / xətt / ay</span></div><div class="pr2"><b>${F.int(FZ.qurulum)}</b><span>AZN qoşulma · bir dəfə</span></div><div class="pr2"><b>30 gün</b><span>pilot · 1 xətt</span></div></div>
+ <div class="pc"><em>MÜŞTƏRİ (2 xətt)</em><div class="row2"><div><b>${F.int(ST.illik_xerc)}</b><span>AZN/il xərc</span></div><div class="g"><b>${F.int(Math.round(ST.illik_qenaet))}</b><span>AZN/il qənaət</span></div></div><div class="row2"><div class="g"><b>${D(ST.roi_x, 0)}×</b><span>ROI</span></div><div class="g"><b>${F.int(Math.round(ST.geri_odenme_gun))} gün</b><span>geri ödəmə</span></div></div></div>
+ <div class="pc dk"><em>2027 PROQNOZU</em><div class="pr1"><b>${F.int(ARR)}</b><span>AZN illik gəlir</span></div><p>10 zavod × 3 xətt · Sənaye parkları: qida, içki, kimya, tikinti materialları</p><p>Xərcimiz aşağıdır: server yoxdur, mövcud data · bir mühərrik → istənilən sahə</p></div>
+</div>`,
+`Necə satıram: xətt başına ayda ${F.int(FZ.abune_xett_ay)} manat abunə və ${F.int(FZ.qurulum)} manat qoşulma; otuz günlük pilotla başlayırıq. İki xətli zavod ildə ${F.int(ST.illik_xerc)} manat ödəyir, ${F.int(Math.round(ST.illik_qenaet))} manat qənaət edir — özünü ${F.int(Math.round(ST.geri_odenme_gun))} günə ödəyir. 2027 hədəfi: on zavod, otuz xətt — illik təxminən ${F.int(ARR)} manat gəlir. Eyni mühərrik qida, kimya və sement zavodunda kod dəyişmədən işləyir.`, "2:10");
 
 sl("s-criteria", `
 <div class="kick">QİYMƏTLƏNDİRMƏ · 4 × 25%</div><h2>Meyarlara cavab</h2>
@@ -95,7 +100,7 @@ sl("s-criteria", `
  <div><em>25%</em><b>Texniki əsaslandırma</b><p>4 agent; hər rəqəm CSV sətrinə bağlı; LLM rəqəm uydurmur</p></div>
  <div><em>25%</em><b>Praktik dəyər</b><p>${N.gun} gün → dəqiqələr · +${N.berpaU} şüşə/gün · ROI ${D(ST.roi_x, 0)}× · ${F.int(Math.round(ST.geri_odenme_gun))} günə geri ödəmə</p></div>
 </div>`,
-`Dörd meyar: yenilik — Skeptik agent və açıq izah olunmayan pay; tətbiq — mövcud sistemlərlə, sensorsuz, üç sahədə; texniki — hər rəqəm sübut sətrinə bağlıdır; praktik dəyər — günlər yerinə dəqiqələr və on beş dəfə geri dönüş.`, "2:35");
+`Qiymətləndirmə meyarları üzrə: Dörd meyar: yenilik — Skeptik agent və açıq izah olunmayan pay; tətbiq — mövcud sistemlərlə, sensorsuz, üç sahədə; texniki — hər rəqəm sübut sətrinə bağlıdır; praktik dəyər — günlər yerinə dəqiqələr və on beş dəfə geri dönüş.`, "2:35");
 
 sl("dark s-end", `
 <div class="endL"><h1 class="lgx">Səhər soruşun —<br>CAUSA <span class="o">dəqiqələrdə</span><br>cavab verir.</h1>
@@ -183,6 +188,12 @@ h1.lgx{max-width:1060px;font-size:84px;line-height:1.04;font-weight:800;letter-s
 .agl i{grid-row:1/3;font-style:normal;width:48px;height:48px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.agl b{font-size:28px}.agl span{font-size:20px;color:#6C6C6C}
 .agl .hi{border-color:#EA580C;background:#FFF1E8}.agl .hi i{background:#EA580C}.agl .pr{display:block;background:#141414;border-color:#141414}.agl .pr b{color:#F97316;display:block}.agl .pr span{color:#fff;font-size:26px;font-weight:700}
 .shot3{border-radius:22px;overflow:hidden;border:1px solid #E6E6E1;box-shadow:0 20px 60px rgba(0,0,0,.1);align-self:start}.shot3 img{width:100%;display:block}
+
+.bz{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:24px}.pc{background:#F4F4F1;border-radius:26px;padding:30px 32px;display:grid;gap:14px;align-content:start}
+.pc em{font-style:normal;font-size:18px;font-weight:800;letter-spacing:.1em;color:#6C6C6C}.pr1 b{font-size:84px;font-weight:800;line-height:1;color:#EA580C}.pr1 span{display:block;font-size:24px;font-weight:700}
+.pr2 b{font-size:40px;font-weight:800}.pr2 span{font-size:21px;color:#6C6C6C;margin-left:10px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row2 div{background:#fff;border-radius:18px;padding:18px 20px}
+.row2 b{display:block;font-size:40px;font-weight:800}.row2 span{font-size:19px;color:#6C6C6C}.row2 .g{background:#EEFBF2}.row2 .g b{color:#15803D}
+.pc.dk{background:#141414;color:#fff}.pc.dk em{color:#9A9A9A}.pc.dk .pr1 b{color:#F97316}.pc.dk p{font-size:22px;color:#D4D4D4;line-height:1.4}
 .endL{max-width:1000px}.qrs2{margin-top:44px}.qrs2 .qr.big{width:300px;text-align:left}.qrs2 .qr svg{border-radius:18px}
 .card2{position:absolute;right:120px;top:110px;width:600px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}.card2 img{display:block;width:100%}
 .ct2{background:#fff;color:#141414;font-size:24px;font-weight:700;padding:18px 26px;line-height:1.45}
