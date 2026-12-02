@@ -105,6 +105,13 @@ python tools/check_words.py
 - **Köhnə avadanlıq** (Alətlər): QR kart · dolayı ölçmə · "Manual / Proxy" nişanı. 3D-də sensorsuz aqreqatlar bu nişanla göstərilir.
 - **3D Twin paneli**: iş parametrləri (zal/ortam temperaturu yalnız datada olan yerdə, norma = son 28 günün diapazonu), sual chip-ləri, Xam CSV sübutu. Datada olmayan temperatur uydurulmur — "Manual / Proxy".
 
+
+## V3 (hakaton final)
+- **Canlı sayt:** https://causa-agent.vercel.app · **Pitch (HTML):** https://causa-agent.vercel.app/pitch/
+- **Fokus avadanlıq ekranı** (açılış): Xətt-2 PET üfürmə maşını (SBM) — preform girişi, İQ soba, üfürmə çarxı, brak çıxışı; rəqəmlər `Engine.run()`-dan. `config.json → fokus_avadanliq` ilə seçilir.
+- AZN göstəricisi və Biznes & ROI bölməsi gizlədildi — rəhbər fiziki itkini görür (şüşə, %, dəq).
+- `CAUSA_Pitch_Deck_V3.pptx` — 8 slayd, demo video daxilində, son slaydda sayta QR. Qurma: `SITE_URL=... node pitch/v3/build_v3.js` → `bash pitch/v3/build_html.sh`.
+
 ## Pitch materialları
 - `CAUSA_Pitch_Slides.html` — 8 slaydlıq animasiyalı, oflayn təqdimat (→ ← Space, F tam ekran, P spiker qeydləri, D Light/Dark).
 - `CAUSA_Pitch_Deck.pptx` — eyni 8 slayd, redaktə edilə bilən PowerPoint; spiker mətni qeydlərdədir. Şrift: Geist (`fonts/` qovluğundan quraşdırın).
