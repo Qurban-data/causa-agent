@@ -28,11 +28,10 @@ const RC = R.recompute(C.xercler, C.biznes_ferziyyeleri), M = RC.money, ST = RC.
 const AZN = v => F.int(Math.round(v)) + " AZN", fcA = R.proqnoz ? R.proqnoz.gun * M.cem * main.pay : 0;
 const brMed = F.pct(peak.brMed);
 
-sl("s-title", `
-<div class="brand big">${LOGO}<b>CAUSA</b></div>
-<h1 class="xl">Zavodda itkinin səbəbini<br><b class="o">3 gün yox, 1 dəqiqədə</b> tapır</h1>
-<div class="chips3"><div><b class="r">${F.pct(-R.X.dusme)}</b><span>istehsal düşdü</span></div><div><b class="r">${N.p1}</b><span>əsas səbəb</span></div><div><b class="g">+${N.berpaU}</b><span>şüşə/gün bərpa</span></div></div>
-<div class="dashCard"><img src="@s1.jpg" alt="CAUSA veb app"></div>
+sl("s-app", `
+<div class="kick">CAUSA · SƏNAYE KÖK SƏBƏB AI AGENTİ</div><h2>Zavodda itkinin səbəbini <b class="o">3 gün yox, 1 dəqiqədə</b> tapır</h2>
+<div class="appShot"><img src="@hero.jpg" alt="CAUSA veb app"></div>
+<div class="facts4"><div><b class="r">${F.pct(-R.X.dusme)}</b><span>istehsal düşdü</span></div><div><b class="r">${N.p1}</b><span>əsas səbəb tapıldı</span></div><div><b class="g">+${N.berpaU}</b><span>şüşə/gün bərpa</span></div><div><b>1 dəq</b><span>3 gün əvəzinə</span></div></div>
 <div class="logos rt"><img src="@logo_4sim.png" alt="4SİM"><img src="@logo_supvc.png" alt="SUP.VC"></div>`,
 "Salam, mən Qurban Rəcəbovam, data analitikəm. Zavodda istehsal düşəndə səbəb adətən üç gün Excel-də axtarılır və bu müddətdə zavod gündə təxminən on min manat itirir. CAUSA bu səbəbi bir dəqiqədə tapır.", "0:00");
 
@@ -186,7 +185,7 @@ h2{color:#EA580C;font-weight:900}.s-title h1.xl{color:#0B2A6F}.kick{color:#EA580
 h2{color:#141414}h2 b{font-weight:900}.s-title h1.xl{color:#141414}.s-end h1.lgx{color:#141414}.brand b{color:#141414}.lg rect{fill:#141414}.lg circle{fill:#F97316}
 .appShot{border-radius:22px;overflow:hidden;border:1px solid #E7E9EC;box-shadow:0 20px 60px rgba(0,0,0,.08);background:#fff;max-height:800px;display:flex;justify-content:center}.appShot img{max-width:100%;max-height:800px;object-fit:contain;display:block}
 .appShot.sm{max-height:640px}.appShot.sm img{max-height:640px}
-.s-app h2{font-size:56px;margin-bottom:26px}.s-app h2 b.r{color:#DC2626}.s-app h2 b.g{color:#15803D}
+.s-app h2{font-size:56px;margin-bottom:26px;max-width:1400px}.s-app h2 b.r{color:#DC2626}.s-app h2 b.g{color:#15803D}
 .facts4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}.facts4 div{background:#fff;border:1px solid #E7E9EC;border-radius:18px;padding:14px 22px}.facts4 b{display:block;font-size:38px;font-weight:900}.facts4 b.g{color:#15803D}.facts4 b.r{color:#DC2626}.facts4 span{font-size:19px;color:#6B7280}
 .s-app:has(.facts4) .appShot{max-height:640px}.s-app:has(.facts4) .appShot img{max-height:640px}
 .crit3{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;max-width:980px}.crit3 span{background:#fff;border:1px solid #E7E9EC;border-radius:999px;padding:10px 20px;font-size:21px}
