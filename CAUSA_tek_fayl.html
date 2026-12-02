@@ -1009,6 +1009,7 @@ body.dark .lens.warn{background:rgba(234,88,12,.1);border-color:rgba(234,88,12,.
 .ltask.none{font-size:13px;color:var(--mute);background:transparent}
 .ceoLens{overflow:auto}.lens{overflow:visible}
 @media (max-height:980px){.lev{display:none}.ltask span{display:none}.lv b{font-size:34px}.lens{padding:12px 14px;gap:6px}}
+#nav button[data-s="6"]{display:none!important}
 </style>
 </head>
 <body>
@@ -1021,7 +1022,7 @@ body.dark .lens.warn{background:rgba(234,88,12,.1);border-color:rgba(234,88,12,.
   <div class="sdl" data-i18n="sdNav">Analitika</div>
   <nav id="nav">
     <button data-s="6"><i>★</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l4-3 4 3v11M13 21V6l6-3v18"/></svg><span data-i18n="nav6">CEO paneli</span></button>
-    <button data-s="0"><i>1</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span data-i18n="nav0">Dashboard</span></button>
+    <button data-s="0" class="on"><i>1</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span data-i18n="nav0">Dashboard</span></button>
     <button data-s="5"><i>⚙</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="10" rx="2"/><circle cx="16" cy="13" r="3"/><path d="M5.5 8V5h6v3M6 13h4M4 18v2.5M20 18v2.5"/></svg><span data-i18n="nav5">Avadanlıq</span></button>
     <button data-s="7"><i>⇄</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4"/></svg><span data-i18n="nav7">Data axını</span></button>
     <button data-s="4"><i>3D</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg><span data-i18n="nav4">3D Digital Twin</span></button>
@@ -1789,7 +1790,7 @@ function loadPackage(id) {
   range = 14; $$("#rangeSeg button").forEach(x => x.classList.toggle("on", x.dataset.r === "14"));
   DEF_XC = JSON.parse(JSON.stringify(C.xercler)); DEF_FZ = JSON.parse(JSON.stringify(C.biznes_ferziyyeleri));
   XC = JSON.parse(JSON.stringify(DEF_XC)); FZ = JSON.parse(JSON.stringify(DEF_FZ));
-  renderAll(); resetS1(); show(6);
+  renderAll(); resetS1(); show(0);
 }
 function renderAll() {
   document.title = "CAUSA – " + pkName(PK).zavod;
