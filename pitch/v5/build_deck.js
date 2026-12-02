@@ -29,13 +29,13 @@ const AZN = v => F.int(Math.round(v)) + " AZN", fcA = R.proqnoz ? R.proqnoz.gun 
 const brMed = F.pct(peak.brMed);
 
 sl("s-title", `
-<div class="brand">${LOGO}<b>CAUSA</b></div>
-<div class="kick o" style="margin-top:70px">SƏNAYE 4.0 HAKATONU 2026 · ÇAĞIRIŞ 05</div>
-<h1 class="xl">İstehsal düşəndə<br>səbəbi <span class="o">dəqiqələrdə</span><br>tapan AI analitik</h1>
+<div class="brand big">${LOGO}<b>CAUSA</b></div>
+<h1 class="xl">Zavodda itkinin səbəbini<br><span class="o">3 gün yox, 1 dəqiqədə</span> tapır</h1>
+<div class="chips3"><div><b class="r">${F.pct(-R.X.dusme)}</b><span>istehsal düşdü</span></div><div><b class="r">${N.p1}</b><span>əsas səbəb tapıldı</span></div><div><b class="g">+${N.berpaU}</b><span>şüşə/gün bərpa</span></div></div>
 <div class="who">Qurban Rəcəbov · Data Analyst</div>
-<div class="logos"><img src="@logo_4sim.png" alt="4SİM"><img src="@logo_supvc.png" alt="SUP.VC"></div>
-<div class="plantHero"><img src="@plant.svg" alt="AquaLine zavodu"></div>`,
-"Salam, mən Qurban Rəcəbovam, data analitikəm. Bu, CAUSA-dır — zavodda istehsal düşəndə səbəbi günlərlə yox, dəqiqələrlə tapan AI analitik.", "0:00");
+<div class="dashCard"><img src="@s1.jpg" alt="CAUSA dashboard"></div>
+<div class="logos rt"><img src="@logo_4sim.png" alt="4SİM"><img src="@logo_supvc.png" alt="SUP.VC"></div>`,
+"Salam, mən Qurban Rəcəbovam, data analitikəm. CAUSA zavodda itkinin səbəbini üç gün yox, bir dəqiqədə tapır. Bu səhər istehsal 17,7% düşüb — sistem səbəbi tapıb və gündə 87 min şüşənin bərpa yolunu göstərib.", "0:00");
 
 sl("s-problem", `
 <div class="kick">PROBLEM</div><h2>Göstərici pisləşir — səbəbi <span class="o">gec</span> bilinir</h2>
@@ -49,7 +49,7 @@ sl("s-problem", `
 
 sl("s-plant2", `
 <div class="kick">HƏLL · NECƏ</div><h2>Zavodun öz qeydləri → 4 AI agent → 3 cavab</h2>
-<div class="p2"><div class="pimg"><img src="@plant.svg" alt="AquaLine"></div>
+<div class="p2"><div class="pimg"><img src="@s2.jpg" alt="CAUSA səbəb paneli"></div>
 <div class="pf"><div><b>2 CSV</b><span>ölçmələr + hadisələr</span></div><div><b>0</b><span>yeni sensor</span></div><div><b>${N.rows}</b><span>sətir · ${N.days} gün</span></div><div><b>&lt; 1 dəq</b><span>3 gün əvəzinə</span></div></div></div>
 <div class="dflow"><span>Maşınlar · PLC</span><em>→</em><span>OPC UA / MES / Excel</span><em>→</em><span class="hi">olcmeler.csv · hadiseler.csv</span><em>→</em><span class="dk">CAUSA · 4 AI agent</span><em>→</em><span>Nə · Niyə · Nə etməli</span></div>
 <div class="note">Nümunə: AquaLine su qablaşdırma zavodu · 2 xətt · ${N.bph} şüşə/saat · sintetik data, real zavod profili</div>`,
@@ -82,35 +82,39 @@ sl("s-shot2", `
 <div class="shot2"><img src="@s4.jpg" alt="Nə etməli"></div>`,
 `Nəyi həll etdim: dörd tapşırıq məsul şəxs və müddətlə — partiyanı ayır, sobanı gecə üçün gücləndir, qəbulda normaya nəzarət, etiket maşınına profilaktika. Gündə ${N.berpaU} şüşə geri qayıdır. Bugünkü zərər ${AZN(M.cem)}.`, "1:45");
 
-const ARR = 30 * FZ.abune_xett_ay * 12 + 10 * FZ.qurulum;
+const H1 = ST.hadise_qenaet, CONS = 3 * H1, COST = ST.illik_xerc + FZ.qurulum, ROIc = CONS / COST, PBc = COST / (CONS / 365), ARR = 10 * 2 * FZ.abune_xett_ay * 12;
 sl("s-biz", `
-<div class="kick">NECƏ SATIRAM · QİYMƏT PROQNOZU</div><h2>Müştəri ${F.int(Math.round(ST.geri_odenme_gun))} günə qazanır, biz abunə ilə</h2>
-<div class="bz">
- <div class="pc"><em>QİYMƏT</em><div class="pr1"><b>${F.int(FZ.abune_xett_ay)}</b><span>AZN / xətt / ay</span></div><div class="pr2"><b>${F.int(FZ.qurulum)}</b><span>AZN qoşulma · bir dəfə</span></div><div class="pr2"><b>30 gün</b><span>pilot · 1 xətt</span></div></div>
- <div class="pc"><em>MÜŞTƏRİ (2 xətt)</em><div class="row2"><div><b>${F.int(ST.illik_xerc)}</b><span>AZN/il xərc</span></div><div class="g"><b>${F.int(Math.round(ST.illik_qenaet))}</b><span>AZN/il qənaət</span></div></div><div class="row2"><div class="g"><b>${D(ST.roi_x, 0)}×</b><span>ROI</span></div><div class="g"><b>${F.int(Math.round(ST.geri_odenme_gun))} gün</b><span>geri ödəmə</span></div></div></div>
- <div class="pc dk"><em>2027 PROQNOZU</em><div class="pr1"><b>${F.int(ARR)}</b><span>AZN illik gəlir</span></div><p>10 zavod × 3 xətt · Sənaye parkları: qida, içki, kimya, tikinti materialları</p><p>Xərcimiz aşağıdır: server yoxdur, mövcud data · bir mühərrik → istənilən sahə</p></div>
-</div>`,
-`Necə satıram: xətt başına ayda ${F.int(FZ.abune_xett_ay)} manat abunə və ${F.int(FZ.qurulum)} manat qoşulma; otuz günlük pilotla başlayırıq. İki xətli zavod ildə ${F.int(ST.illik_xerc)} manat ödəyir, ${F.int(Math.round(ST.illik_qenaet))} manat qənaət edir — özünü ${F.int(Math.round(ST.geri_odenme_gun))} günə ödəyir. 2027 hədəfi: on zavod, otuz xətt — illik təxminən ${F.int(ARR)} manat gəlir. Eyni mühərrik qida, kimya və sement zavodunda kod dəyişmədən işləyir.`, "2:10");
+<div class="kick">MALİYYƏ · KONSERVATİV HESAB</div><h2>1 hadisə CAUSA-nın illik xərcini ödəyir</h2>
+<div class="fin">
+ <div class="fc1"><em>1 HADİSƏDƏ QƏNAƏT</em><b>${F.int(Math.round(H1))} AZN</b><p>səbəb 3 gün yox, ~1 saatda tapılır · günlük zərər ${F.int(Math.round(M.cem))} AZN</p></div>
+ <div class="fc2"><div><span>İllik xərc (2 xətt)</span><b>${F.int(COST)} AZN</b><i>${F.int(FZ.abune_xett_ay)} AZN/xətt/ay + ${F.int(FZ.qurulum)} qoşulma</i></div>
+  <div class="g"><span>İllik qənaət · ildə 3 hadisə</span><b>${F.int(Math.round(CONS))} AZN</b><i>hesab: 3 × ${F.int(Math.round(H1))}</i></div>
+  <div class="g"><span>ROI</span><b>${D(ROIc, 1)}×</b><i>geri ödəmə ${F.int(Math.round(PBc))} gün</i></div></div>
+ <div class="fc3"><em>BİZİM GƏLİR · 2027 HƏDƏFİ</em><b>${F.int(ARR)} AZN/il</b><p>10 zavod × 2 xətt · pilot 30 gün → abunə</p><p>Xərcimiz aşağı: server yoxdur, mövcud data, bir mühərrik — istənilən sahə</p></div>
+</div>
+<div class="note">Fərziyyələr config-dədir: marja 7–12%, material 0,045–0,075 AZN/şüşə, dayanma 380 AZN/saat. Zavodun öz rəqəmi ilə dəyişir.</div>`,
+`Maliyyə — konservativ hesabla. Bir hadisədə səbəbi üç gün yox, bir saatda tapırıq: bu, təxminən ${F.int(Math.round(H1))} manat qənaətdir. İki xətli zavod ildə ${F.int(COST)} manat ödəyir. İldə cəmi üç hadisə olsa, qənaət ${F.int(Math.round(CONS))} manatdır — ${D(ROIc, 1)} dəfə geri dönüş, ${F.int(Math.round(PBc))} günə geri ödəmə. Bizim hədəf: 2027-də on zavod, ildə ${F.int(ARR)} manat gəlir.`, "2:10");
 
 sl("s-criteria", `
-<div class="kick">QİYMƏTLƏNDİRMƏ · 4 × 25%</div><h2>Meyarlara cavab</h2>
-<div class="crit">
- <div><em>25%</em><b>İnnovativlik</b><p>Skeptik agent bəhanələri datayla rədd edir; izah olunmayan pay açıq göstərilir</p></div>
- <div><em>25%</em><b>Tətbiq imkanları</b><p>Mövcud PLC, MES, Excel; sensor yoxdur; qablaşdırma, kimya, sement — kod dəyişmədən</p></div>
- <div><em>25%</em><b>Texniki əsaslandırma</b><p>4 agent; hər rəqəm CSV sətrinə bağlı; LLM rəqəm uydurmur</p></div>
- <div><em>25%</em><b>Praktik dəyər</b><p>${N.gun} gün → dəqiqələr · +${N.berpaU} şüşə/gün · ROI ${D(ST.roi_x, 0)}× · ${F.int(Math.round(ST.geri_odenme_gun))} günə geri ödəmə</p></div>
+<div class="kick">QİYMƏTLƏNDİRMƏ · 4 × 25%</div><h2>Hər meyara bir sübut</h2>
+<div class="crit2">
+ <div><em>İnnovativlik · 25%</em><b>${rej.length} rədd</b><p>Skeptik agent bəhanələri datayla rədd edir · ${N.pu} izah olunmayan pay açıq</p></div>
+ <div><em>Tətbiq imkanları · 25%</em><b>0 sensor</b><p>Mövcud PLC / MES / Excel · 3 sahədə kod dəyişmədən</p></div>
+ <div><em>Texniki əsaslandırma · 25%</em><b>4 agent</b><p>${N.rows} sətir · hər rəqəm CSV sətrinə bağlı · LLM rəqəm uydurmur</p></div>
+ <div><em>Praktik dəyər · 25%</em><b>3 gün → 1 dəq</b><p>+${N.berpaU} şüşə/gün · ${D(ROIc, 1)}× ROI (konservativ)</p></div>
 </div>`,
-`Qiymətləndirmə meyarları üzrə: Dörd meyar: yenilik — Skeptik agent və açıq izah olunmayan pay; tətbiq — mövcud sistemlərlə, sensorsuz, üç sahədə; texniki — hər rəqəm sübut sətrinə bağlıdır; praktik dəyər — günlər yerinə dəqiqələr və on beş dəfə geri dönüş.`, "2:35");
+`Meyarlar üzrə: yenilik — Skeptik agent üç bəhanəni datayla rədd etdi; tətbiq — sıfır yeni sensor, üç sahədə işləyir; texniki — dörd agent, hər rəqəm sübut sətrinə bağlı; praktik dəyər — üç gün yerinə bir dəqiqə və konservativ hesabla ${D(ROIc, 1)} dəfə geri dönüş.`, "2:35");
 
-sl("dark s-end", `
+sl("s-end", `
 <div class="endL"><h1 class="lgx">Səhər soruşun —<br>CAUSA <span class="o">dəqiqələrdə</span><br>cavab verir.</h1>
 <div class="ask">Pilot üçün 1 zavod axtarıram · 30 gün</div>
 <div class="qrs2"><div class="qr big">${qrSvg(QR.site)}<b>Canlı demo</b><span>causa-agent.vercel.app</span></div></div></div>
-<div class="card2"><img src="@qurban.png" alt="Qurban Rəcəbov"><div class="ct2">qrecebov768@gmail.com<br>+994 70 528 78 45</div></div>`,
+<div class="card2"><img src="@qurban.png" alt="Qurban Rəcəbov"><div class="ct2">qrecebov768@gmail.com<br>+994 70 528 78 45</div></div>
+<div class="logos rt2"><img src="@logo_4sim.png" alt="4SİM"><img src="@logo_supvc.png" alt="SUP.VC"></div>`,
 "Səhər soruşun — CAUSA dəqiqələr içində cavab verir. Pilot üçün bir zavod axtarıram. QR kodla canlı demonu açın. Təşəkkür edirəm.", "2:55");
 
 const CSS = `
-*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#0E0E0E;overflow:hidden;font-family:Geist,Inter,"Segoe UI",Arial,sans-serif;color:#141414}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#0E0E0E;overflow:hidden;font-family:"Segoe UI",Geist,Inter,Arial,sans-serif;color:#141414}
 #wrap{position:fixed;inset:0 0 46px 0}
 #stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center}
 .slide{position:absolute;inset:0;background:#fff;padding:90px 110px;opacity:0;visibility:hidden;transition:opacity .45s,transform .45s;transform:translateY(14px)}
@@ -194,8 +198,22 @@ h1.lgx{max-width:1060px;font-size:84px;line-height:1.04;font-weight:800;letter-s
 .pr2 b{font-size:40px;font-weight:800}.pr2 span{font-size:21px;color:#6C6C6C;margin-left:10px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row2 div{background:#fff;border-radius:18px;padding:18px 20px}
 .row2 b{display:block;font-size:40px;font-weight:800}.row2 span{font-size:19px;color:#6C6C6C}.row2 .g{background:#EEFBF2}.row2 .g b{color:#15803D}
 .pc.dk{background:#141414;color:#fff}.pc.dk em{color:#9A9A9A}.pc.dk .pr1 b{color:#F97316}.pc.dk p{font-size:22px;color:#D4D4D4;line-height:1.4}
+
+.brand.big{font-size:64px;gap:24px}.brand.big .lg{width:96px;height:96px}
+.s-title h1.xl{font-size:62px;max-width:800px;margin-top:80px}
+.chips3{display:flex;gap:18px;margin-top:10px}.chips3 div{border:2px solid #E6E6E1;border-radius:22px;padding:18px 26px;background:#fff}.chips3 b{display:block;font-size:48px;font-weight:800}.chips3 b.r{color:#DC2626}.chips3 b.g{color:#15803D}.chips3 span{font-size:20px;color:#6C6C6C}
+.dashCard{position:absolute;right:80px;top:200px;width:820px;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.16);border:1px solid #E6E6E1}.dashCard img{display:block;width:100%}
+.logos.rt{left:auto;right:90px;bottom:70px;box-shadow:0 0 0 2px #E6E6E1}.logos.rt2{left:auto;right:140px;bottom:50px;box-shadow:0 0 0 2px #E6E6E1}
+.fin{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:24px}.fin em{font-style:normal;font-size:18px;font-weight:800;letter-spacing:.1em;color:#6C6C6C}
+.fc1{background:#FFF1E8;border-radius:26px;padding:32px}.fc1 b{display:block;font-size:64px;font-weight:800;color:#EA580C;margin:14px 0}.fc1 p{font-size:22px;color:#3F3F3F}
+.fc2{display:grid;gap:14px}.fc2 div{background:#F4F4F1;border-radius:20px;padding:20px 26px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 16px}
+.fc2 span{font-size:21px;font-weight:700}.fc2 b{font-size:40px;font-weight:800;grid-row:1/3;grid-column:2}.fc2 i{font-style:normal;font-size:17px;color:#6C6C6C}.fc2 .g{background:#EEFBF2}.fc2 .g b{color:#15803D}
+.fc3{background:#141414;color:#fff;border-radius:26px;padding:32px}.fc3 em{color:#9A9A9A}.fc3 b{display:block;font-size:52px;font-weight:800;color:#F97316;margin:14px 0}.fc3 p{font-size:21px;color:#D4D4D4;margin-top:8px}
+.crit2{display:grid;grid-template-columns:1fr 1fr;gap:26px}.crit2 div{border:2px solid #E6E6E1;border-radius:28px;padding:30px 38px}.crit2 em{font-style:normal;font-size:20px;font-weight:800;color:#EA580C;letter-spacing:.04em}
+.crit2 b{display:block;font-size:66px;font-weight:800;margin:8px 0 6px;letter-spacing:-.02em}.crit2 p{font-size:23px;color:#3F3F3F}
+.s-end{background:#F7F7F5}.s-end .ask{color:#EA580C}.s-end .qr span{color:#6C6C6C}.s-end .card2{box-shadow:0 30px 80px rgba(0,0,0,.18)}.s-end .qr svg{box-shadow:0 0 0 2px #E6E6E1}
 .endL{max-width:1000px}.qrs2{margin-top:44px}.qrs2 .qr.big{width:300px;text-align:left}.qrs2 .qr svg{border-radius:18px}
-.card2{position:absolute;right:120px;top:110px;width:600px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}.card2 img{display:block;width:100%}
+.card2{position:absolute;right:140px;top:70px;width:480px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}.card2 img{display:block;width:100%}
 .ct2{background:#fff;color:#141414;font-size:24px;font-weight:700;padding:18px 26px;line-height:1.45}
 `;
 
