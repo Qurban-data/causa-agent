@@ -8,6 +8,6 @@
 
 4. [1:15] Bunu həqiqətən agentlər edir. Dörd agent 4 389 sətri bir saniyədən az müddətdə oxudu: 5 fərziyyə qurdu, Skeptik 3-ünü rədd etdi, 2-si təsdiqləndi. Analitik köməkçiyə soruşuram: düzəltməsək nə itirərik? Cavab: bu partiyadan təxminən 54 278 AZN. Rəqəmləri dil modeli uydurmur — hər biri CSV sətrinə bağlıdır.
 
-5. [1:50] Həll: dörd tapşırıq məsul şəxs və müddətlə — partiyanı ayır, sobanı gecə üçün gücləndir, qəbulda nəzarət, etiket maşınına profilaktika. Gündə 87 362 şüşə geri qayıdır. Satış: xətt başına ayda 450 manat. Konservativ hesabla ildə cəmi üç hadisə olsa, zavod 96 139 manat qənaət edir — 49 günə geri ödəyir. Eyni mühərrik qida, kimya və sement zavodunda kod dəyişmədən işləyir.
+5. [1:50] Həll: dörd tapşırıq məsul və müddətlə; gündə 87 362 şüşə geri qayıdır. Qiymət sadədir: zavod üçün ildə 3 000 manat. Konservativ hesab: səbəbi üç gün yox, bir gündən tez tapsaq, iki günlük itkinin qarşısı alınır — təxminən 21 700 manat. Yəni sistem birinci hadisədə özünü ödəyir.
 
-6. [2:40] Qısası: CAUSA nə baş verdiyini, niyə baş verdiyini və nə etmək lazım olduğunu dəqiqələrdə, sübutla deyir. Dörd meyarın hamısına cavab verir. Pilot üçün bir zavod axtarıram — QR kodla canlı demonu açın. Təşəkkür edirəm.
+6. [2:40] Təşəkkür edirəm! QR kodla canlı demonu açıb yoxlaya bilərsiniz.

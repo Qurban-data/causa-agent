@@ -32,7 +32,6 @@ sl("s-title", `
 <div class="brand big">${LOGO}<b>CAUSA</b></div>
 <h1 class="xl">Zavodda itkinin səbəbini<br><b class="o">3 gün yox, 1 dəqiqədə</b> tapır</h1>
 <div class="chips3"><div><b class="r">${F.pct(-R.X.dusme)}</b><span>istehsal düşdü</span></div><div><b class="r">${N.p1}</b><span>əsas səbəb</span></div><div><b class="g">+${N.berpaU}</b><span>şüşə/gün bərpa</span></div></div>
-<div class="who"><b>Qurban Rəcəbov</b> · Data Analyst</div>
 <div class="dashCard"><img src="@s1.jpg" alt="CAUSA veb app"></div>
 <div class="logos rt"><img src="@logo_4sim.png" alt="4SİM"><img src="@logo_supvc.png" alt="SUP.VC"></div>`,
 "Salam, mən Qurban Rəcəbovam, data analitikəm. Zavodda istehsal düşəndə səbəb adətən üç gün Excel-də axtarılır və bu müddətdə zavod gündə təxminən on min manat itirir. CAUSA bu səbəbi bir dəqiqədə tapır.", "0:00");
@@ -54,20 +53,19 @@ sl("s-app", `
 `Bunu həqiqətən agentlər edir. Dörd agent ${N.rows} sətri bir saniyədən az müddətdə oxudu: ${R.hyps.length} fərziyyə qurdu, Skeptik ${rej.length}-ünü rədd etdi, ${R.ok.length}-si təsdiqləndi. Analitik köməkçiyə soruşuram: düzəltməsək nə itirərik? Cavab: bu partiyadan təxminən ${AZN(fcA)}. Rəqəmləri dil modeli uydurmur — hər biri CSV sətrinə bağlıdır.`, "1:15");
 
 const H1 = ST.hadise_qenaet, CONS = 3 * H1, COST = ST.illik_xerc + FZ.qurulum, ROIc = CONS / COST, PBc = COST / (CONS / 365), ARR = 10 * 2 * FZ.abune_xett_ay * 12;
+const PRICE = 3000, SAVE1 = 2 * M.cem;
 sl("s-app", `
-<div class="kick">4 · HƏLL VƏ MALİYYƏ</div><h2><b>${R.tasks.length} tapşırıq</b> → <b class="g">+${N.berpaU} şüşə/gün</b> · ROI <b class="g">${D(ROIc, 1)}×</b></h2>
+<div class="kick">4 · HƏLL VƏ MALİYYƏ</div><h2><b>${R.tasks.length} tapşırıq</b> → <b class="g">+${N.berpaU} şüşə/gün</b> · qiymət <b>${F.int(PRICE)} AZN/il</b></h2>
 <div class="appShot sm"><img src="@s4.jpg" alt="Nə etməli"></div>
-<div class="facts4"><div><b>${F.int(COST)} AZN</b><span>illik xərc · 2 xətt</span></div><div><b class="g">${F.int(Math.round(CONS))} AZN</b><span>qənaət · ildə 3 hadisə</span></div><div><b class="g">${F.int(Math.round(PBc))} gün</b><span>geri ödəmə</span></div><div><b>${F.int(ARR)} AZN</b><span>bizim gəlir · 2027, 10 zavod</span></div></div>`,
-`Həll: dörd tapşırıq məsul şəxs və müddətlə — partiyanı ayır, sobanı gecə üçün gücləndir, qəbulda nəzarət, etiket maşınına profilaktika. Gündə ${N.berpaU} şüşə geri qayıdır. Satış: xətt başına ayda ${F.int(FZ.abune_xett_ay)} manat. Konservativ hesabla ildə cəmi üç hadisə olsa, zavod ${F.int(Math.round(CONS))} manat qənaət edir — ${F.int(Math.round(PBc))} günə geri ödəyir. Eyni mühərrik qida, kimya və sement zavodunda kod dəyişmədən işləyir.`, "1:50");
+<div class="facts4"><div><b>${F.int(PRICE)} AZN</b><span>ildə · 1 zavod</span></div><div><b class="g">~${F.int(Math.round(SAVE1 / 100) * 100)} AZN</b><span>1 hadisədə qənaət (konservativ)</span></div><div><b class="g">1-ci hadisə</b><span>özünü ödəyir</span></div><div><b>0</b><span>sensor · server</span></div></div>`,
+`Həll: dörd tapşırıq məsul və müddətlə; gündə ${N.berpaU} şüşə geri qayıdır. Qiymət sadədir: zavod üçün ildə ${F.int(PRICE)} manat. Konservativ hesab: səbəbi üç gün yox, bir gündən tez tapsaq, iki günlük itkinin qarşısı alınır — təxminən ${F.int(Math.round(SAVE1 / 100) * 100)} manat. Yəni sistem birinci hadisədə özünü ödəyir.`, "1:50");
 
 sl("s-end", `
-<div class="endL"><h1 class="lgx">Səhər soruşun —<br>CAUSA <b class="o">dəqiqələrdə</b><br>cavab verir.</h1>
-<div class="ask"><b>Pilot üçün 1 zavod axtarıram · 30 gün</b></div>
-<div class="crit3"><span><b>İnnovativlik</b> · Skeptik agent</span><span><b>Tətbiq</b> · 0 sensor, 3 sahə</span><span><b>Texniki</b> · hər rəqəm CSV-yə bağlı</span><span><b>Praktik dəyər</b> · ${D(ROIc, 1)}× ROI</span></div>
-<div class="qrs2"><div class="qr big">${qrSvg(QR.site)}<b>Canlı demo</b><span>causa-agent.vercel.app</span></div></div></div>
-<div class="card2"><img src="@qurban.png" alt="Qurban Rəcəbov"><div class="ct2">qrecebov768@gmail.com<br>+994 70 528 78 45</div></div>
+<div class="thx"><h1>Təşəkkür edirəm!</h1><p>CAUSA — itkinin səbəbi <b>dəqiqələrdə</b>, sübutla.</p></div>
+<div class="me2"><img src="@qurban_face.jpg" alt="Qurban Rəcəbov"><b>Qurban Rəcəbov</b><span>Data Analyst</span></div>
+<div class="qrX">${qrSvg(QR.site)}</div>
 <div class="logos rt2"><img src="@logo_4sim.png" alt="4SİM"><img src="@logo_supvc.png" alt="SUP.VC"></div>`,
-"Qısası: CAUSA nə baş verdiyini, niyə baş verdiyini və nə etmək lazım olduğunu dəqiqələrdə, sübutla deyir. Dörd meyarın hamısına cavab verir. Pilot üçün bir zavod axtarıram — QR kodla canlı demonu açın. Təşəkkür edirəm.", "2:40");
+"Təşəkkür edirəm! QR kodla canlı demonu açıb yoxlaya bilərsiniz.", "2:40");
 
 const CSS = `
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#0E0E0E;overflow:hidden;font-family:"Segoe UI",Geist,Inter,Arial,sans-serif;color:#141414}
@@ -193,6 +191,9 @@ h2{color:#141414}h2 b{font-weight:900}.s-title h1.xl{color:#141414}.s-end h1.lgx
 .s-app:has(.facts4) .appShot{max-height:640px}.s-app:has(.facts4) .appShot img{max-height:640px}
 .crit3{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;max-width:980px}.crit3 span{background:#fff;border:1px solid #E7E9EC;border-radius:999px;padding:10px 20px;font-size:21px}
 .dashCard{top:170px!important;width:900px!important;right:70px!important}
+.thx{position:absolute;left:110px;top:300px}.thx h1{font-size:120px;font-weight:900;letter-spacing:-.03em}.thx p{font-size:34px;color:#4B5563;margin-top:18px}.thx b{color:#EA580C}
+.me2{position:absolute;left:110px;bottom:110px;display:grid;grid-template-columns:120px auto;gap:2px 22px;align-items:center}.me2 img{grid-row:1/3;width:120px;height:120px;border-radius:50%;object-fit:cover}.me2 b{font-size:32px;align-self:end}.me2 span{font-size:24px;color:#6B7280;align-self:start}
+.qrX{position:absolute;right:140px;top:200px;width:560px;background:#fff;border-radius:32px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.1)}.qrX svg{width:100%;display:block}
 .endL{max-width:1000px}.qrs2{margin-top:44px}.qrs2 .qr.big{width:300px;text-align:left}.qrs2 .qr svg{border-radius:18px}
 .card2{position:absolute;right:160px;top:160px;width:460px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}.card2 img{display:block;width:100%}
 .ct2{background:#fff;color:#141414;font-size:24px;font-weight:700;padding:18px 26px;line-height:1.45}
