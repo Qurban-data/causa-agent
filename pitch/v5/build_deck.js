@@ -36,17 +36,17 @@ sl("s-app", `
 "Salam, mən Qurban Rəcəbovam, data analitikəm. Zavodda istehsal düşəndə səbəb adətən üç gün Excel-də axtarılır və bu müddətdə zavod gündə təxminən on min manat itirir. CAUSA bu səbəbi bir dəqiqədə tapır.", "0:00");
 
 sl("s-app", `
-<div class="kick">1 · NƏ BAŞ VERDİ</div><h2>İstehsal <b class="r">${F.pct(R.X.dusme)}</b> düşüb — problem <b>yalnız Xətt-2</b>-də</h2>
+<div class="kick">NƏ BAŞ VERDİ</div><h2>İstehsal <b class="r">${F.pct(R.X.dusme)}</b> düşüb — problem <b>yalnız Xətt-2</b>-də</h2>
 <div class="appShot"><img src="@s1.jpg" alt="Nə baş verdi"></div>`,
 `Bu, veb appimizdir. Səhər direktor açır: istehsal ${F.pct(R.X.dusme)} düşüb, brak 12,4 faizdir, normada 1,1. Xəritə dərhal göstərir: problem yalnız Xətt-2-dədir, gecə növbəsində brak ${N.peak}-dir. Təxmini zərər gündə ${F.int(Math.round(M.cem))} manat.`, "0:20");
 
 sl("s-app", `
-<div class="kick">2 · NİYƏ</div><h2>Əsas səbəb: <b class="r">${N.p1}</b> — zəif xammal partiyası</h2>
+<div class="kick">NİYƏ</div><h2>Əsas səbəb: <b class="r">${N.p1}</b> — zəif xammal partiyası</h2>
 <div class="appShot"><img src="@s2.jpg" alt="Niyə"></div>`,
 `İkinci sual — niyə. Agentlər tapdı: itkinin ${N.p1}-i P05-088 preform partiyasıdır. Keyfiyyəti normadan aşağıdır, soyuq anbardan gəlib və şərti qəbul edilib — üfürmə maşınında partlayır. ${N.p2} etiket maşınıdır. ${N.pu} izah olunmur, bunu açıq deyirik. Gecə növbəsi və temperatur bəhanələri datayla rədd edildi.`, "0:45");
 
 sl("s-app", `
-<div class="kick">3 · AI AGENTLƏR</div><h2><b>4 agent</b> · ${N.rows} sətir · <b class="g">1 saniyədən az</b></h2>
+<div class="kick">AI AGENTLƏR</div><h2><b>4 agent</b> · ${N.rows} sətir · <b class="g">1 saniyədən az</b></h2>
 <div class="appShot"><img src="@s3.jpg" alt="AI analitik"></div>
 <div class="facts4"><div><b>${R.hyps.length}</b><span>fərziyyə</span></div><div><b class="g">${R.ok.length}</b><span>təsdiq</span></div><div><b class="r">${rej.length}</b><span>rədd (Skeptik)</span></div><div><b>~${AZN(fcA)}</b><span>proqnoz: düzəltməsək</span></div></div>`,
 `Bunu həqiqətən agentlər edir. Dörd agent ${N.rows} sətri bir saniyədən az müddətdə oxudu: ${R.hyps.length} fərziyyə qurdu, Skeptik ${rej.length}-ünü rədd etdi, ${R.ok.length}-si təsdiqləndi. Analitik köməkçiyə soruşuram: düzəltməsək nə itirərik? Cavab: bu partiyadan təxminən ${AZN(fcA)}. Rəqəmləri dil modeli uydurmur — hər biri CSV sətrinə bağlıdır.`, "1:15");
@@ -54,7 +54,7 @@ sl("s-app", `
 const H1 = ST.hadise_qenaet, CONS = 3 * H1, COST = ST.illik_xerc + FZ.qurulum, ROIc = CONS / COST, PBc = COST / (CONS / 365), ARR = 10 * 2 * FZ.abune_xett_ay * 12;
 const PRICE = 3000, SAVE1 = 2 * M.cem;
 sl("s-app", `
-<div class="kick">4 · HƏLL VƏ MALİYYƏ</div><h2><b>${R.tasks.length} tapşırıq</b> → <b class="g">+${N.berpaU} şüşə/gün</b> · qiymət <b>${F.int(PRICE)} AZN/il</b></h2>
+<div class="kick">HƏLL VƏ MALİYYƏ</div><h2><b>${R.tasks.length} tapşırıq</b> → <b class="g">+${N.berpaU} şüşə/gün</b> · qiymət <b>${F.int(PRICE)} AZN/il</b></h2>
 <div class="appShot sm"><img src="@s4.jpg" alt="Nə etməli"></div>
 <div class="facts4"><div><b>${F.int(PRICE)} AZN</b><span>ildə · 1 zavod</span></div><div><b class="g">~${F.int(Math.round(SAVE1 / 100) * 100)} AZN</b><span>1 hadisədə qənaət (konservativ)</span></div><div><b class="g">1-ci hadisə</b><span>özünü ödəyir</span></div><div><b>0</b><span>sensor · server</span></div></div>`,
 `Həll: dörd tapşırıq məsul və müddətlə; gündə ${N.berpaU} şüşə geri qayıdır. Qiymət sadədir: zavod üçün ildə ${F.int(PRICE)} manat. Konservativ hesab: səbəbi üç gün yox, bir gündən tez tapsaq, iki günlük itkinin qarşısı alınır — təxminən ${F.int(Math.round(SAVE1 / 100) * 100)} manat. Yəni sistem birinci hadisədə özünü ödəyir.`, "1:50");
@@ -196,6 +196,7 @@ h2{color:#141414}h2 b{font-weight:900}.s-title h1.xl{color:#141414}.s-end h1.lgx
 .s-title{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
 .s-title .brand{justify-content:center}.s-title h1.xl{margin:30px auto 26px;max-width:1300px;font-size:76px}.s-title .chips3{justify-content:center}
 .s-title .dashCard{position:static!important;width:980px!important;margin-top:36px}
+.s-app{display:flex;flex-direction:column;justify-content:center}.s-app .kick,.s-app h2{flex:none}
 .endL{max-width:1000px}.qrs2{margin-top:44px}.qrs2 .qr.big{width:300px;text-align:left}.qrs2 .qr svg{border-radius:18px}
 .card2{position:absolute;right:160px;top:160px;width:460px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}.card2 img{display:block;width:100%}
 .ct2{background:#fff;color:#141414;font-size:24px;font-weight:700;padding:18px 26px;line-height:1.45}
