@@ -1,3 +1,12 @@
+# CAUSA — Zavod analitikası (V5, sadə versiya)
+
+- **Kök səhifə (`index.html`)** — bir səhifəlik analitik dashboard: 1) Nə baş verdi (KPI, 30 günlük trend, xətt × növbə brakı), 2) Niyə (əsas səbəb + digər problemlər + təsdiqlənməyənlər + gələcək risklər: kommunikasiya, təchizat, işçi qüvvəsi), 3) Analiz (göstərici/xətt/dövr seçimi + AI analitik köməkçi: proqnoz, səhər hesabatı, suallar), 4) Nə etməli və xərc (tapşırıqlar, təxmini AZN zərər, CAUSA xərci, ROI). Tək fayl: `CAUSA_Analitika.html` (`python tools/build_simple.py`).
+- **Tam demo** — `pro/index.html` (3D Twin, AI agent axını, Avadanlıq, Data axını). Tək fayl: `CAUSA_tek_fayl.html`.
+- **Pitch** — `pitch/index.html` (9 slayd, N = nitq, F = tam ekran), tək fayl `CAUSA_Pitch.html`, nitq `CAUSA_Nitq.md`. Qurma: `node pitch/v5/build_deck.js`.
+- Zavod şəkli: `assets/plant.svg` (illüstrasiya). Müəllif: Qurban Rəcəbov · Data Analyst · Elm və Təhsil Nazirliyi.
+
+---
+
 # CAUSA — Sənaye Kök Səbəb Agenti
 
 Sənaye zavodunda gündəlik KPI pisləşəndə kök səbəbi dəqiqələr içində tapan analitik platforma. 4 agent

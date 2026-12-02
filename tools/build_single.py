@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "CAUSA_tek_fayl.html"
-html = (ROOT / "index.html").read_text(encoding="utf-8")
+html = (ROOT / "pro" / "index.html").read_text(encoding="utf-8").replace('href="../assets/', 'href="assets/').replace('src="../data/data.js"', 'src="data/data.js"').replace('src="../engine.js"', 'src="engine.js"')  # tam demo
 read = lambda p: (ROOT / p).read_text(encoding="utf-8")
 
 

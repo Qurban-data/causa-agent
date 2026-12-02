@@ -14,7 +14,7 @@ const md5 = crypto.createHash("md5").update(fs.readFileSync(path.join(ROOT, "eng
 console.log(ok(md5 === ENGINE_MD5, `engine.js md5 ${md5}`));
 
 // ---- auditörün funksiyası birbaşa index.html-dən götürülür (UI-da işləyən eyni kod)
-const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const html = fs.readFileSync(path.join(ROOT, "pro", "index.html"), "utf8");  // tam demo /pro-dadır; kök index.html sadə analitik səhifədir
 const src = html.slice(html.indexOf("function csvRecords(text) {"), html.indexOf("const REC_CACHE"));
 const REF_RE = new RegExp(html.match(/const REF_RE = \/(.+)\/g;/)[1], "g");
 const csvRecords = new Function(src + "; return csvRecords;")();

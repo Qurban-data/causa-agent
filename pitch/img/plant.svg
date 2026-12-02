@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="AquaLine su qablaşdırma zavodu (illüstrasiya)">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBF7"/><stop offset="1" stop-color="#F6FAFD"/></linearGradient>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E9EE"/></linearGradient>
+ <linearGradient id="wall2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF2F5"/><stop offset="1" stop-color="#D3DAE1"/></linearGradient>
+ <linearGradient id="tank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8C3CE"/><stop offset=".45" stop-color="#F4F7FA"/><stop offset="1" stop-color="#A9B5C1"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC9EA"/><stop offset="1" stop-color="#5E9CCB"/></linearGradient>
+ <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBD5DD"/><stop offset="1" stop-color="#B7C2CB"/></linearGradient>
+</defs>
+<rect width="1200" height="640" fill="url(#sky)"/>
+<path d="M0 360 L140 250 L230 310 L360 200 L470 290 L580 230 L700 300 L820 210 L960 300 L1060 240 L1200 320 L1200 420 L0 420Z" fill="#C9D9E6"/>
+<path d="M0 390 L170 320 L300 370 L430 300 L560 360 L700 320 L860 370 L1000 310 L1200 380 L1200 430 L0 430Z" fill="#B5CADB"/>
+<rect y="420" width="1200" height="220" fill="url(#ground)"/>
+<rect y="520" width="1200" height="60" fill="#9AA6B1"/>
+<path d="M0 550 H1200" stroke="#F4F4F4" stroke-width="4" stroke-dasharray="40 30"/>
+<!-- su çənləri -->
+<g><rect x="90" y="250" width="70" height="190" rx="8" fill="url(#tank)"/><ellipse cx="125" cy="250" rx="35" ry="10" fill="#E9EEF3"/>
+<rect x="175" y="220" width="80" height="220" rx="8" fill="url(#tank)"/><ellipse cx="215" cy="220" rx="40" ry="11" fill="#E9EEF3"/>
+<path d="M160 300 H175 M255 330 H300" stroke="#8D99A6" stroke-width="6"/>
+<rect x="100" y="300" width="50" height="6" fill="#2B7BC0"/><rect x="185" y="280" width="60" height="6" fill="#2B7BC0"/></g>
+<!-- anbar -->
+<rect x="860" y="300" width="250" height="140" fill="url(#wall2)"/><path d="M850 304 L985 250 L1120 304Z" fill="#7C8A97"/>
+<rect x="890" y="360" width="80" height="80" fill="#5E6B78"/><path d="M890 372 H970 M890 386 H970 M890 400 H970 M890 414 H970 M890 428 H970" stroke="#76838F" stroke-width="3"/>
+<rect x="1000" y="360" width="80" height="80" fill="#5E6B78"/><path d="M1000 372 H1080 M1000 386 H1080 M1000 400 H1080 M1000 414 H1080 M1000 428 H1080" stroke="#76838F" stroke-width="3"/>
+<text x="985" y="340" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#5E6B78">ANBAR</text>
+<!-- əsas istehsal binası (mişar dişli dam) -->
+<rect x="300" y="230" width="540" height="210" fill="url(#wall)"/>
+<path d="M300 230 L300 190 L390 230 L390 190 L480 230 L480 190 L570 230 L570 190 L660 230 L660 190 L750 230 L750 190 L840 230 Z" fill="#8995A2"/>
+<path d="M300 190 L390 230 M390 190 L480 230 M480 190 L570 230 M570 190 L660 230 M660 190 L750 230 M750 190 L840 230" stroke="#A9C9E4" stroke-width="5"/>
+<rect x="300" y="228" width="540" height="8" fill="#6F7C89"/>
+<!-- loqo lövhəsi -->
+<rect x="460" y="250" width="220" height="48" rx="8" fill="#1E5B94"/>
+<path d="M488 262 C480 274 476 280 476 285 a12 12 0 0 0 24 0 c0-5-4-11-12-23z" fill="#7FC4F5"/>
+<text x="512" y="282" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#fff">AquaLine</text>
+<!-- pəncərələrdə istehsal xətti -->
+<rect x="325" y="315" width="490" height="75" rx="4" fill="url(#glass)"/>
+<path d="M423 315 V390 M521 315 V390 M619 315 V390 M717 315 V390" stroke="#E4E9EE" stroke-width="5"/>
+<rect x="325" y="368" width="490" height="6" fill="#33536F" opacity=".7"/>
+<g fill="#E8F4FD" opacity=".95">
+ <rect x="340" y="350" width="7" height="18" rx="3"/><rect x="356" y="350" width="7" height="18" rx="3"/><rect x="372" y="350" width="7" height="18" rx="3"/><rect x="388" y="350" width="7" height="18" rx="3"/>
+ <rect x="440" y="350" width="7" height="18" rx="3"/><rect x="456" y="350" width="7" height="18" rx="3"/><rect x="472" y="350" width="7" height="18" rx="3"/><rect x="488" y="350" width="7" height="18" rx="3"/>
+ <rect x="540" y="350" width="7" height="18" rx="3"/><rect x="556" y="350" width="7" height="18" rx="3"/><rect x="572" y="350" width="7" height="18" rx="3"/><rect x="588" y="350" width="7" height="18" rx="3"/>
+ <rect x="636" y="350" width="7" height="18" rx="3"/><rect x="652" y="350" width="7" height="18" rx="3"/><rect x="668" y="350" width="7" height="18" rx="3"/><rect x="684" y="350" width="7" height="18" rx="3"/>
+ <rect x="736" y="350" width="7" height="18" rx="3"/><rect x="752" y="350" width="7" height="18" rx="3"/><rect x="768" y="350" width="7" height="18" rx="3"/><rect x="784" y="350" width="7" height="18" rx="3"/>
+</g>
+<circle cx="372" cy="335" r="12" fill="none" stroke="#E8F4FD" stroke-width="3" opacity=".8"/>
+<rect x="420" y="400" width="60" height="40" fill="#5E6B78"/><rect x="560" y="400" width="40" height="40" fill="#8A97A3"/>
+<!-- baca/ventilyasiya -->
+<rect x="790" y="150" width="22" height="48" fill="#A3AEB9"/><rect x="786" y="146" width="30" height="8" fill="#7C8A97"/>
+<!-- yük maşını -->
+<g transform="translate(640,470)"><rect x="0" y="0" width="150" height="54" rx="4" fill="#FFFFFF" stroke="#C3CCD4" stroke-width="2"/>
+<path d="M14 30 c-5 8-7 12-7 15 a7 7 0 0 0 14 0 c0-3-2-7-7-15z" fill="#2B7BC0"/><text x="28" y="44" font-family="Arial,sans-serif" font-size="15" font-weight="800" fill="#1E5B94">AquaLine</text>
+<path d="M150 14 H182 L200 34 V54 H150Z" fill="#1E5B94"/><rect x="160" y="20" width="22" height="14" fill="#9CC9EA"/>
+<circle cx="35" cy="58" r="11" fill="#2F3A45"/><circle cx="120" cy="58" r="11" fill="#2F3A45"/><circle cx="178" cy="58" r="11" fill="#2F3A45"/></g>
+<!-- ağaclar -->
+<g fill="#7FA88A"><circle cx="40" cy="410" r="26"/><circle cx="64" cy="420" r="20"/><circle cx="1150" cy="410" r="24"/><circle cx="1172" cy="422" r="18"/><circle cx="290" cy="420" r="16"/></g>
+<g fill="#5E7F68"><rect x="38" y="425" width="5" height="18"/><rect x="1148" y="425" width="5" height="18"/></g>
+<!-- palletlər -->
+<g transform="translate(470,480)"><rect width="70" height="10" fill="#B08A5A"/><rect y="-34" width="70" height="34" fill="#DCEBF7" stroke="#9CC9EA"/><path d="M0 -17 H70 M23 -34 V0 M46 -34 V0" stroke="#9CC9EA"/></g>
+</svg>
