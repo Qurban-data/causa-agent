@@ -118,6 +118,7 @@ memory/zavod_yaddasi.md             üstünlüklər, 3 zavodun keçmiş həllər
 ```
 pro/index.html             tam demo (vanilla JS/SVG, xarici kitabxana yoxdur)
 pro/motion.css, motion.js  hərəkət qatı (aurora fon, canlı nişan, skan şüası, kart effektləri)
+pro/mobile.css, mobile.js  telefon düzümü (iOS + Android)
 index.html                 sadə analitik səhifə
 engine.js                  universal analiz mühərriki — DƏYİŞMİR
 assets/                    loqo, şriftlər (base64), zavod illüstrasiyası
@@ -168,6 +169,7 @@ python tools/check_words.py
 
 ### V5 — hərəkətli dizayn
 - Aurora fon, CANLI monitorinq nişanı və saat, trend qrafiklərində AI skan şüası, kritik xanalarda nəbz, kursoru izləyən kart işığı, fırlanan gradient çərçivə. `prefers-reduced-motion` aktiv olanda hamısı söndürülür.
+- Telefon düzümü (iOS + Android): aşağı tab paneli, Menyu vərəqi, şaquli sürüşən ekranlar, safe-area (çentik) dəstəyi, yan tutulanda kompakt görünüş — `pro/mobile.css`, `pro/mobile.js`.
 
 ### V4 — rəhbər təqdimatı
 - **CEO paneli** (açılış): 4 problem sahəsi — Təchizat (normadan kənar partiyalar, təchizatçı), Avadanlıq (dayanma dəqiqəsi maşın üzrə), Kommunikasiya (şərti qəbul, təkrarlanan hal, gecikmə), İşçi qüvvəsi (açar şəxs asılılığı, növbə üzrə bərpa vaxtı, növbə fərziyyəsinin hökmü); kök səbəb zənciri, xətt OEE. Sahələr `config.menbeler` rollarından avtomatik qurulur — 3 paketdə işləyir.
@@ -203,6 +205,6 @@ python tools/check_words.py
 ## Müəllif
 
 **Qurban Rəcəbov** (Gurban Rajabov) — Data Analyst · Founder of CAUSA
-<br>[LinkedIn](https://www.linkedin.com/in/qurban-recebov/) · rajabovvgurban@gmail.com
+<br>[LinkedIn](https://www.linkedin.com/in/qurban-recebov/) · qrecebov768@gmail.com · +994 70 528 78 45
 
 <sub>Sənaye 4.0 Hakatonu 2026 · 4SİM (C4IR) · SUP.VC</sub>

@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="author" content="Gurban Rajabov · Data Analyst · Founder of CAUSA">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F7F5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>CAUSA</title>
 <style>
 /* Geist (Vercel, SIL Open Font License 1.1) — base64, internetsiz */
@@ -1140,6 +1143,203 @@ body.dark .lens.warn{background:rgba(234,88,12,.1);border-color:rgba(234,88,12,.
 .ceoLens{overflow:auto}.lens{overflow:visible}
 @media (max-height:980px){.lev{display:none}.ltask span{display:none}.lv b{font-size:34px}.lens{padding:12px 14px;gap:6px}}
 #nav button[data-s="6"],#nav button[data-s="5"],#nav button[data-s="7"]{display:none!important}
+</style>
+<style>
+/* CAUSA — telefon düzümü (iOS + Android)
+   Masaüstü düzümü toxunulmaz qalır; bu fayl yalnız dar ekranlarda işə düşür.
+   Yanaşma: sol sidebar -> aşağı tab paneli, sabit 100vh grid -> şaquli sürüşən tək sütun. */
+
+@media (max-width: 900px), (max-height: 500px) and (max-width: 1000px) {
+
+  /* ---------- səhifə qabığı ---------- */
+  html, body { width: 100% !important; height: auto !important; min-height: 100% !important; overflow-x: hidden !important; overflow-y: auto !important; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+  body { overscroll-behavior-y: none }
+  #stage { position: relative !important; inset: auto !important; display: block !important; width: 100% !important; height: auto !important; min-height: 100vh; min-height: 100dvh;
+    overflow: visible !important; font-size: 15px; padding-bottom: calc(72px + env(safe-area-inset-bottom)) }
+  button, select, input { touch-action: manipulation }
+  input, select, textarea { font-size: 16px !important } /* iOS avtomatik zoom etməsin */
+
+  /* ---------- başlıq (sticky) ---------- */
+  header.topbar { position: sticky !important; top: 0 !important; left: 0 !important; right: 0 !important; z-index: 30 !important; height: auto !important; min-height: 0;
+    display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: calc(8px + env(safe-area-inset-top)) 12px 8px !important;
+    background: rgba(255,255,255,.92) !important; -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); overflow: visible !important; grid-column: auto !important; grid-row: auto !important }
+  body.dark header.topbar { background: rgba(19,23,32,.9) !important }
+  header.topbar { flex-wrap: nowrap }
+  .ttl0 { flex: 1 1 auto; display: flex !important; align-items: center; gap: 8px; font-size: 17px !important; min-width: 0; overflow: hidden }
+  .ttl0 .mb-mark { width: 28px; height: 28px; flex: 0 0 28px; display: block }
+  .ttl0 .st { overflow: hidden; text-overflow: ellipsis }
+  .mx-live { margin-left: 0 !important; padding: 3px 8px !important; font-size: 11px !important; gap: 6px !important }
+  .mx-live .mx-clock, .mx-live .mx-sub { display: none }
+  header .hr { flex: 0 0 auto; gap: 6px !important; margin-left: auto }
+  header .pk { display: none !important }               /* zavod seçimi Menyu-dadır */
+  .lang { height: 34px !important }
+  .lang button { padding: 0 10px !important; font-size: 13px !important }
+  .thm { width: 34px !important; height: 34px !important }
+  .tgl { height: 34px !important; padding: 0 10px !important; font-size: 12px !important }
+
+  /* ---------- sidebar -> aşağı tab paneli ---------- */
+  aside.side { position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important; top: auto !important; width: auto !important; height: auto !important;
+    z-index: 40 !important; display: flex !important; flex-direction: row !important; align-items: stretch; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)) !important;
+    background: rgba(255,255,255,.94) !important; -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px);
+    border-top: 1px solid var(--line) !important; border-right: none !important; box-shadow: 0 -6px 24px rgba(0,0,0,.06); overflow: visible !important }
+  body.dark aside.side { background: rgba(19,23,32,.94) !important }
+  .side .brand, .side .sdl, .side .sdsep, .side .sdfoot { display: none !important }
+  .side nav#nav { flex: 1 1 auto; display: flex !important; flex-direction: row !important; gap: 2px !important; margin: 0 !important; padding: 0 !important }
+  .side nav#nav button { flex: 1 1 0; min-width: 0; flex-direction: column !important; justify-content: center; gap: 3px !important; padding: 6px 2px !important;
+    border-radius: 12px !important; font-size: 10.5px !important; line-height: 1.15; text-align: center !important; white-space: normal !important; border: none !important; box-shadow: none !important }
+  .side nav#nav button span { display: none !important }
+  .side nav#nav button .mb-short { display: block; font-style: normal; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .side nav#nav button svg { width: 22px !important; height: 22px !important; flex: 0 0 22px }
+  .side nav#nav button:before { display: none !important }
+  .side nav#nav button.on { background: rgba(234,88,13,.10) !important; color: #C2410D !important }
+  .side nav#nav button.on svg { color: #EA580D !important }
+  .side nav#nav button[style*="none"] { display: none !important }
+  .mb-more { flex: 0 0 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: none; background: none; border-radius: 12px;
+    font-size: 10.5px; font-weight: 600; color: #3F3F3F; padding: 6px 2px }
+  .mb-more svg { width: 22px; height: 22px }
+  body.mb-open .mb-more { background: rgba(234,88,13,.10); color: #C2410D }
+  body.dark .mb-more { color: #D4D4D4 }
+
+  /* Menyu: alətlər aşağıdan açılan vərəq kimi */
+  .side .aux { position: fixed !important; left: 10px !important; right: 10px !important; bottom: calc(76px + env(safe-area-inset-bottom)) !important; top: auto !important;
+    display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px !important; padding: 12px !important; margin: 0 !important; border-radius: 18px;
+    background: var(--card, #fff) !important; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.18);
+    transform: translateY(16px); opacity: 0; pointer-events: none; transition: transform .25s var(--e), opacity .2s; z-index: 41 }
+  body.mb-open .side .aux { transform: none; opacity: 1; pointer-events: auto }
+  .side .aux .ib { width: 100% !important; height: 46px !important; padding: 0 12px !important; border-radius: 12px !important; background: var(--soft, #F6F6F3) !important; justify-content: flex-start !important }
+  .side .aux .ib .ibl { font-size: 13px !important; white-space: normal !important; text-align: left; line-height: 1.15 }
+  .side .aux .mb-pk { grid-column: 1 / -1; display: block }
+  .side .aux .mb-pk select { width: 100%; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft, #F6F6F3); padding: 0 12px; font-weight: 600 }
+  .mb-scrim { position: fixed; inset: 0; z-index: 39; background: rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s }
+  body.mb-open .mb-scrim { opacity: 1; pointer-events: auto }
+
+  /* ---------- ekranlar: şaquli axın ---------- */
+  main { position: static !important; display: block !important; height: auto !important; min-height: 0; overflow: visible !important; grid-column: auto !important; grid-row: auto !important }
+  .mx-bg { position: fixed !important }
+  main > .screen { position: relative !important; inset: auto !important; display: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important;
+    opacity: 1 !important; transform: none !important; padding: 12px !important; gap: 12px !important; grid-template-columns: none !important; grid-template-rows: none !important }
+  main > .screen.on { display: flex !important; flex-direction: column !important }
+  main > .screen.on > * { width: 100% !important; max-width: 100% !important; min-width: 0 !important; height: auto; grid-column: auto !important; grid-row: auto !important; flex: 0 0 auto !important }
+  .card { min-height: 0 !important; border-radius: 16px !important }
+  .screen.on .card:hover { transform: none !important }
+  .h2 { font-size: 17px !important }
+
+  /* ---------- 1 · Dashboard ---------- */
+  .exec { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important }
+  .xt { padding: 12px 14px !important; min-height: 118px }
+  .xt .xl { font-size: 12.5px !important; white-space: normal !important }
+  .xt .xv { font-size: 30px !important; line-height: 1.05 !important; white-space: nowrap }
+  .xt .xs { font-size: 12px !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important }
+  .xt .qhint { display: none !important }
+  .xt.good .cta { margin-top: 8px !important }
+  .xt.open .qx { position: fixed !important; left: 10px !important; right: 10px !important; top: auto !important; bottom: calc(80px + env(safe-area-inset-bottom)) !important; width: auto !important; max-height: 60vh; overflow: auto; z-index: 50 }
+  #s0 .losscard { padding: 14px !important }
+  #s0 .losscard .heat { flex: none !important }
+  #s0 .losscard .hg { flex: none !important; grid-auto-rows: minmax(64px, auto) !important }
+  .hg .hc .v { font-size: 20px !important }
+  .hg .hc .s { font-size: 10.5px !important }
+  .lc-top { flex-wrap: wrap; gap: 8px }
+  .bigloss { font-size: 52px !important; letter-spacing: -1.5px !important }
+  #kpis { padding: 14px !important }
+  .kc-top { flex-wrap: wrap; gap: 8px }
+  #kpis .kpi { display: grid !important; grid-template-columns: 1fr !important; grid-template-rows: auto 130px !important; height: auto !important; flex: none !important; padding: 12px 0 6px !important; gap: 4px }
+  #kpis .kpi > *:last-child { min-height: 130px; height: 130px }
+  .kpi .val { font-size: 30px !important }
+
+  /* ---------- 2 · AI Araşdırma ---------- */
+  .strip { display: none !important }
+  .agcol { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; padding: 12px !important }
+  .agcol > .ttl, .agcol .speed, .agcol #handoffT { grid-column: 1 / -1 }
+  .agcol .hdot { display: none !important }
+  .agst { min-height: 0 !important; padding: 10px !important }
+  .agst .as { font-size: 11px !important }
+  .speed { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+  .speed .sep { display: none }
+  .graphcard { padding: 12px !important }
+  .hud { grid-template-columns: 1fr auto !important; gap: 8px !important; padding: 10px 12px !important }
+  .hud-m { grid-column: 1 / -1 !important; grid-row: 2 !important; display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 4px }
+  .hud-m span { min-width: 0 }
+  .hud-m b { font-size: 18px !important }
+  .hud-m em { font-size: 10px !important; white-space: normal !important; line-height: 1.1 }
+  .graphcard .cardh { flex-wrap: wrap; gap: 6px }
+  #scene { width: 100% !important; height: auto !important; aspect-ratio: 1000 / 780; min-height: 260px }
+  .streamcard { padding: 12px !important }
+  #streamBox { max-height: 55vh; overflow-y: auto !important; -webkit-overflow-scrolling: touch }
+
+  /* ---------- 3 · Nəticə ---------- */
+  #s2 .rc { padding: 14px !important; overflow: visible !important }
+  .qa { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 12px !important; padding: 14px !important }
+  .qa .qrow { flex-wrap: wrap }
+  .qa input { min-width: 0; flex: 1 1 100% }
+  .qaside { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between }
+  .qaside .cta { width: 100%; justify-content: center }
+
+  /* ---------- 4 · Biznes & ROI ---------- */
+  .assume { padding: 14px !important }
+  .bizcol { display: flex !important; flex-direction: column; gap: 12px !important; height: auto !important }
+  .toprow, .two { display: grid !important; grid-template-columns: 1fr !important; gap: 12px !important }
+  .four { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important }
+  .kp { padding: 14px !important }
+  .kp .v { font-size: 28px !important }
+  .save .big { font-size: 46px !important }
+  .road { display: grid !important; grid-template-columns: 1fr !important; gap: 8px }
+  .hidg { grid-template-columns: 1fr 1fr !important }
+  .hidg b { font-size: 26px !important }
+  .price { flex-wrap: wrap; font-size: 14px }
+  .price b.num { font-size: 26px !important }
+  .banner { padding: 16px !important; gap: 14px !important; min-height: 0 }
+  .banner .closing { font-size: 16px !important }
+  .banner .cmark.big { width: 40px !important; height: 40px !important; flex: 0 0 40px !important }
+  .fld .in { gap: 8px }
+
+  /* ---------- 5 · 3D Digital Twin ---------- */
+  .tw-stage { height: 62vh !important; min-height: 340px; position: relative }
+  #twCv { width: 100% !important; height: 100% !important; touch-action: none }
+  .tw-bar { flex-wrap: wrap; gap: 6px !important; padding: 8px !important }
+  .tw-bar .tw-r { flex-wrap: wrap; gap: 6px }
+  .tw-bar .seg button { padding: 6px 9px !important; font-size: 12px !important }
+  .tw-loss { font-size: 12px !important }
+  .tw-leg { display: none !important }
+  .tw-side { display: flex !important; flex-direction: column; gap: 12px !important }
+
+  /* ---------- digər ekranlar (Avadanlıq, CEO, Data axını) ---------- */
+  #eqBox, #ceoBox, #flowBox { display: flex; flex-direction: column; gap: 12px; width: 100% }
+  #s5 > div > *, #s6 > div > *, #s7 > div > * { width: 100% !important; grid-column: auto !important }
+
+  /* ---------- panel, modal ---------- */
+  #drawer { position: fixed !important; right: 0 !important; left: 0 !important; visibility: hidden; transition: transform .3s ease, visibility 0s .3s !important; }
+  #drawer.on { visibility: visible; transition: transform .3s ease !important }
+  #drawer { top: 0 !important; bottom: 0 !important; width: 100% !important; max-width: 100% !important; padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)) !important; overflow-y: auto !important; z-index: 60 !important; border-radius: 0 !important }
+  #modal, #legacyModal, .modal { z-index: 60 !important }
+  #modal .box, #legacyModal .box, .modal .box { width: calc(100% - 16px) !important; max-width: none !important; height: auto !important; max-height: calc(100dvh - 24px) !important; overflow-y: auto !important;
+    padding: 16px !important; border-radius: 18px !important; margin: auto }
+  #modal .box [class*="grid"], #legacyModal .box [class*="grid"] { grid-template-columns: 1fr !important }
+  .mtabs { flex-wrap: wrap }
+
+  /* hərəkət qatı telefonda yüngül olsun */
+  .mx-scan, .mx-glow { display: none !important }
+  .mx-bg .mx-orb { filter: blur(50px) }
+}
+
+/* Çox dar ekran (≤ 380px: iPhone SE, kiçik Android) */
+@media (max-width: 380px) {
+  .xt .xv { font-size: 26px !important }
+  .mx-live .mx-lt { font-size: 10px }
+  .side nav#nav button { font-size: 9.5px !important }
+}
+
+/* Telefonu yan tutanda (landscape): tab paneli kompakt */
+@media (max-height: 500px) and (max-width: 1000px) {
+  aside.side { padding-top: 3px !important; padding-bottom: calc(3px + env(safe-area-inset-bottom)) !important }
+  .side nav#nav button, .mb-more { flex-direction: row !important; gap: 6px !important; font-size: 12px !important }
+  .mb-more { flex-basis: 96px }
+  .xt { min-height: 0 }
+  #stage { padding-bottom: calc(56px + env(safe-area-inset-bottom)) }
+  .exec { grid-template-columns: repeat(4, 1fr) !important }
+  .tw-stage { height: 80vh !important }
+}
+.mb-short{display:none}
+
 </style>
 </head>
 <body>
@@ -3775,7 +3975,8 @@ ${pin(1, 150, 112, "bad")}${pin(2, 420, 206, pk && pk.anom ? "warn" : "")}${pin(
   function tickLive() {
     if (!live) return;
     const d = new Date(), p = n => String(n).padStart(2, "0");
-    q(".mx-lt", live).textContent = lang() === "en" ? "LIVE · AI monitoring" : "CANLI · AI monitorinq";
+    const en = lang() === "en", lt = q(".mx-lt", live), html = (en ? "LIVE" : "CANLI") + '<span class="mx-sub"> · AI ' + (en ? "monitoring" : "monitorinq") + "</span>";
+    if (lt.innerHTML !== html) lt.innerHTML = html;
     q(".mx-clock", live).textContent = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
   }
   tickLive(); setInterval(tickLive, 1000);
@@ -3827,6 +4028,72 @@ ${pin(1, 150, 112, "bad")}${pin(2, 420, 206, pk && pk.anom ? "warn" : "")}${pin(
     g.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
     g.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
   }, { passive: true });
+})();
+</script>
+<script>
+/* CAUSA — telefon düzümü üçün köməkçi (iOS + Android)
+   Tətbiq məntiqinə toxunmur: Menyu düyməsi, başlıqda loqo, zavod seçicisini menyuya köçürür. */
+(function () {
+  "use strict";
+  const q = (s, r = document) => r.querySelector(s);
+  const MQ = matchMedia("(max-width: 900px), (max-height: 500px) and (max-width: 1000px)");
+  const lang = () => { const b = q("#langSel button.on"); return b ? b.dataset.l : "az"; };
+  const side = q("aside.side"), aux = q(".side .aux"), nav = q("#nav"), ttl = q(".ttl0");
+  if (!side || !aux || !nav) return;
+
+  // 1) Menyu düyməsi (tab panelinin sağında)
+  const more = document.createElement("button");
+  more.className = "mb-more"; more.type = "button"; more.setAttribute("aria-expanded", "false");
+  more.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span class="mb-ml"></span>';
+  const scrim = document.createElement("div"); scrim.className = "mb-scrim";
+  const setOpen = on => { document.body.classList.toggle("mb-open", on); more.setAttribute("aria-expanded", String(on)); };
+  more.onclick = () => setOpen(!document.body.classList.contains("mb-open"));
+  scrim.onclick = () => setOpen(false);
+  aux.addEventListener("click", e => { if (e.target.closest(".ib")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+
+  // 2) Başlıqda kiçik loqo
+  const mark = q(".side .cmark");
+  let hMark = null;
+  if (mark && ttl) { hMark = mark.cloneNode(true); hMark.classList.add("mb-mark"); hMark.removeAttribute("aria-label"); hMark.setAttribute("aria-hidden", "true"); }
+
+  // 3) Zavod seçicisi: telefonda menyuya köçür (eyni element — hadisələr itmir)
+  const pk = q("header .pk"), pkHome = pk && pk.parentNode, pkNext = pk && pk.nextSibling;
+  const pkWrap = document.createElement("div"); pkWrap.className = "mb-pk";
+
+  // tab paneli üçün qısa adlar (AZ / EN)
+  const SHORT = { 0: ["Dashboard", "Dashboard"], 4: ["3D Twin", "3D Twin"], 1: ["AI Analiz", "AI Analysis"], 2: ["Nəticə", "Findings"], 3: ["ROI", "ROI"], 5: ["Avadanlıq", "Equipment"], 6: ["CEO", "CEO"], 7: ["Data axını", "Data flow"] };
+  function label() {
+    const en = lang() === "en";
+    q(".mb-ml", more).textContent = en ? "Menu" : "Menyu";
+    nav.querySelectorAll("button[data-s]").forEach(b => {
+      let s = b.querySelector(".mb-short");
+      if (!s) { s = document.createElement("em"); s.className = "mb-short"; b.appendChild(s); }
+      const v = SHORT[b.dataset.s]; s.textContent = v ? v[en ? 1 : 0] : "";
+    });
+  }
+  function apply() {
+    const m = MQ.matches;
+    if (m) {
+      if (!more.isConnected) side.appendChild(more);
+      if (!scrim.isConnected) document.body.appendChild(scrim);
+      if (hMark && !hMark.isConnected) ttl.prepend(hMark);
+      if (pk && pk.parentNode !== pkWrap) { pkWrap.appendChild(pk); aux.prepend(pkWrap); }
+      document.documentElement.classList.add("mb");
+    } else {
+      setOpen(false); more.remove(); scrim.remove(); if (hMark) hMark.remove();
+      if (pk && pk.parentNode === pkWrap) { pkHome.insertBefore(pk, pkNext); pkWrap.remove(); }
+      document.documentElement.classList.remove("mb");
+    }
+    label();
+  }
+  (MQ.addEventListener ? MQ.addEventListener("change", apply) : MQ.addListener(apply));
+  apply();
+  const ls = q("#langSel"); if (ls) ls.addEventListener("click", () => setTimeout(label, 0));
+
+  // 4) Ekran dəyişəndə səhifənin yuxarısına qayıt
+  new MutationObserver(() => { if (MQ.matches) window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" }); })
+    .observe(nav, { attributes: true, attributeFilter: ["class"], subtree: true });
 })();
 </script>
 </body>

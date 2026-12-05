@@ -31,7 +31,8 @@
   function tickLive() {
     if (!live) return;
     const d = new Date(), p = n => String(n).padStart(2, "0");
-    q(".mx-lt", live).textContent = lang() === "en" ? "LIVE · AI monitoring" : "CANLI · AI monitorinq";
+    const en = lang() === "en", lt = q(".mx-lt", live), html = (en ? "LIVE" : "CANLI") + '<span class="mx-sub"> · AI ' + (en ? "monitoring" : "monitorinq") + "</span>";
+    if (lt.innerHTML !== html) lt.innerHTML = html;
     q(".mx-clock", live).textContent = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
   }
   tickLive(); setInterval(tickLive, 1000);

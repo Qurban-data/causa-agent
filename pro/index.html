@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="author" content="Gurban Rajabov · Data Analyst · Founder of CAUSA">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F7F5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>CAUSA</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="motion.css">
@@ -996,6 +999,7 @@ body.dark .lens.warn{background:rgba(234,88,12,.1);border-color:rgba(234,88,12,.
 @media (max-height:980px){.lev{display:none}.ltask span{display:none}.lv b{font-size:34px}.lens{padding:12px 14px;gap:6px}}
 #nav button[data-s="6"],#nav button[data-s="5"],#nav button[data-s="7"]{display:none!important}
 </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 <div id="stage">
@@ -3166,5 +3170,6 @@ ${pin(1, 150, 112, "bad")}${pin(2, 420, 206, pk && pk.anom ? "warn" : "")}${pin(
 })();
 </script>
 <script src="motion.js" defer></script>
+<script src="mobile.js" defer></script>
 </body>
 </html>
