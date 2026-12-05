@@ -1,0 +1,127 @@
+/* CAUSA — hərəkət qatı (motion layer)
+   Mövcud dizaynı dəyişmir, üstünə canlılıq əlavə edir.
+   prefers-reduced-motion aktiv olanda hamısı söndürülür. */
+
+:root{
+  --mx-acc:234,88,12;          /* CAUSA narıncısı */
+  --mx-acc2:249,115,22;
+  --mx-red:220,38,38;
+  --mx-green:21,128,61;
+}
+
+/* ---------- 1. Arxa fon: yavaş axan aurora + nöqtəli şəbəkə ---------- */
+main{isolation:isolate}
+main > .screen{z-index:1}
+.mx-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.mx-bg .mx-grid{position:absolute;inset:-40px;
+  background-image:radial-gradient(rgba(20,20,20,.10) 1px,transparent 1.2px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%);
+          mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%)}
+.mx-bg .mx-orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.mx-bg .o1{width:520px;height:520px;left:-120px;top:-160px;background:radial-gradient(circle,rgba(var(--mx-acc2),.30),transparent 65%)}
+.mx-bg .o2{width:620px;height:620px;right:-180px;top:20%;background:radial-gradient(circle,rgba(56,189,248,.16),transparent 65%)}
+.mx-bg .o3{width:480px;height:480px;left:35%;bottom:-220px;background:radial-gradient(circle,rgba(var(--mx-red),.14),transparent 65%)}
+body.dark .mx-bg .mx-grid{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px)}
+body.dark .mx-bg .mx-orb{opacity:.7}
+
+/* ---------- 2. Kartlar: hover-da qalxma + kursoru izləyən işıq ---------- */
+.card{transition:transform .35s var(--e),box-shadow .35s var(--e),border-color .35s var(--e)}
+.screen.on .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 18px 40px -12px rgba(var(--mx-acc),.22);border-color:rgba(var(--mx-acc),.35)}
+.mx-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(var(--mx-acc),.09),transparent 45%)}
+.card:hover > .mx-glow{opacity:1}
+/* qrafik, 3D və uzun siyahılarda hərəkət olmasın */
+.tw-stage:hover,.graphcard:hover,.streamcard:hover,.strip:hover,.qa:hover,.assume:hover,#drawer .card:hover{transform:none !important}
+
+/* ---------- 3. Başlıq: CANLI nişanı + saat ---------- */
+.mx-live{display:inline-flex;align-items:center;gap:8px;margin-left:14px;padding:5px 12px 5px 10px;border-radius:999px;
+  background:rgba(var(--mx-acc),.08);border:1px solid rgba(var(--mx-acc),.25);color:#C2410D;font-size:12.5px;font-weight:700;letter-spacing:.3px;vertical-align:middle;white-space:nowrap}
+.mx-live i{position:relative;width:8px;height:8px;border-radius:50%;background:#EA580D;flex:0 0 8px}
+.mx-live i:after{content:"";position:absolute;inset:0;border-radius:50%;background:#EA580D;animation:mxPing 1.6s cubic-bezier(0,0,.2,1) infinite}
+.mx-live b{font-weight:600;color:#9A3413;font-variant-numeric:tabular-nums;opacity:.85}
+body.dark .mx-live{color:#FDBA75}body.dark .mx-live b{color:#FED7AB}
+
+/* ---------- 4. Brend nişanı: narıncı nöqtə nəfəs alır ---------- */
+.cmark circle{transform-box:fill-box;transform-origin:center;animation:mxBreath 2.8s ease-in-out infinite}
+.side .brand .cmark{transition:transform .5s var(--e)}
+.side .brand:hover .cmark{transform:rotate(-12deg) scale(1.06)}
+
+/* ---------- 5. Üst KPI kartları: işıq zolağı keçir ---------- */
+.mx-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;z-index:0}
+.mx-sheen:before{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);
+  animation:mxSheen 7s var(--e) infinite;animation-delay:var(--d,0s)}
+body.dark .mx-sheen:before{background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent)}
+.card{isolation:isolate}
+.mx-sheen,.mx-glow{z-index:-1 !important}
+
+/* "Dərhal bərpa edilə bilən" kartı: fırlanan gradient çərçivə */
+.xt.good{border:1.5px solid transparent !important;
+  background:linear-gradient(#F0FDF5,#F0FDF5) padding-box,
+             conic-gradient(from var(--mx-ang,0deg),rgba(var(--mx-green),.15),rgba(var(--mx-green),.85),rgba(var(--mx-acc),.7),rgba(var(--mx-green),.15) 60%) border-box !important;
+  animation:mxSpin 6s linear infinite}
+body.dark .xt.good{background:linear-gradient(#0F2A1A,#0F2A1A) padding-box,
+             conic-gradient(from var(--mx-ang,0deg),rgba(34,197,94,.1),rgba(34,197,94,.8),rgba(var(--mx-acc),.7),rgba(34,197,94,.1) 60%) border-box !important}
+@property --mx-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+/* CTA düymələri: nəbz halqası */
+.cta{position:relative;transition:transform .25s var(--e),box-shadow .25s var(--e)}
+.cta:hover{transform:translateY(-1px)}
+.cta:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 0 rgba(var(--mx-acc),.55);animation:mxRing 2.4s ease-out infinite}
+
+/* ---------- 6. Risk xəritəsi: kritik xanalar nəbz vurur ---------- */
+.hg .hc.mx-crit{position:relative;animation:mxCrit 2.2s ease-in-out infinite}
+.hg .hc.mx-crit:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);background-size:250% 100%;animation:mxSweep 3.6s linear infinite}
+
+/* ---------- 7. Trend qrafikləri: AI skan şüası ---------- */
+.kpicard{overflow:hidden}
+.mx-scan{position:absolute;top:56px;bottom:10px;left:0;width:120px;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,transparent,rgba(var(--mx-acc),.10) 70%,rgba(var(--mx-acc),.55) 98%,transparent);
+  animation:mxScan 6.5s cubic-bezier(.45,0,.55,1) infinite}
+.mx-scan:after{content:"";position:absolute;right:2px;top:0;bottom:0;width:2px;background:rgba(var(--mx-acc),.75);box-shadow:0 0 12px rgba(var(--mx-acc),.9)}
+
+/* ---------- 8. Bağlanış banneri: axan gradient mətn + işıq ---------- */
+.banner:after{display:block !important;content:"";position:absolute;inset:0;width:auto;height:auto;right:auto;top:0;left:0;border-radius:0;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.07) 50%,transparent 65%);background-size:300% 100%;animation:mxSweep 5s linear infinite;pointer-events:none}
+.banner:before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-200px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(var(--mx-acc2),.35),transparent 65%);animation:mxFloat 9s ease-in-out infinite}
+.banner .closing span{
+  background:linear-gradient(90deg,#FB923D,#F97317,#FDBA75,#EA580D,#FB923D);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent !important;animation:mxSweep 6s linear infinite}
+
+/* ---------- 9. Böyük rəqəmlər: yumşaq parıltı ---------- */
+.bigloss,.save .big,.xt .xv{text-shadow:0 0 0 transparent;animation:mxGlow 4s ease-in-out infinite}
+
+/* ---------- 10. Agent kartları (AI Araşdırma) ---------- */
+.agst{transition:transform .3s var(--e),box-shadow .3s var(--e)}
+.agst:hover{transform:translateX(3px)}
+
+/* ---------- keyframes ---------- */
+@keyframes mxPing{75%,100%{transform:scale(2.6);opacity:0}}
+@keyframes mxBreath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.8}}
+@keyframes mxSheen{0%,62%{left:-60%}88%,100%{left:130%}}
+@keyframes mxSpin{to{--mx-ang:360deg}}
+@keyframes mxRing{0%{box-shadow:0 0 0 0 rgba(var(--mx-acc),.5)}70%,100%{box-shadow:0 0 0 12px rgba(var(--mx-acc),0)}}
+@keyframes mxCrit{0%,100%{box-shadow:0 0 0 0 rgba(var(--mx-red),0)}50%{box-shadow:0 0 0 4px rgba(var(--mx-red),.18),0 10px 26px -6px rgba(var(--mx-red),.55)}}
+@keyframes mxSweep{0%{background-position:150% 0}100%{background-position:-150% 0}}
+@keyframes mxScan{0%{transform:translateX(var(--mx-s0,280px));opacity:0}8%{opacity:1}55%{transform:translateX(var(--mx-s1,900px));opacity:1}62%,100%{transform:translateX(var(--mx-s1,900px));opacity:0}}
+@keyframes mxFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,40px)}}
+@keyframes mxGlow{0%,100%{filter:none}50%{filter:drop-shadow(0 0 10px color-mix(in srgb,currentColor 30%,transparent))}}
+@keyframes mxOrb1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(160px,120px) scale(1.15)}}
+@keyframes mxOrb2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-180px,80px) scale(.9)}}
+@keyframes mxOrb3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(120px,-140px) scale(1.1)}}
+@keyframes mxPan{to{background-position:26px 26px}}
+.mx-bg .o1{animation:mxOrb1 22s ease-in-out infinite}
+.mx-bg .o2{animation:mxOrb2 26s ease-in-out infinite}
+.mx-bg .o3{animation:mxOrb3 30s ease-in-out infinite}
+.mx-bg .mx-grid{animation:mxPan 8s linear infinite}
+
+/* Ekran qeydi / GIF üçün: ?still=1 ilə animasiyaları dondurmaq olar */
+body.mx-still *,body.mx-still *:before,body.mx-still *:after{animation-play-state:paused !important}
+
+@media (prefers-reduced-motion: reduce){
+  .mx-bg,.mx-scan,.mx-sheen,.mx-glow{display:none !important}
+  .xt.good{animation:none}
+}

@@ -1,0 +1,17 @@
+# OS / redaktor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+
+# Vercel
+.vercel
+
+# Müvəqqəti
+*.log
+tmp/

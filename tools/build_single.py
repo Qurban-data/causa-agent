@@ -2,6 +2,7 @@
 
 - <link rel="stylesheet" href="assets/fonts.css"> -> faylın məzmunu <style> içində (şriftlər base64)
 - <script src="data/data.js"> və <script src="engine.js"> -> məzmun <script> içində
+- pro/motion.css və pro/motion.js (hərəkət qatı) -> faylın içinə
 - /*LIVE ... /*/LIVE*/ bloku (server rejimində fetch) boş funksiya ilə əvəz olunur — tək faylda şəbəkə sorğusu yoxdur
 Sonda xarici resurs yoxlaması aparılır; tapılsa çıxış kodu 1.
 İşə salma: python tools/build_single.py   (əvvəl: python tools/build_data.py)
@@ -26,6 +27,8 @@ def sub_once(pattern, repl, text):
 html = sub_once(r'<link rel="stylesheet" href="assets/fonts\.css">', "<style>\n" + read("assets/fonts.css") + "\n</style>", html)
 html = sub_once(r'<script src="data/data\.js"></script>', "<script>\n" + read("data/data.js").replace("</script", "<\\/script") + "</script>", html)
 html = sub_once(r'<script src="engine\.js"></script>', "<script>\n" + read("engine.js") + "</script>", html)
+html = sub_once(r'<link rel="stylesheet" href="motion\.css">', "<style>\n" + read("pro/motion.css") + "\n</style>", html)
+html = sub_once(r'<script src="motion\.js" defer></script>', "<script>\n" + read("pro/motion.js") + "</script>", html)
 html = sub_once(r"/\*LIVE[\s\S]*?/\*/LIVE\*/", "async function tryFetchLive() {}  /* tək fayl: şəbəkə sorğusu yoxdur */", html)
 OUT.write_text(html, encoding="utf-8")
 
